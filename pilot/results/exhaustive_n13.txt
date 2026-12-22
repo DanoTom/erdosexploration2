@@ -1,0 +1,5 @@
+n=13 graphs=5281438 max_h=2 bound_floor=3 violations=0 non_triangle_free=0 maximiser=L?`@F@wlEcBgFo
+n=13 graphs=5379869 max_h=2 bound_floor=3 violations=0 non_triangle_free=0 maximiser=L?`@?boNAsLGBw
+n=13 graphs=5304545 max_h=2 bound_floor=3 violations=0 non_triangle_free=0 maximiser=L?`@Cbod`wLGBw
+n=13 graphs=4831150 max_h=2 bound_floor=3 violations=0 non_triangle_free=0 maximiser=L?BDB?{Ucq^?Fo
+n=13 total graphs: 20797002

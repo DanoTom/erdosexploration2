@@ -1,0 +1,11 @@
+n=2 graphs=2 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=A?
+n=3 graphs=3 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=B?
+n=4 graphs=7 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=C?
+n=5 graphs=14 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=D??
+n=6 graphs=38 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=E???
+n=7 graphs=107 max_h=0 bound_floor=0 violations=0 non_triangle_free=0 maximiser=F????
+n=8 graphs=410 max_h=1 bound_floor=1 violations=0 non_triangle_free=0 maximiser=GCQb`o
+n=9 graphs=1897 max_h=0 bound_floor=1 violations=0 non_triangle_free=0 maximiser=H??????
+n=10 graphs=12172 max_h=2 bound_floor=2 violations=0 non_triangle_free=0 maximiser=I?rFf_{N?
+n=11 graphs=105071 max_h=1 bound_floor=2 violations=0 non_triangle_free=0 maximiser=J?`@C`WN?{?
+n=12 graphs=1262180 max_h=2 bound_floor=2 violations=0 non_triangle_free=0 maximiser=K?BE@bgu@[Fo

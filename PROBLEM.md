@@ -1,0 +1,123 @@
+# PROBLEM.md — Problema de Erdős #128 (mitades ralas en grafos sin triángulos)
+
+Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. La Etapa B no empezó.
+
+## 1. Identificación y enlaces
+
+- Número: **#128**. Premio: **US$250** (Erdős). Estado en la base comunitaria: `falsifiable`, `formal_status: unformalized`.
+- Página oficial: https://www.erdosproblems.com/128 (**no la abrí**: el sitio excluye a los agentes de IA; ver §9).
+- Ficha del rastreador: https://erdosproblemaday.com/problem/128
+- Base de datos: `teorth/erdosproblems`, `data/problems.yaml`, commit `427829fb9ad195ea7f6bbb583f2010bf7f3d7023` (21 dic 2026). SHA-256 del archivo bajado: `cec86c5bb63984a2ad22b5a50a82addcd9b22ad64f0a0af13f70810d137d1a74`. Entrada: `forum: posts 6, proof_claims 1`.
+- Enunciado Lean: `google-deepmind/formal-conjectures`, archivo `FormalConjectures/ErdosProblems/128.lean`, commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` (22 dic 2026).
+
+## 2. Enunciado literal
+
+Docstring de Formal Conjectures, que coincide con la ficha del rastreador:
+
+> Let G be a graph with n vertices such that every induced subgraph on ≥ n/2 vertices has more than n²/50 edges. Must G contain a triangle?
+
+Con todos los cuantificadores: para todo n ≥ 0 y todo grafo simple finito G con n vértices, si para todo conjunto S ⊆ V(G) con |S| ≥ n/2 vale e(G[S]) > n²/50, entonces G contiene un triángulo.
+
+Forma contrapositiva, que es la que usa la literatura: **todo grafo sin triángulos con n vértices tiene ⌊n/2⌋ vértices que inducen a lo sumo n²/50 aristas** (una "mitad rala").
+
+## 3. Enunciado Lean exacto (commit `e67fd72`)
+
+```lean
+theorem erdos_128 :
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
+      (∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →
+        50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) → ¬ G.CliqueFree 3 := by
+  sorry
+```
+
+Variante resuelta en el mismo archivo: `erdos_128.variants.constant_39`, la misma afirmación con 39 en lugar de 50 (prueba formal en Palomar, `PALOMAR-2026-12-04-000057`).
+
+## 4. Diferencias entre el texto y Lean, y lecturas peligrosas
+
+1. **Qué significa "≥ n/2".** Lean pide `2|V'| + 1 ≥ n`, o sea |V'| ≥ ⌊n/2⌋. Con n par coincide con el texto. Con n impar, Lean cuantifica también sobre los conjuntos de tamaño ⌊n/2⌋, que son más que los que pide el texto literal (|V'| ≥ ⌈n/2⌉). Por eso la hipótesis de Lean es más fuerte, y el teorema de Lean es más débil que esa lectura literal. La versión de Lean es exactamente la contrapositiva estándar con ⌊n/2⌋. Como borrar vértices no agrega aristas, basta mirar los conjuntos de tamaño exactamente ⌊n/2⌋.
+2. **La lectura con ⌈n/2⌉ es falsa de manera trivial.** En C5 (n = 5), cualquier conjunto de 3 vértices tiene al menos 1 arista, y 1 > 25/50. Esa lectura convertiría a C5 en contraejemplo. Trabajamos siempre con ⌊n/2⌋, como Lean.
+3. **Desigualdad estricta.** Si en la hipótesis pusiéramos "≥ n²/50" en lugar de "> n²/50", la contrapositiva pediría una mitad con *menos* de n²/50 aristas. Eso es falso para el blow-up balanceado de C5, cuya mejor mitad tiene exactamente n²/50. Lean usa la versión estricta, que es la correcta.
+4. **Versiones asintóticas.** "≤ (1/50 + o(1))n²" es más débil que lo que pide Lean, que es exacto para todo n. No cambiaremos el enunciado sin avisar.
+5. **Casos triviales.** Con n = 0 la hipótesis es falsa (V' = ∅) y el enunciado es vacío. Para n ≤ 13 lo verificamos por fuerza bruta en el piloto (§10).
+
+## 5. Estado del arte (fuentes que abrí)
+
+| Resultado | Fuente | Cómo lo verifiqué |
+|---|---|---|
+| Mitad con ≤ n²/30 aristas | Erdős–Faudree–Rousseau–Schelp 1994 | citado en arXiv:2612.17292, §1 (no abrí el original) |
+| ≤ n²/36 | Krivelevich 1995 | citado en 2612.17292 y en 1311.5818 |
+| Vale si e(G) ≤ n²/12 o e(G) ≥ n²/5 | Keevash–Sudakov 2006 | citado en 2612.17292 §1 (no abrí el original) |
+| Vale si δ ≥ 5n/14, o si e ≥ (1/5 − γ)n², o si G está cerca del Petersen | Norin–Yepremyan, arXiv:1311.5818 | abrí el PDF (resumen e introducción) |
+| ≤ (27/1024)n² en general; vale para cintura ≥ 5, para α ≥ 2n/5 y para fuertemente regulares | Razborov, arXiv:2104.09406 (Sbornik 2022) | abrí el PDF (resumen) |
+| Vale para todo grafo homomorfo a un grafo de Andrásfai (incluye δ > 10n/29) | Bedenknecht–Mota–Reiher–Schacht 2019 | citado en 2612.17292 §1 |
+| **Vale si δ > n/3** (blow-ups de grafos de Vega) | Bispo–Mendonça–Mota, arXiv:2612.17292, **10 dic 2026** | abrí el PDF: §1, §2 (definiciones) y §6 |
+| ≤ (31/1250)n² = 0.0248n², certificado exacto y Lean | Eriksson, repo `lluiseriksson/erdos128-matching-intersection`, 4 dic 2026 | leí el README; el rastreador re-corrió su verificador (Balsa, 21 dic) |
+| ≤ (23/1000)n², en Lean | Núñez Gallego-Albertos, repo `Jotanune/erdos-128-formalization`, 13 dic 2026 | leí el README y `v2/documents/third/en/third_en.tex` |
+| Verificación exhaustiva: todo grafo sin triángulos con 26 vértices tiene 13 vértices con ≤ 13 aristas | Tušar, rastreador, PARTIAL 1–2 dic 2026 | leí el veredicto; no lo re-corrí |
+| Cotas 1/39 y 261/10000 | Palomar `PALOMAR-2026-12-04-000057` y `-2026-11-26-000048` | listado de la API de Palomar |
+
+Ejemplos extremales conjeturados: los blow-ups balanceados de C5 y del grafo de Petersen. Ambos dan exactamente 1/50; lo reproduje en el piloto (§10).
+
+**Pregunta abierta concreta que tomamos como objetivo parcial.** Bispo–Mendonça–Mota cierran su paper (§6) así: *"does every graph homomorphic to a Vega graph contain a sparse half?"* (¿todo grafo homomorfo a un grafo de Vega tiene una mitad rala?). Su teorema necesita δ > n/3. El repositorio de la cota 23/1000 dice el 13 de diciembre, en `third_en.tex`, líneas 124–126, que **no** resuelve esa pregunta.
+
+## 6. Tabla de colisiones (búsqueda del 2026-12-22)
+
+| # | Fuente | Búsqueda | Resultado |
+|---|---|---|---|
+| 1 | FC `128.lean` @ `e67fd72` | lectura completa | principal `research open`; variante `constant_39` resuelta; ninguna "claimed proof" del principal |
+| 2 | `openai/math` `CONTENTS.md` @ `25d68c0` (19 dic) | grep: `sparse half`, `halves`, `n^2/50`, `n²/50`, `triangle-free` | 0 coincidencias pertinentes |
+| 3a | erdosproblemaday `/problem/128` | lectura | 4 envíos: Tušar (PARTIAL, n=26), Italiano (PARTIAL 21 dic, clases especiales y circulantes), Balsa (PARTIAL 21 dic, auditoría de Eriksson), Balsa (EXPOSITION 22 dic) |
+| 3b | erdosproblemaday `/report/128` | GET | HTTP 404: el sitio no tiene informe propio |
+| 3c | erdosproblemaday `/submissions` | revisada a través de los enlaces de la ficha | sin otras entradas del #128 |
+| 4a | arXiv API | `all:"sparse halves"`, `abs:"sparse half"` | 2612.17292 (10 dic 2026), 2104.09406, 1311.5818, y 2007.14623 y 2108.07297 (variante K4) |
+| 4b | Web | "sparse halves triangle-free n^2/50 2026"; "blow-up homomorphic Vega sparse half" | repos de Eriksson (251/10000 y 31/1250) y de Jotanune (23/1000). **Ninguna fuente resuelve la pregunta de Vega** |
+| 4c | GitHub `555tery/quandle-orbit-series` issue #114 ("finite-dimensional reduction") | GET | **HTTP 403: NO REVISADA** |
+| 5a | Palomar API | `q=Erdos 128`, `q=triangle free 50` | las 2 entradas de la tabla de §5 |
+| 5b | Rastreador LLM-hunter (`data/erdos_data.js`) | id 128 | 3 intentos, todos `unresolved` (17 ene y 23 sep 2026) |
+| 6 | Foro de erdosproblems.com | campo `proof_claims: 1` en la base | **no revisado** (el sitio excluye agentes; te lo pido en §9) |
+
+"No encontré nada" no significa "no existe". En particular no pude ver el foro oficial ni el issue de `555tery`.
+
+## 7. Comparación con los otros candidatos (A2)
+
+Para todos los criterios uso la base del 21 de diciembre y los envíos del rastreador al 22 de diciembre. La tabla completa de los 533 problemas está en `selection/activity_snapshot_2026-12-22.tsv`.
+
+| Candidato | ¿Qué lo cierra? | ¿Hasta dónde llegaron otros? | Parcial posible | Veredicto |
+|---|---|---|---|---|
+| **#128** (US$250, falsifiable) | El cómputo lo cierra solo si es falso (contraejemplo). Los indicios dicen que es verdadero: C5 y Petersen son ajustados, y las cotas generales bajan 0.0264 → 0.0248 → 0.023. Cerrarlo exige una prueba | exhaustivo n ≤ 26 (Tušar); general 0.023 (Jotanune); δ > n/3 (BMM). Nuestra fuerza bruta: n=13 en 32 s; n=14 ≈ 25 min; n=15 ≈ 20 h | pregunta de Vega (BMM §6); blow-ups de todos los grafos chicos; mejor constante | **ELEGIDO** |
+| #552 (US$100) | parte (i) "determinar R(C4,K1,n)" es de clasificación; parte (ii) pide entender grafos libres de C4 casi extremales para órdenes que no son potencia de primo | valores exactos sueltos: n=39 (agosto), 46 (21 dic), 51; familias espectrales (Kawane, Alcántara) | valores exactos nuevos por SAT con certificado DRAT | **SUPLENTE** |
+| #711 (₹1000) | probar max_m f(n,m) ≤ n^{1+o(1)} | n^{4/3+o(1)} (Chen–Korsky); envíos del 21 dic; un "manuscrito del 8 dic" lo mejora (no lo ubiqué) | mejorar el exponente 4/3: muy difícil | descartado (carrera) |
+| #710 (₹2000) | asintótica de f(n) | **RESUELTO**: f(n) ~ (√2/e)·n·√log n, prueba completa en Lean (`Ghuffy1/erdos710-lean`, commit de prueba `7844854…`, nov 2026), anunciado por D. Turturean el 23 sep 2026 | — | **colisión** |
+| #114 (US$250) | conjetura de la lemniscata en todo grado | **RESUELTO**: arXiv:2611.12830 (Teng Zhang, nov 2026) | — | **colisión** |
+| #19 (US$500, decidable) | los casos finitos que deja Kang–Kelly–Kühn–Methuku–Osthus | Kapre reclama n=13; hay parciales para 15 puntos | n=14 pide enumerar estructuras en cantidad inabordable | descartado |
+| #470 (US$10) | infinitud de números raros primitivos, o existencia de un raro impar | no hay raro impar debajo de 10^21 (Fang); la infinitud está probada solo bajo hipótesis sobre primos (Melfi) | extender la búsqueda de raros impares (cada década cuesta ×10) | descartado (pide información sobre primos) |
+| #647 (£25, verifiable) | el cómputo lo cierra solo si existe un n > 24 | búsqueda sin éxito hasta 2·10^23 (varios autores) | — | descartado (la heurística sugiere que no existe: lado equivocado) |
+
+También descarté, con evidencia: #7 (el lcm de una cobertura impar supera 10000, verificado en kernel; inabordable), #64 (43 envíos), #551 (resuelto por OpenAI, oct 2026), y los famosos sin reducción visible (20, 28, 30, 39–41, 52, 66, 77, 78, 86, 89, 120, 142, 159, 161, 165, 500, 564, 687, 712, 713, 1029, 1052, 1135, 1191).
+
+## 8. Metas definidas de antemano
+
+- **Cierre completo:** probar la conjetura (todo grafo sin triángulos tiene una mitad rala) o dar un contraejemplo verificado con aritmética exacta. Probabilidad honesta: alrededor de 1%.
+- **Parcial publicable (meta real):** responder, al menos en parte, la pregunta de BMM §6:
+  - P-a: *todo grafo homomorfo al grafo de Vega Υ₂, y por lo tanto a cualquier grafo de Vega de índice 2, tiene una mitad rala*. Prueba con certificado exacto.
+  - P-b (ambiciosa): lo mismo para todo índice i, es decir, la pregunta de BMM completa.
+  - P-c (alternativa): *todo blow-up de todo grafo sin triángulos con a lo sumo k vértices tiene una mitad rala*, para el mayor k que logremos.
+
+  Todas estas son más débiles que la conjetura. Si salen, las llamaremos parciales.
+- **Muro (qué aprenderíamos):** el mapa de los máximos de β sobre blow-ups de grafos de Vega (¿los únicos casos ajustados son los de C5?), dónde falla la certificación y por qué, y los datos numéricos para quien siga.
+
+## 9. Qué tenés que mirar vos en erdosproblems.com/128
+
+1. El foro: la base registra **1 reclamo de prueba** (`proof_claims: 1`) en 6 mensajes. ¿Quién reclama qué? ¿Una prueba completa o una cota?
+2. Si la página o los comentarios mencionan grafos de Vega, "homomorphic", "blow-up", o a Bispo–Mendonça–Mota.
+3. Si la página marca el problema como resuelto, o lista a alguien trabajando en él.
+4. De paso, en erdosproblems.com/710: confirmá que figura el anuncio de Turturean sobre f(n) ~ (√2/e) n √log n. Lo anotamos como colisión.
+
+## 10. Piloto (A4): reproducción de resultados conocidos
+
+`bash pilot/run_pilot.sh` corre en unos 27 segundos (más 32 s con `--with-n13`). Salidas en `pilot/results/`.
+
+- **[CERTIFICADO]** Para todo n ≤ 13, todo grafo sin triángulos con n vértices tiene ⌊n/2⌋ vértices con ≤ n²/50 aristas. Método: enumeración completa con `geng -t` (nauty 2.8.9) y todos los subconjuntos. Los conteos coinciden con OEIS A006785, incluido n=13: 20.797.002. Resultado conocido (Tušar llegó a n=26); sirvió para probar el código. Un verificador independiente en Python (otro decodificador y otra enumeración) reproduce los máximos para n ≤ 10. Ambos rechazan K10 y aceptan el blow-up de C5.
+- **[DEMOSTRADO + CERTIFICADO]** Valores exactos con β ponderado: C5 uniforme = 1/50, Petersen uniforme = 1/50 y Clebsch uniforme = 1/64. Coinciden con la literatura. La fórmula de reducción ("pipage") coincide con fuerza bruta en 8 blow-ups enteros.
+- **[NUMÉRICO] Lección.** Una búsqueda local al azar **subestima** el máximo: en C5 llegó a 0.019875 y no a 0.02, y en Υ₂ dio 0.0168 cuando el máximo es ≥ 1/50 (Υ₂ contiene un C5 inducido). En la Etapa B la búsqueda debe partir de las subestructuras, y las conclusiones tienen que salir de cálculo exacto.
+- **Costo.** La fuerza bruta escala ×45 por vértice (n=14 ≈ 25 min y n=15 ≈ 20 h en 4 núcleos), así que no es la vía. La Etapa B certifica en dimensión fija: para Υ₂, un símplex de 12 dimensiones. Estimación honesta: entre algunas horas y un par de días de CPU en esta máquina, y la parte difícil es matemática (los puntos ajustados), no de cómputo.

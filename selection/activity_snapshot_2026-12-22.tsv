@@ -1,0 +1,534 @@
+number	db_state	prize	forum_posts	forum_proof_claims	epad_submissions	epad_closed_flag	epad_new_note	llmhunter_attempts	llmhunter_status	tags
+5	open	no	3	0	0	0		6	unresolved	number theory|primes
+7	verifiable	$25	23	0	0	0		6	solved	number theory|covering systems
+9	open	no	2	0	2	0		9	unresolved	number theory|additive basis|primes
+10	open	no	1	1	0	0		6	unresolved	number theory|additive basis|primes
+11	open	no	11	0	3	0		7	unresolved	number theory|additive basis
+12	open	no	13	2	0	0		8	unresolved	number theory
+15	open	no	2	0	1	0		12	unresolved	number theory|primes
+17	open	no	1	0	0	0		4	unresolved	number theory|primes
+18	open	$250	7	4	3	0		6	unresolved	number theory|divisors|factorials
+19	decidable	$500	8	0	4	0		1	unresolved	graph theory|chromatic number
+20	open	$1000	13	0	0	1		6	unresolved	combinatorics
+23	falsifiable	no	3	0	2	0		10	unresolved	graph theory
+25	open	no	7	0	5	0		16	unresolved	number theory
+28	open	$500	5	0	0	0		5	unresolved	number theory|additive basis
+30	open	$1000	9	2	0	0		9	unresolved	number theory|sidon sets|additive combinatorics
+32	open	$50	1	0	0	0		5	unresolved	number theory|additive basis
+33	open	no	6	0	2	0		5	unresolved	number theory|additive basis
+36	open	no	7	2	3	0		10	unresolved	number theory|additive combinatorics
+39	open	$500	0	0	1	0		5	unresolved	number theory|sidon sets|additive combinatorics
+40	open	$500	0	0	0	0		5	unresolved	number theory|additive basis
+41	open	$500	0	0	1	0		5	unresolved	number theory|sidon sets|additive combinatorics
+44	open	no	6	0	0	0		5	unresolved	number theory|sidon sets|additive combinatorics
+50	open	$250	0	0	1	0		12	unresolved	number theory
+51	open	no	9	0	1	0		4	unresolved	number theory
+52	open	$250	23	0	1	0		5	unresolved	number theory|additive combinatorics
+61	open	no	7	0	0	0		5	unresolved	graph theory
+62	open	no	0	0	1	0		5	unresolved	graph theory
+64	falsifiable	$1000	3	5	43	0		5	unresolved	graph theory|cycles
+65	open	no	4	0	0	0		17	unresolved	graph theory|cycles
+66	open	$500	2	0	0	1	New, 15 December 2026: GPT-6.2 Astra's Lean proof, published by Epoch AI on 10 December, builds a set with r(n)/log n → 1/4; we rebuilt it and proved 	5	unresolved	number theory|additive basis
+68	open	no	1	0	0	0		3	unresolved	number theory|irrationality
+70	open	no	0	0	3	0		3	unresolved	graph theory|ramsey theory|set theory
+75	open	no	3	0	0	0		4	unresolved	graph theory|chromatic number
+77	open	$250	3	0	2	0	New, 14 December 2026: Zhipu Zhao, William Booth-Clibborn and Casper Schwahn's bound R(k,k) ≤ 3.4986238^k comes with a Lean proof of about five millio	3	unresolved	graph theory|ramsey theory
+78	open	$100	5	0	0	0		4	unresolved	graph theory|ramsey theory
+80	open	no	1	0	1	0		3	unresolved	graph theory|ramsey theory
+82	open	no	24	0	1	0		3	unresolved	graph theory
+84	open	no	0	1	1	0		3	unresolved	graph theory|cycles
+85	open	no	2	0	1	0		3	unresolved	graph theory|ramsey theory
+86	open	$100	3	0	4	0		3	unresolved	graph theory
+87	open	no	0	0	0	0		3	unresolved	graph theory|ramsey theory
+89	open	$500	0	0	0	0		4	unresolved	geometry|distances
+91	open	no	7	0	2	0		4	unresolved	geometry|distances
+98	open	no	5	0	0	0		4	unresolved	geometry|distances
+99	open	$100	0	0	3	0		3	unresolved	geometry|distances
+100	open	no	2	0	0	0		2	unresolved	geometry|distances
+101	open	$100	0	0	0	0		2	unresolved	geometry
+102	open	no	0	0	3	0		2	unresolved	geometry
+103	open	no	2	0	0	0		2	unresolved	geometry|distances
+104	open	$100	4	0	0	0		2	unresolved	geometry
+107	falsifiable	$500	2	0	0	0		3	unresolved	geometry|convex
+112	open	no	1	0	10	0	New, 16 December 2026: T. S. Orden claims k(n,3) ≤ n² − n + 1 for every n ≥ 6, so k(7,3) ≤ 43. The step from two finite computer searches to every n i	2	unresolved	graph theory|ramsey theory
+114	falsifiable	$250	9	1	0	0		2	unresolved	polynomials|analysis
+117	open	no	1	2	1	1		2	unresolved	group theory
+120	open	$100	3	0	2	0	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, the similarity conjecture for every geometric sequence {qⁿ}	2	unresolved	combinatorics
+122	open	no	5	0	0	0		2	unresolved	number theory
+124	open	no	15	0	0	0		2	unresolved	number theory|base representations|complete sequences
+128	falsifiable	$250	6	1	4	0		3	unresolved	graph theory
+129	open	no	3	0	0	0		2	unresolved	graph theory|ramsey theory
+137	verifiable	no	5	0	7	0		3	solved	number theory|powerful
+141	open	no	4	0	0	0		3	unresolved	additive combinatorics|primes|arithmetic progressions
+142	open	$10000	1	0	11	0	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, new upper bounds on r_k(N) for every k (the asymptotic form	3	unresolved	additive combinatorics|arithmetic progressions
+145	open	no	2	0	0	0		3	unresolved	number theory
+148	open	no	3	0	0	0	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, log log F(k) ≍ k — refereed here 21 Oct with #304, see /day	3	unresolved	number theory|unit fractions
+149	falsifiable	no	4	0	1	0		4	unresolved	graph theory
+151	falsifiable	no	3	1	3	0		4	unresolved	graph theory
+153	open	no	7	1	1	0		2	unresolved	sidon sets
+155	open	no	1	0	1	0		2	unresolved	additive combinatorics|sidon sets
+158	open	no	1	0	1	0		2	unresolved	sidon sets
+159	open	$100	0	0	3	0		2	unresolved	graph theory|ramsey theory
+160	open	no	2	4	1	0		2	unresolved	additive combinatorics|arithmetic progressions
+161	open	$500	3	0	0	0		2	unresolved	combinatorics|ramsey theory|discrepancy|hypergraphs
+162	open	no	4	0	0	0		2	unresolved	combinatorics|ramsey theory|discrepancy
+165	open	$250	5	0	0	0		2	unresolved	graph theory|ramsey theory
+167	falsifiable	no	1	0	6	0		2	unresolved	graph theory
+168	open	no	9	0	0	0		2	unresolved	additive combinatorics
+169	open	no	8	0	1	0		2	unresolved	additive combinatorics|arithmetic progressions
+170	open	no	3	0	2	0		2	unresolved	additive combinatorics
+174	open	no	5	0	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, a full classification of Euclidean Ramsey sets — refereed h	2	unresolved	geometry|ramsey theory
+176	open	no	13	0	3	0	New, 22 December 2026: Alejandro Perez-Valseca's Lean proof, made with OpenAI Codex, of Goss's conjecture N(k,2) ≤ k²: every string of k² signs has a 	2	unresolved	additive combinatorics|arithmetic progressions|discrepancy
+177	open	no	0	0	0	0		2	unresolved	discrepancy|arithmetic progressions
+187	open	no	0	0	0	0		2	unresolved	additive combinatorics|ramsey theory|arithmetic progressions
+188	open	no	4	0	0	0		2	unresolved	geometry|ramsey theory
+195	open	no	0	0	8	0		2	unresolved	arithmetic progressions
+197	open	no	1	0	2	0		2	unresolved	arithmetic progressions
+200	open	no	0	0	1	0		3	unresolved	primes|arithmetic progressions
+201	open	no	0	0	1	0		3	unresolved	additive combinatorics|arithmetic progressions
+203	open	no	15	0	8	0		3	unresolved	primes|covering systems
+208	open	no	1	0	0	0		3	unresolved	number theory
+213	open	no	1	0	0	0		3	unresolved	geometry|distances
+217	open	no	3	0	2	0		3	unresolved	geometry|distances
+218	open	no	14	0	0	0		3	unresolved	number theory|primes
+222	open	no	0	0	1	0		3	unresolved	number theory|squares
+233	open	no	17	0	0	0		3	unresolved	number theory|primes
+234	open	no	1	0	0	0		3	unresolved	number theory|primes
+236	open	no	7	0	1	0		3	unresolved	number theory|primes
+238	open	no	10	0	0	0		3	unresolved	number theory|primes
+241	open	$100	3	0	2	0		3	unresolved	additive combinatorics|sidon sets
+242	falsifiable	no	18	1	0	0		3	unresolved	number theory|unit fractions
+243	open	no	8	0	4	0	New, 18 December 2026: A note by DotCSV, written by OpenAI Codex, proves Σ 1/a_n irrational whenever a_n²/a_(n+1) = 1 + d/n + o(n^(−d)) for an integer	3	unresolved	number theory|irrationality
+244	open	no	2	0	0	0		2	unresolved	number theory|primes
+247	open	no	0	0	1	0		3	unresolved	number theory|irrationality
+249	open	no	3	0	0	0		2	unresolved	number theory|irrationality
+251	open	no	9	1	0	0		7	unresolved	number theory|irrationality
+256	open	no	10	0	0	0		3	unresolved	analysis
+257	open	no	7	0	0	0		3	unresolved	irrationality
+261	open	no	3	0	1	0		4	unresolved	number theory
+263	open	no	6	4	0	0		4	unresolved	irrationality
+264	open	no	15	0	0	0		3	unresolved	irrationality
+265	open	no	3	1	2	0		3	unresolved	irrationality
+269	open	no	8	0	0	0		3	unresolved	irrationality
+271	open	no	8	0	0	0		3	unresolved	additive combinatorics|arithmetic progressions
+272	open	no	7	0	3	0	New, 16 December 2026: S. Jain's Lean proof, checked through his public build (we read the build and its log but did not rebuild it), shows that Szabó	3	unresolved	additive combinatorics|arithmetic progressions
+273	open	no	4	1	11	0		3	unresolved	number theory|covering systems
+274	open	no	3	1	0	0		4	unresolved	group theory|covering systems
+276	open	no	3	0	0	0		6	unresolved	number theory|covering systems
+278	open	no	5	3	0	0		4	unresolved	number theory|covering systems
+279	open	no	12	0	0	0		4	unresolved	number theory|covering systems|primes
+282	open	no	4	0	1	0		4	unresolved	number theory|unit fractions
+287	falsifiable	no	22	0	3	0		4	unresolved	number theory|unit fractions
+288	open	no	7	0	0	0		4	unresolved	number theory|unit fractions
+291	open	no	3	0	2	0		5	unresolved	number theory|unit fractions
+295	open	no	0	2	10	0		4	unresolved	number theory|unit fractions
+301	open	no	6	2	2	0		4	unresolved	number theory|unit fractions
+302	open	no	2	2	10	0		4	unresolved	number theory|unit fractions
+307	verifiable	no	6	0	8	0		4	solved	number theory|unit fractions
+311	open	no	8	0	0	0		4	unresolved	number theory|unit fractions
+312	open	no	8	0	0	0		4	unresolved	number theory|unit fractions
+313	open	no	3	0	0	0		5	unresolved	number theory|unit fractions
+317	open	no	8	0	0	0		5	unresolved	number theory|unit fractions
+319	open	no	0	2	1	0		5	unresolved	number theory|unit fractions
+322	open	no	1	0	0	0		2	unresolved	number theory|powers
+323	open	no	2	0	0	0		2	unresolved	number theory|powers
+324	open	no	3	0	0	0		2	unresolved	number theory|powers|sidon sets
+325	open	no	2	0	0	0		2	unresolved	number theory|powers
+326	open	no	12	0	1	0		2	unresolved	number theory|additive basis
+327	open	no	11	3	1	0	New, 16 December 2026: A reader's verification note (Colby J) reports proofs answering both questions, by Della Pietra (first question yes) and Sawin 	2	unresolved	number theory|unit fractions
+329	open	no	1	0	0	0		2	unresolved	number theory|sidon sets
+332	open	no	1	0	1	0		2	unresolved	number theory
+334	open	no	2	0	0	0		2	unresolved	number theory
+335	open	no	2	0	0	0		2	unresolved	number theory|additive combinatorics
+336	open	no	1	1	0	0		3	partial	number theory|additive basis
+338	open	no	4	1	2	0		2	unresolved	number theory|additive basis
+340	open	no	0	0	1	0		2	unresolved	number theory|additive combinatorics|sidon sets
+342	open	no	19	0	0	0		2	unresolved	number theory
+345	open	no	4	0	0	0		2	unresolved	number theory|complete sequences
+348	open	no	2	2	0	0		2	unresolved	number theory|complete sequences
+349	open	no	12	2	0	0		3	unresolved	number theory|complete sequences
+352	open	no	17	0	1	0		3	unresolved	geometry
+354	open	no	11	1	0	0		2	unresolved	number theory|complete sequences
+357	open	no	11	1	2	0		2	unresolved	number theory
+359	open	no	1	0	0	0		3	unresolved	number theory
+361	open	no	4	2	0	0		3	unresolved	number theory
+364	verifiable	no	6	1	6	0		2	solved	number theory|powerful
+365	open	no	3	0	1	0		3	unresolved	number theory|powerful
+366	verifiable	no	3	2	3	0		2	solved	number theory|powerful
+367	open	no	7	0	0	0		3	unresolved	number theory|powerful
+368	open	no	4	0	0	0		3	unresolved	number theory
+373	open	no	3	0	1	1	New, 13 December 2026: On 12 December OpenAI published a Lean formalization of its claimed proof of the abc conjecture, whose manuscript has not yet b	3	unresolved	number theory|factorials
+374	open	no	1	5	0	0		3	unresolved	number theory
+375	falsifiable	no	7	0	2	0		2	unresolved	number theory|primes
+376	open	no	3	0	0	0		3	unresolved	number theory|binomial coefficients|base representations
+377	open	no	1	0	0	0		3	unresolved	number theory|binomial coefficients
+382	open	no	1	0	3	0		3	unresolved	number theory
+383	open	no	2	1	1	0		3	unresolved	number theory
+385	open	no	2	0	0	0		3	unresolved	number theory
+386	open	no	14	1	1	0		3	unresolved	number theory|binomial coefficients
+388	open	no	10	0	1	0		3	unresolved	number theory
+389	open	no	11	0	1	0		3	unresolved	number theory
+393	open	no	8	0	0	1	New, 13 December 2026: OpenAI's 12 December Lean formalization of its claimed proof of the abc conjecture (manuscript not yet refereed) turns Luca's c	2	unresolved	number theory|factorials
+396	open	no	35	0	1	0		2	unresolved	number theory|binomial coefficients
+400	open	no	11	0	4	0		2	unresolved	number theory|factorials
+404	open	no	7	0	1	0		2	unresolved	number theory|factorials
+406	open	no	5	0	17	0	New, 17 December 2026: Jorge Camarero Vera's Lean proof, written by AI agents under his direction, shows at most 200·X^0.577165 of the first X powers 	2	unresolved	number theory|base representations
+409	open	no	8	0	0	0		2	unresolved	number theory|iterated functions
+410	open	no	2	0	0	0		2	unresolved	number theory|iterated functions
+411	open	no	6	1	1	0		2	unresolved	number theory|iterated functions
+412	open	no	2	0	0	0		2	unresolved	number theory|iterated functions
+413	open	no	3	0	0	0		2	unresolved	number theory|iterated functions
+414	open	no	2	0	0	0		2	unresolved	number theory|iterated functions
+415	open	no	5	0	0	0		2	unresolved	number theory
+416	open	no	0	2	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, an asymptotic equivalent for the number of totient values V	2	unresolved	number theory
+417	open	no	5	0	0	0		2	unresolved	number theory
+420	open	no	1	0	0	0		2	unresolved	number theory
+422	open	no	2	0	0	0		2	unresolved	number theory
+423	open	no	38	0	0	0		2	unresolved	number theory
+425	open	no	7	0	0	0		2	unresolved	number theory|sidon sets
+428	open	no	3	0	0	0		2	unresolved	number theory|primes
+430	open	no	0	0	0	0		2	unresolved	number theory
+432	open	no	1	0	0	0		2	unresolved	number theory
+436	open	no	3	0	1	0		2	unresolved	number theory
+445	open	no	1	0	0	0		2	unresolved	number theory
+450	open	no	0	2	0	0		2	unresolved	number theory|divisors
+451	open	no	6	0	0	0		2	unresolved	number theory
+452	open	no	2	0	1	0		2	unresolved	number theory
+454	open	no	1	0	0	0		2	unresolved	number theory|primes
+455	open	no	0	1	0	0		2	unresolved	number theory
+456	open	no	4	1	1	0		2	unresolved	number theory
+458	falsifiable	no	3	0	3	0		2	unresolved	number theory|primes
+460	open	no	22	0	3	0		2	unresolved	number theory
+461	open	no	8	0	1	0		2	unresolved	number theory|primes
+462	open	no	2	0	2	0		2	unresolved	number theory|primes
+463	open	no	0	0	0	0		2	unresolved	number theory|primes
+467	open	no	1	0	0	0		2	unresolved	number theory
+468	open	no	1	0	0	0		2	unresolved	number theory|divisors
+470	open	$10	2	0	2	0		2	unresolved	number theory|divisors
+472	open	no	1	0	0	0		2	unresolved	number theory
+475	decidable	no	3	0	7	0		2	unresolved	number theory|additive combinatorics
+478	open	no	2	1	0	0		2	unresolved	number theory|factorials
+479	open	no	3	0	1	0		2	unresolved	number theory
+483	open	no	4	0	0	0		2	unresolved	number theory|additive combinatorics|ramsey theory
+488	falsifiable	no	31	3	2	1		2	unresolved	number theory
+495	open	no	0	0	0	0		2	unresolved	diophantine approximation|number theory
+500	open	$500	2	0	1	0		2	unresolved	graph theory|hypergraphs|turan number
+503	open	no	16	0	0	0		2	unresolved	geometry|distances
+506	decidable	no	4	2	0	0		1	unresolved	geometry
+507	open	no	0	0	0	0	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, Heilbronn: for every large n, some n points in the unit squ	2	unresolved	geometry
+508	open	no	1	0	0	0	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, the plane is not 5-colourable (χ ≥ 6) — no proper five-colo	2	unresolved	geometry|ramsey theory
+513	open	no	6	1	1	0		2	unresolved	analysis
+514	open	no	18	0	0	0		2	unresolved	analysis
+517	open	no	1	0	0	0		2	unresolved	analysis
+528	open	no	1	0	0	0		2	unresolved	geometry
+529	open	no	2	0	0	0		2	unresolved	geometry|probability
+530	open	no	1	0	0	0		2	unresolved	number theory|sidon sets
+531	open	no	0	0	2	0		2	unresolved	number theory|ramsey theory
+535	open	no	9	0	1	0		2	unresolved	number theory
+536	open	no	11	2	0	0		2	unresolved	number theory
+538	open	no	0	1	0	0		2	unresolved	number theory
+539	open	no	8	0	2	0		2	unresolved	number theory|additive combinatorics
+544	open	no	2	0	0	0		2	unresolved	graph theory|ramsey theory
+545	open	no	16	0	2	0		2	unresolved	graph theory|ramsey theory
+551	decidable	no	1	0	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, R(C_m, K_n) = (m−1)(n−1)+1 for all m ≥ n ≥ 3 except (3,3) —	1	unresolved	graph theory|ramsey theory
+552	open	$100	1	0	3	0	New, 21 December 2026: Juanfran Alcántara's written proof (made with OpenAI Codex) that R(C4, K_{1,n}) = q² − q + 4 at n = (q − 1)² + 3 for every powe	2	unresolved	graph theory|ramsey theory
+554	open	no	4	0	1	0		2	unresolved	graph theory|ramsey theory
+555	open	no	1	0	0	0		2	unresolved	graph theory|ramsey theory
+556	decidable	no	2	0	4	0	New, 16 December 2026: R(C4, C7, C7) = 15, a value Radziszowski's survey leaves blank, is now verified: we replayed R. R. Kawane's DRAT proof of the u	1	unresolved	graph theory|ramsey theory
+558	open	no	0	0	3	0		2	unresolved	graph theory|ramsey theory
+560	open	no	0	0	0	0		2	unresolved	graph theory|ramsey theory
+561	open	no	5	2	2	1		2	unresolved	graph theory|ramsey theory
+562	open	no	0	0	0	0		2	unresolved	graph theory|ramsey theory|hypergraphs
+563	open	no	2	0	2	0		2	unresolved	graph theory|ramsey theory|hypergraphs
+564	open	$500	0	0	0	0		3	unresolved	graph theory|ramsey theory|hypergraphs
+567	open	no	1	0	0	0		3	unresolved	graph theory|ramsey theory
+568	open	no	0	0	0	0		3	unresolved	graph theory|ramsey theory
+572	open	no	3	0	0	0		2	unresolved	graph theory|turan number|cycles
+576	open	no	0	0	0	0		2	unresolved	graph theory|turan number
+579	open	no	0	0	0	0		2	unresolved	graph theory|turan number
+580	decidable	no	2	2	4	0		1	unresolved	graph theory
+583	falsifiable	no	5	0	2	0	New, 18 December 2026: Justin Williams's notes on Gallai's path conjecture: we checked that a published theorem of Javadi and Miralaei gives odd semi-	2	unresolved	graph theory
+584	open	no	4	0	0	0		2	unresolved	graph theory|cycles
+585	open	no	0	0	1	0		2	unresolved	graph theory|cycles
+589	open	no	1	0	0	0		2	unresolved	geometry
+592	open	$1000	1	0	3	1	New, 18 December 2026: A Lean proof written by an OpenAI Codex agent at Joaquín Sanchez Foschiatti's request answers it completely: yes exactly when β	2	unresolved	set theory|ramsey theory
+593	open	$500	1	4	0	1		2	unresolved	set theory|graph theory|hypergraphs|chromatic number
+596	open	no	1	0	1	0		2	unresolved	graph theory|ramsey theory|set theory
+597	open	no	0	1	0	0		2	unresolved	graph theory|ramsey theory|set theory
+598	open	no	8	0	0	0		2	unresolved	set theory|ramsey theory
+600	open	no	1	0	2	0		2	unresolved	graph theory
+602	open	no	1	1	0	0		3	solved	combinatorics|set theory
+609	open	no	1	1	0	0		2	unresolved	graph theory|ramsey theory
+611	open	no	0	0	0	0		2	unresolved	graph theory
+612	open	no	6	0	2	0		2	unresolved	graph theory
+614	open	no	1	0	1	0		2	unresolved	graph theory
+616	open	no	6	0	3	0		3	unresolved	graph theory
+617	falsifiable	no	2	12	1	0		2	unresolved	graph theory
+626	open	no	0	0	0	0		3	unresolved	graph theory|chromatic number|cycles
+627	open	no	1	0	1	0		3	unresolved	graph theory|chromatic number
+628	falsifiable	no	3	0	7	0		2	unresolved	graph theory|chromatic number
+629	open	no	4	0	0	0		4	unresolved	graph theory|chromatic number
+634	open	$25	0	2	1	0	New, 16 December 2026: A reader's verification note (Colby J) finds that only prime n follows from Harries' version 2, and that composite n remain ope	3	unresolved	geometry
+635	open	no	6	0	7	0	New, 20 December 2026: Juan Soriano's Lean proof, written with OpenAI Codex, gives the exact maximum for every N < 6t (a pull request to Foundation-0/	3	unresolved	number theory
+638	open	no	8	0	0	0		2	unresolved	graph theory|ramsey theory
+640	open	no	3	0	0	0		2	unresolved	graph theory|chromatic number
+642	open	no	4	0	0	0		3	unresolved	graph theory|cycles
+644	open	no	1	0	8	0		3	unresolved	combinatorics
+647	verifiable	£25	18	0	8	0		2	solved	number theory
+653	open	no	0	3	4	0		4	unresolved	geometry|distances
+654	open	no	2	0	0	0		3	unresolved	geometry|distances
+657	open	no	7	0	2	0		2	unresolved	geometry|distances
+660	open	no	3	0	0	0		2	unresolved	geometry|distances|convex
+661	open	$50	1	0	1	0		2	unresolved	geometry|distances
+662	open	no	4	2	0	0		2	unresolved	geometry|distances
+663	open	no	1	0	1	0		2	unresolved	number theory
+665	open	no	1	0	1	0		2	unresolved	combinatorics
+667	open	no	1	0	2	0		2	unresolved	graph theory|ramsey theory
+668	open	no	3	0	0	0		2	unresolved	geometry|distances
+669	open	no	0	0	0	0		2	unresolved	geometry
+671	open	$250	5	3	1	0		2	unresolved	analysis
+672	verifiable	no	4	0	0	0		3	solved	number theory
+675	open	no	7	2	0	0		2	unresolved	number theory
+676	open	no	9	1	0	0		2	unresolved	number theory
+677	falsifiable	no	8	0	34	0	New, 17 December 2026: Length five (lcm of five consecutive integers): Ethan Cheung Wang's v165.8 reduces it to integer points on seven genus-2 curves	3	unresolved	number theory
+679	open	no	4	0	1	0		2	unresolved	number theory
+680	open	no	0	0	0	0		2	unresolved	number theory|primes
+681	open	no	5	0	0	0		2	unresolved	number theory|primes
+683	open	no	6	0	0	0		2	unresolved	number theory|primes|binomial coefficients
+684	open	no	27	2	0	0		2	unresolved	number theory|primes|binomial coefficients
+685	open	no	4	0	0	0		2	unresolved	number theory|primes|binomial coefficients
+686	open	no	37	0	9	0		2	unresolved	number theory
+687	open	$1000	1	0	0	0		2	unresolved	number theory
+688	open	no	0	0	0	0		2	unresolved	number theory
+691	open	no	4	0	3	0		2	unresolved	number theory
+693	open	no	0	0	0	0		2	unresolved	number theory|divisors
+695	open	no	1	0	0	0		2	unresolved	number theory
+699	falsifiable	no	9	4	4	0		2	unresolved	number theory|binomial coefficients
+700	open	no	6	2	2	0		2	unresolved	number theory|binomial coefficients
+704	open	no	5	0	1	0		2	unresolved	graph theory|geometry|chromatic number
+706	open	no	1	0	0	0		2	unresolved	graph theory|chromatic number
+708	open	$100	1	2	4	1	New, 14 December 2026: We have now rebuilt John Tripodo's 12 December Lean proof of g(n) ≤ 2n too: no hypothesis, standard axioms only, and it proves 	2	unresolved	number theory
+709	open	no	3	0	1	0		2	unresolved	number theory
+710	open	₹2000	7	2	0	0		2	unresolved	number theory
+711	open	₹1000	8	0	2	0		2	unresolved	number theory
+712	open	$500	0	0	1	0		3	partial	graph theory|turan number|hypergraphs
+713	open	$500	3	0	0	0		2	unresolved	graph theory|turan number
+714	open	no	0	0	0	0		2	unresolved	graph theory|turan number
+719	open	no	1	1	46	0	New, 20 December 2026: Javi Lopez's Lean proof, developed with OpenAI Codex (GPT-6) under his direction, proves the bound for every n once r + 1 ≥ 2^1	2	unresolved	graph theory|hypergraphs
+723	falsifiable	no	0	0	0	0		2	unresolved	combinatorics
+724	open	no	0	0	0	0		2	unresolved	combinatorics
+726	open	no	6	2	0	0		2	unresolved	number theory
+727	open	no	7	1	0	0		2	unresolved	number theory|factorials
+731	open	no	9	1	0	0		2	unresolved	number theory|binomial coefficients
+734	open	no	3	0	4	0	New, 16 December 2026: Reid Ryo Kawane's Lean proof, which we built (standard axioms only; a deliberately false variant fails), shows that for large n	2	unresolved	combinatorics
+738	open	no	1	0	0	0		3	unresolved	graph theory|chromatic number
+743	falsifiable	no	6	0	1	0		2	unresolved	graph theory
+749	open	no	12	0	2	0		3	unresolved	additive combinatorics
+757	open	no	7	0	8	0	New, 17 December 2026: The lower bound is 6/11 (Pan Arabica Systems' Lean proof, verified here on 13 December), so 6/11 ≤ c* ≤ 5/9. A reader's note gi	3	unresolved	geometry|distances|sidon sets
+761	open	no	1	0	0	0		3	unresolved	graph theory|chromatic number
+766	open	no	0	0	2	0		3	unresolved	graph theory|turan number
+768	open	no	6	2	0	1		4	unresolved	number theory
+770	open	no	6	1	0	0		4	unresolved	number theory
+773	open	no	11	0	2	0		3	unresolved	number theory|sidon sets|squares
+774	open	no	2	0	0	0		3	unresolved	number theory
+776	open	no	9	3	1	0		3	unresolved	combinatorics
+778	open	no	1	2	13	0	New, 16 December 2026: The one-edge-each games, solved exactly for K7 and K8 (submission by JVMAI, with strategy certificates; re-solved by our own se	3	unresolved	graph theory
+779	falsifiable	no	5	0	3	0		2	unresolved	number theory|primes
+782	open	no	1	0	1	0	New, 13 December 2026: Part (ii) is known to follow from a uniform bound on rational points of curves. OpenAI's 12 December manuscripts claim such a b	3	unresolved	number theory
+786	open	no	10	2	1	0	New, 16 December 2026: A reader's verification note (Colby J) reports Li's proofs that both questions have answer no; Formal Conjectures still lists b	3	unresolved	number theory
+787	open	no	5	0	2	0		3	unresolved	additive combinatorics
+788	open	no	14	2	1	0		3	unresolved	additive combinatorics
+789	open	no	0	2	0	0		4	unresolved	additive combinatorics
+790	open	no	1	2	2	0		2	unresolved	additive combinatorics
+791	open	no	2	0	0	0		2	unresolved	additive combinatorics
+792	open	no	3	2	0	0		2	unresolved	additive combinatorics
+802	open	no	1	0	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, α ≫ n·log d / d for K_r-free graphs (Ajtai–Erdős–Komlós–Sze	3	unresolved	graph theory
+805	open	no	0	0	0	0		3	unresolved	graph theory
+810	open	no	9	0	0	0		2	unresolved	graph theory|ramsey theory
+811	open	no	2	0	2	0		2	unresolved	graph theory|ramsey theory
+812	open	no	0	0	0	0		2	unresolved	graph theory|ramsey theory
+813	open	no	0	0	1	1		2	unresolved	graph theory
+819	open	no	2	0	2	0		2	unresolved	additive combinatorics
+820	open	no	3	2	0	0		2	unresolved	number theory
+826	open	no	2	0	0	0		2	unresolved	number theory
+827	open	no	7	0	31	0		2	unresolved	geometry
+828	open	no	2	0	0	0		2	unresolved	number theory
+829	open	no	2	0	0	0		2	unresolved	number theory
+830	open	no	0	0	0	0		2	unresolved	number theory
+831	open	no	2	0	3	0		2	unresolved	geometry
+835	verifiable	no	9	0	17	0		2	solved	graph theory|hypergraphs
+837	open	no	0	0	1	0	New, 20 December 2026: Abraham Ledesma Márquez's Lean proof of non-jumps for 3-graphs at about 0.2404, 0.2426 and 0.2431, infinitely many of them and 	2	unresolved	graph theory|hypergraphs
+838	open	no	3	0	0	0		2	unresolved	geometry|convex
+839	open	no	2	0	10	0	New, 21 December 2026: Two notes by DotCSV, written by OpenAI Codex: one such sequence has reciprocal sum at least (log x)·exp(−C√(log log x)) (the be	2	unresolved	number theory
+840	open	no	0	0	3	0		2	unresolved	additive combinatorics|sidon sets
+848	decidable	no	48	2	3	0		5	unresolved	number theory
+849	open	no	0	0	2	0		2	unresolved	number theory|binomial coefficients
+850	verifiable	no	4	0	9	0		3	solved	number theory|primes
+852	open	no	8	0	0	0		2	unresolved	number theory|primes
+853	open	no	3	0	0	0		2	unresolved	number theory|primes
+854	open	no	7	1	0	0		2	unresolved	number theory
+855	open	no	5	0	0	0		2	unresolved	number theory|primes
+856	open	no	18	1	1	0		2	unresolved	number theory
+859	open	no	0	1	0	0		2	unresolved	number theory|divisors
+860	open	no	3	4	0	0		2	unresolved	number theory|primes
+864	open	no	2	0	8	0		2	unresolved	number theory|sidon sets|additive combinatorics
+866	open	no	5	0	1	0		2	unresolved	number theory|additive combinatorics
+870	open	no	10	0	0	0		2	unresolved	number theory|additive basis
+872	open	no	36	2	1	0		2	unresolved	number theory|primitive sets
+873	open	no	10	0	0	0		4	unresolved	number theory
+875	open	no	7	0	0	0		4	unresolved	additive combinatorics
+876	open	no	1	3	0	0		2	unresolved	additive combinatorics
+878	open	no	10	0	0	0		2	unresolved	number theory
+879	open	no	2	0	0	0		3	unresolved	number theory
+883	open	no	3	3	1	0		2	unresolved	number theory|graph theory
+885	open	no	4	0	0	0		2	unresolved	number theory|divisors
+886	open	no	4	0	0	0		2	unresolved	number theory|divisors
+887	open	no	4	0	2	1	New, 14 December 2026: Christopher Bowes's Lean proof gives at most five divisors in (√n, √n + Cn^{1/4}) for large n, with five attained, so the least	2	unresolved	number theory|divisors
+889	open	no	2	0	0	0		2	unresolved	number theory
+890	open	no	7	0	0	0		2	unresolved	number theory|primes
+891	open	no	3	0	1	0		2	unresolved	number theory
+892	open	no	2	0	0	0		2	unresolved	number theory|primitive sets
+893	open	no	0	0	0	0		2	unresolved	number theory|divisors
+901	open	no	1	0	1	0	New, 20 December 2026: Abraham Ledesma Márquez's Lean proof that m(5) ≥ 37 (any family of at most 36 five-element sets can be 2-coloured with no set a	2	unresolved	combinatorics|hypergraphs
+902	open	no	4	0	3	0		2	unresolved	graph theory
+906	open	no	13	2	1	0		2	unresolved	analysis|iterated functions
+912	open	no	2	0	0	0		2	unresolved	number theory|factorials
+913	open	no	3	0	0	0		2	unresolved	number theory
+917	open	no	0	1	3	0		2	unresolved	graph theory|chromatic number
+919	open	no	0	0	1	0		2	unresolved	graph theory|chromatic number
+928	open	no	2	0	0	0		2	unresolved	number theory
+929	open	no	1	0	0	0		2	unresolved	number theory
+930	open	no	1	0	1	0		2	unresolved	number theory
+931	open	no	9	0	0	0		2	unresolved	number theory
+932	open	no	9	0	1	0		2	unresolved	number theory
+933	open	no	5	0	0	0		2	unresolved	number theory
+934	open	no	6	2	1	0		2	unresolved	graph theory
+935	open	no	12	0	1	0	New, 13 December 2026: Steven Kearney's Lean package proves all three of Formal Conjectures' parts, parts (i) and (iii) through OpenAI's 12 December L	2	unresolved	number theory|powerful
+936	open	no	6	0	0	0	New, 13 December 2026: Lean compositions deriving these statements from OpenAI's 12 December Lean formalization of the abc conjecture appeared on GitH	2	unresolved	number theory|powerful
+938	open	no	2	0	1	0	New, 17 December 2026: Friedrich Eibl's Lean proof bounds the number of such progressions up to X by about X^{9/20} (the trivial bound is X^{1/2}). We	2	unresolved	number theory|powerful
+939	open	no	9	0	0	0		2	unresolved	number theory|powerful
+940	open	no	8	1	0	0		2	unresolved	number theory|powerful
+942	open	no	12	0	0	0		2	unresolved	number theory|powerful
+945	open	no	3	0	0	0		2	unresolved	number theory|divisors
+949	open	no	8	0	2	0	New, 15 December 2026: Ziyu Neroli's Lean proof (13 December) that both answers are consistent with ZFC rebuilt here with the standard axioms, and on 	2	unresolved	ramsey theory
+950	open	no	3	0	1	0		2	unresolved	number theory|primes
+951	open	no	22	0	0	0		2	unresolved	number theory
+953	open	no	17	0	0	0		2	unresolved	geometry|distances
+954	open	no	3	0	1	0		2	unresolved	number theory
+955	open	no	2	0	0	0		2	unresolved	number theory
+956	open	no	7	0	1	0		2	unresolved	geometry|distances|convex
+959	open	no	0	3	2	0		2	unresolved	geometry|distances
+961	open	no	1	0	0	0		2	unresolved	number theory
+962	open	no	5	0	0	0		2	unresolved	number theory
+963	open	no	20	0	0	0		2	unresolved	number theory
+969	open	no	0	0	0	0		2	unresolved	number theory
+971	open	no	3	2	0	0		2	unresolved	number theory
+972	open	no	2	0	0	0		2	unresolved	number theory
+975	open	no	4	0	0	0		2	unresolved	number theory|divisors|polynomials
+976	open	no	3	0	0	0		2	unresolved	number theory
+978	open	no	16	0	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, n⁴+2 is squarefree with positive density; (d−2)-power-free 	2	unresolved	number theory
+979	open	no	13	0	0	0		2	unresolved	number theory
+982	falsifiable	no	1	1	4	0	New, 16 December 2026: Doruk Yüksel's Lean proof that every n ≥ 3 points in strictly convex position have a point with at least ⌈0.41508n − 1/2⌉ disti	2	unresolved	geometry|convex|distances
+983	open	no	7	0	1	0		2	unresolved	number theory
+985	open	no	2	0	0	0		2	unresolved	number theory
+993	falsifiable	no	7	4	0	0		2	unresolved	graph theory
+996	open	no	1	2	0	0		2	unresolved	analysis
+1002	open	no	2	4	1	0		2	unresolved	analysis|diophantine approximation
+1003	open	no	5	0	0	0		2	unresolved	number theory
+1004	open	no	7	0	0	0		2	unresolved	number theory
+1011	open	no	10	0	2	0		2	unresolved	graph theory
+1013	open	no	15	0	1	0		2	unresolved	graph theory|chromatic number
+1016	open	no	1	2	1	0		2	unresolved	graph theory|cycles
+1017	open	no	3	0	2	0		2	unresolved	graph theory
+1020	falsifiable	no	6	1	6	0	New, 18 December 2026: Lean proofs now settle, at every n and with the best families named: six- and seven-element sets with no four pairwise disjoint	2	unresolved	graph theory|hypergraphs
+1029	open	$100	1	0	0	0		2	unresolved	graph theory|ramsey theory
+1030	open	no	2	0	0	0		2	unresolved	graph theory|ramsey theory
+1032	open	no	3	0	0	0		2	unresolved	graph theory|chromatic number
+1035	open	no	6	0	1	0		2	unresolved	graph theory
+1038	open	no	142	5	1	0		2	unresolved	analysis
+1039	open	no	16	1	1	0		2	unresolved	analysis|polynomials
+1040	open	no	3	3	1	0	New, 16 December 2026: A reader's verification note (Colby J) reports four claims (Tzachristas, Gessel, shlummi, and a Lean-only proof by Kitamura) th	2	unresolved	analysis
+1045	open	no	48	2	0	0		2	unresolved	analysis
+1049	open	no	4	0	0	0		2	unresolved	irrationality
+1052	open	$10	0	0	1	0		3	unresolved	number theory
+1053	open	no	0	0	0	0		2	unresolved	number theory
+1055	open	no	0	0	1	0		2	unresolved	number theory|primes
+1056	open	no	9	0	1	0		2	unresolved	number theory
+1057	open	no	2	0	0	0		2	unresolved	number theory
+1059	open	no	0	3	0	0		2	unresolved	number theory|primes
+1060	open	no	8	0	1	0		2	unresolved	number theory
+1061	open	no	4	1	0	0		2	unresolved	number theory
+1063	open	no	12	2	0	0		2	unresolved	number theory
+1065	open	no	1	0	0	0		2	unresolved	number theory
+1066	open	no	4	0	1	0		2	unresolved	graph theory|planar graphs
+1068	open	no	2	0	0	0		2	unresolved	graph theory|set theory|chromatic number
+1070	open	no	8	1	1	0		2	unresolved	geometry
+1072	open	no	1	0	0	0		2	unresolved	number theory
+1073	open	no	0	0	1	0		2	unresolved	number theory
+1074	open	no	5	0	0	0		2	unresolved	number theory
+1075	open	no	3	1	0	0		2	unresolved	hypergraphs
+1082	falsifiable	no	22	0	0	0		2	unresolved	geometry|distances
+1083	open	no	2	0	0	1	Newer public claim (6 Oct 2026): OpenAI's internal-model release claims, for this problem, at least c_d·n^(2/d) distinct distances in ℝ^d — family 166	2	unresolved	geometry|distances
+1084	open	no	5	0	0	0		2	unresolved	geometry|distances
+1085	open	no	1	0	1	0		2	unresolved	geometry|distances
+1086	open	no	0	0	1	0		2	unresolved	geometry|distances
+1087	open	no	1	0	1	0		2	unresolved	geometry|distances
+1088	open	no	0	0	3	1	New, 21 December 2026: Erdős's question here (is f_d(n) = 2^{o(d)}?) has a yes answer, and for each fixed n, f_d(n) is now known to be at most a polyn	2	unresolved	geometry
+1093	open	no	3	0	4	0		2	unresolved	number theory|binomial coefficients
+1094	open	no	1	0	3	0		2	unresolved	number theory|binomial coefficients
+1095	open	no	9	2	1	0		2	unresolved	number theory|binomial coefficients
+1100	open	no	7	3	0	0		2	unresolved	number theory|divisors
+1101	open	no	3	0	0	0		2	unresolved	number theory
+1103	open	no	7	2	1	0		2	unresolved	number theory
+1104	open	no	2	0	0	0		2	unresolved	graph theory|chromatic number
+1106	open	no	1	0	0	0		2	unresolved	number theory
+1107	open	no	1	0	0	0		2	unresolved	number theory|powerful
+1108	open	no	2	0	1	0		2	unresolved	number theory|factorials
+1109	open	no	3	0	3	0		2	unresolved	number theory
+1110	open	no	4	4	0	0		2	unresolved	number theory
+1113	open	no	1	0	0	0		3	unresolved	number theory|covering systems
+1117	open	no	1	1	0	0		2	unresolved	analysis
+1120	open	no	4	0	5	0		2	unresolved	analysis
+1122	open	no	1	1	0	0		2	unresolved	number theory
+1131	open	no	6	0	1	1		2	unresolved	analysis|polynomials
+1135	open	$500	6	0	0	0		2	unresolved	number theory|iterated functions
+1137	open	no	4	0	0	0		1	unresolved	number theory|primes
+1142	open	no	5	0	0	0		1	unresolved	number theory|primes
+1143	open	no	6	0	0	0		1	unresolved	number theory|primes
+1145	open	no	4	0	0	0		1	unresolved	additive combinatorics|additive basis
+1146	open	no	2	0	6	0		1	unresolved	number theory
+1151	open	no	7	0	1	1		1	unresolved	analysis|polynomials
+1152	open	no	0	1	0	0		1	unresolved	analysis|polynomials
+1155	open	no	1	0	0	0		1	unresolved	graph theory
+1156	open	no	1	0	0	0		1	unresolved	graph theory|chromatic number
+1157	open	no	0	0	0	0		2	unresolved	hypergraphs|turan number
+1158	open	no	1	0	7	0		1	unresolved	hypergraphs|turan number
+1159	open	no	1	0	1	0		1	unresolved	combinatorics
+1160	falsifiable	no	4	0	0	0		2	unresolved	group theory
+1162	open	no	0	2	0	0		1	unresolved	group theory
+1163	open	no	2	1	0	0		1	unresolved	group theory
+1167	open	no	3	0	1	0		1	unresolved	set theory|ramsey theory
+1170	open	no	1	0	2	1	New, 20 December 2026: DotCSV's proof, developed with OpenAI Codex (GPT-6), that ω₂ → (α)²₂ fails for α = ω₁² + ω² in ZFC, so the relation cannot hold	1	unresolved	set theory|ramsey theory
+1172	open	no	2	0	0	0		1	unresolved	set theory|ramsey theory
+1175	open	no	1	0	1	0		1	unresolved	set theory|chromatic number
+1177	open	no	2	1	0	0		1	unresolved	set theory|chromatic number|hypergraphs
+1178	open	no	1	0	3	0		1	unresolved	graph theory|hypergraphs
+1181	open	no	0	0	0	0		1	unresolved	number theory
+1183	open	no	11	1	0	0		1	unresolved	combinatorics|ramsey theory
+1184	open	no	1	0	1	0		1	unresolved	number theory|primes
+1186	open	no	0	1	1	0		1	unresolved	additive combinatorics|arithmetic progressions
+1189	open	no	7	2	0	0		1	unresolved	number theory|covering systems
+1191	open	$1000	0	0	1	0		1	unresolved	additive combinatorics|sidon sets
+1192	open	no	0	0	3	0		1	unresolved	additive combinatorics|additive basis
+1194	open	no	8	0	0	0		2	unresolved	additive combinatorics|additive basis|sidon sets
+1199	open	no	4	0	0	1		1	unresolved	additive combinatorics|ramsey theory
+1200	open	no	1	0	0	0		1	unresolved	number theory|primes
+1203	open	no	0	0	1	0		1	unresolved	number theory
+1204	open	no	1	0	0	0		1	unresolved	number theory
+1206	open	no	2	0	3	0		1	unresolved	number theory|sidon sets
+1207	open	no	1	0	0	0		1	unresolved	geometry|distances
+1208	open	no	6	0	1	0		1	unresolved	geometry|distances
+1209	open	no	9	0	0	0		1	unresolved	number theory
+1210	open	no	3	0	2	0		1	unresolved	number theory
+1218	open	no	1	2	1	0		1	unresolved	ramsey theory|set theory
+1221	open	no	0	2	0	0		1	unresolved	analysis|distribution
