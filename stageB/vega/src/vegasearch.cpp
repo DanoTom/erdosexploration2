@@ -57,6 +57,7 @@ struct SmallLP{ // returns max; +inf never (w>=0 included); infeasible -> -inf
   }
 };
 
+static const int ZT[6]={0,4,2,6,3,5}; /* thresholds in eighths */
 struct Col{ int type; int a,b; vector<int> l; }; // type 0: t ; 1: product g_a g_b ; 2: strategy (a=T,b=p) ; 3: square l
 struct Cell{ vector<signed char> ov,cv; bool ccdone=false; bool fresh=false; vector<Form> G; vector<Col> bas; vector<double> Bi; V x; int depth; vector<pair<int,int>> strats; vector<vector<int>> sq; string path; };
 
@@ -70,8 +71,8 @@ static void colvec(const Cell&C,const Col&c,V&v){
     else{
       for(int i=0;i<k;i++)if(T>>i&1)for(int j=i+1;j<k;j++)if((T>>j&1)&&(nb[i]>>j&1)) v[idx[i][j]]-=1;
       for(int u=0;u<k;u++) if((T>>u&1)&&(nb[p]>>u&1)) for(int j=0;j<k;j++) v[idx[u][j]]-= 0.5-((T>>j)&1);
-      for(int w=0;w<2;w++){ int q=npart(p,w); if(q<0)continue; int u=pp[q]+pq[q]-p; if(!(T>>u&1))continue; int d=(var>>(2*w))&3; // theta*e_pu <= (0) rem*w_u ; (1) e ; (2) e/2 if rem<=w_p/2 ; (3) e/2+(rem-w_p/2)w_u if rem>=w_p/2
-        if(d==0||d==3)for(int j=0;j<k;j++) v[idx[u][j]]-= 0.5-((T>>j)&1); if(d==3)v[idx[u][p]]+=0.5; if(d==1)v[NQ+q]-=1; if(d>=2)v[NQ+q]-=0.5; }
+      for(int w=0;w<2;w++){ int q=npart(p,w); if(q<0)continue; int u=pp[q]+pq[q]-p; if(!(T>>u&1))continue; int d=(var>>(4*w))&15; // theta*e_pu <= z*e+(rem-z*w_p)*w_u if theta>=z (d odd >=3; d=0: z=0) ; <= z*e if theta<=z (d even >=2; d=1: z=1)
+        double z=d==0?0:d==1?1:ZT[d/2]/8.0; if(d==0||(d>=3&&d%2==1)){for(int j=0;j<k;j++) v[idx[u][j]]-= 0.5-((T>>j)&1); v[idx[u][p]]+=z;} v[NQ+q]-=z; }
       for(int q=0;q<ne;q++) if((T>>pp[q]&1)&&(T>>pq[q]&1)) v[NQ+q]-=1;
     }
   } else if(c.type==4){ for(int j=0;j<N;j++)v[j]=-QC[c.a][j]; }
@@ -172,12 +173,13 @@ static double maxform(const Cell&C,const vector<long long>&z){ V c(k); for(int i
 static vector<long long> hT(unsigned T){vector<long long>z(k);for(int i=0;i<k;i++)z[i]=2*(long long)((T>>i)&1)-1;return z;} // 2w(T)-s
 static vector<long long> neg(vector<long long>z){for(auto&x:z)x=-x;return z;}
 
-static int vmid(int pv){int r=0;for(int g=0;g<2;g++){int d=pv>>(5+2*g)&3;if(d==2)r|=1;if(d==3)r|=2;}return r;}
-static vector<long long> midf(int T,int p);
-static bool midok(const Cell&C,int T,int pv){int m=vmid(pv); if(!m)return true; if(m==3)return false; auto z=midf(T,pv&31); return maxform(C,m==1?z:neg(z))<=1e-9;}
+
+static int APEX=envi("APEX",30); static long napex=0;
+static vector<vector<long long>> conds(int T,int pv){ vector<vector<long long>> r; int p=pv&31; for(int g=0;g<2;g++){ int d=pv>>(5+4*g)&15; if(d<2)continue; vector<long long> z(k); long long g_=0; for(int i=0;i<k;i++){ z[i]=8*(1-2*(long long)((T>>i)&1))-(i==p?2*ZT[d/2]:0); if(d%2==0)z[i]=-z[i]; g_=__gcd(g_,z[i]<0?-z[i]:z[i]); } for(auto&x:z)x/=g_; r.push_back(z); } return r; } // forms that must be >=0
+static bool midok(const Cell&C,int T,int pv){ if(!(pv>>5&0xEE))return true; for(auto&z:conds(T,pv))if(maxform(C,neg(z))>1e-9)return false; return true; }
 struct Cand{double v;int T,p;};
 static int PN[20][2];
-static vector<long long> midf(int T,int p){vector<long long>z(k);for(int i=0;i<k;i++)z[i]=1-2*(long long)((T>>i)&1)-(i==p);return z;} // s-2w(T)-w_p
+static int FINE=envi("FINE",2);
 static void rankS(const YInfo&I,double lim,vector<Cand>&out,double*wbar){ Tm tm(3);
   int F=1<<k; static vector<double> e,w,M; e.resize(F);w.resize(F);M.resize((size_t)F*k);
   double s=0; for(int i=0;i<k;i++){wbar[i]=max(0.0,I.y[i]);s+=wbar[i];} for(int i=0;i<k;i++)wbar[i]/=s;
@@ -188,10 +190,12 @@ static void rankS(const YInfo&I,double lim,vector<Cand>&out,double*wbar){ Tm tm(
     if(e[T]>lim+0.02) continue;
     double*a=&M[(size_t)T*k];
     for(int p=0;p<k;p++)if(!(T>>p&1)&&w[T]+wbar[p]>=0.5-1e-9){ double v=e[T]; unsigned x=T&nb[p]; while(x){int u=__builtin_ctz(x);x&=x-1;v+=0.5*I.y[u]-a[u];}
-      double v1=v; int var=0,var1=0; double rm=0.5-w[T]-0.5*wbar[p];
-      for(int g=0;g<2;g++){ int q=PN[p][g]; if(q<0)continue; int u=pp[q]+pq[q]-p; if(!(T>>u&1))continue; double A=0.5*I.y[u]-a[u],B=I.e[q],Cc=rm<=0?0.5*B:0.5*B+A-0.5*I.Y[p][u];
-        if(A<=B)v+=A;else{v+=B;var|=1<<(2*g);} if(Cc<min(A,B)-1e-12){v1+=Cc;var1|=(rm<=0?2:3)<<(2*g);} else if(A<=B)v1+=A; else {v1+=B;var1|=1<<(2*g);} }
-      if(v<lim) out.push_back({v,T,p|var<<5}); if(var1!=var&&v1<lim) out.push_back({v1,T,p|var1<<5}); }
+      double vv[4]={v,v,v,v}; int va[4]={0,0,0,0}; double th=min(1.0,max(0.0,(0.5-w[T])/max(wbar[p],1e-300)));
+      for(int g=0;g<2;g++){ int q=PN[p][g]; if(q<0)continue; int u=pp[q]+pq[q]-p; if(!(T>>u&1))continue; double A=0.5*I.y[u]-a[u],B=I.e[q],D=I.Y[p][u];
+        double bv=min(A,B); int bd=A<=B?0:1; vv[0]+=bv; va[0]|=bd<<(4*g);
+        for(int L=1;L<=FINE;L++){ double lo=0,hi=1; int dl=0,dh=1; int nz=L==1?1:L==2?3:5; for(int t=1;t<=nz;t++){ double z=ZT[t]/8.0; if(z<=th&&z>lo){lo=z;dl=2*t+1;} if(z>=th&&z<hi){hi=z;dh=2*t;} }
+          double c1=lo*B+A-lo*D,c2=hi*B; double c=min(c1,c2); if(c<bv-1e-13){bv=c;bd=c1<=c2?dl:dh;} vv[L]+=bv; va[L]|=bd<<(4*g); } }
+      for(int L=0;L<=FINE;L++) if(vv[L]<lim&&(L==0||va[L]!=va[L-1])) out.push_back({vv[L],T,p|va[L]<<5}); }
   }
   sort(out.begin(),out.end(),[](const Cand&a,const Cand&b){return a.v<b.v;});
 }
@@ -248,14 +252,14 @@ static void leaf(const Cell&C,const char*tag){
     if(c.type==0)fprintf(out,"t %.12g\n",x);
     else if(c.type==1)fprintf(out,"c %d %d %.12g\n",c.a,c.b,x/(C.G[c.a].nrm*C.G[c.b].nrm));
     else if(c.type==4)fprintf(out,"h %d %.12g\n",c.a,x*QCn[c.a]);
-    else if(c.type==6)continue;
+    else if(c.type==6)fprintf(out,"z %d %.12g\n",c.a,x);
     else if(c.type==7){ const CCon&q=CC[c.a]; fprintf(out,"m %d %d %d %d %d %d %.12g",q.id[0],q.id[1],GV[q.id[2]][0],GV[q.id[2]][1],GV[q.id[3]][0],GV[q.id[3]][1],x*q.nrm); for(auto&fz:q.f){ V f(k); for(int i=0;i<k;i++)f[i]=-(double)fz[i]; vector<int> bs; double v=SmallLP::solve(C.G,f,&bs); fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); } fprintf(out,"\n"); }
     else if(c.type==5){ const Ord&q=OP[c.a]; fprintf(out,"o %d ",q.O); for(size_t i=0;i<q.o.size();i++)fprintf(out,"%s%d",i?",":"",q.o[i]); fprintf(out," %.12g",x); V f(k); for(int i=0;i<k;i++)f[i]=-(double)q.val[i]; vector<int> bs; double v=SmallLP::solve(C.G,f,&bs); fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); fprintf(out,"\n"); }
     else if(c.type==2){fprintf(out,"s %d %d %.12g",c.a,c.b,x);
       if(c.a>=0){ // bases of the two small LPs that prove validity of (T,p) on the cell
         for(int sd=0;sd<2;sd++){ V f(k); unsigned U=sd?(c.a|1u<<(c.b&31)):c.a; for(int i=0;i<k;i++)f[i]=(sd?-1:1)*(2*(int)((U>>i)&1)-1); vector<int> bs; double v=SmallLP::solve(C.G,f,&bs);
           fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); } }
-      if(c.a>=0&&vmid(c.b)){ auto z=midf(c.a,c.b&31); if(vmid(c.b)==2)z=neg(z); V f(k); for(int i=0;i<k;i++)f[i]=z[i]; vector<int> bs; double v=SmallLP::solve(C.G,f,&bs); fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); }
+      if(c.a>=0)for(auto&z:conds(c.a,c.b)){ V f(k); for(int i=0;i<k;i++)f[i]=-(double)z[i]; vector<int> bs; double v=SmallLP::solve(C.G,f,&bs); fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); }
       fprintf(out,"\n"); }
     else {fprintf(out,"q ");for(int j=0;j<k;j++)fprintf(out,"%s%d",j?",":"",c.l[j]);fprintf(out," %.12g\n",x/1024.0);}
   } fprintf(out,"e\n");
@@ -272,12 +276,12 @@ int main(int argc,char**argv){
   for(int p=0;p<k;p++)for(int g=0;g<2;g++)PN[p][g]=npart(p,g);
   for(int q=0;q<ne;q+=3) if(pp[q+1]!=pq[q]||pp[q+2]!=pq[q+1]||pq[q+2]!=pp[q]){fprintf(stderr,"triple order\n");return 2;}
   { map<double,array<int,2>> fr; int DEN=envi("DEN",30); for(int d=1;d<=DEN;d++)for(int n=1;n<=8*d;n++)if(double(n)/d>=0.12&&double(n)/d<=8){double v=double(n)/d; if(!fr.count(v))fr[v]={n,d};} double sp=getenv("GSP")?atof(getenv("GSP")):1.008,last=0; for(auto&x:fr)if(x.first>=last*sp){GV.push_back(x.second);last=x.first;} }
-  if(out){fprintf(out,"G %s %d sym=%d\n",g.c_str(),k,sym);for(auto&f:r.G){fprintf(out,"g ");dumpForm(f);fprintf(out,"\n");}}
+  if(out){fprintf(out,"G %s %d sym=%d codes=4\n",g.c_str(),k,sym);for(auto&f:r.G){fprintf(out,"g ");dumpForm(f);fprintf(out,"\n");}}
   pertb.assign(R,0.0); pertb[N]=1; uniform_real_distribution<double>U(0.5,1); for(int j=0;j<N;j++)pertb[j]=-1e-8*U(rng);
   if(getenv("SEED"))rng.seed(atoi(getenv("SEED")));
   r.strats.push_back({-1,-1}); initbasis(r);
   r.depth=0; r.path="";
-  size_t forms0=r.G.size();
+  size_t forms0=r.G.size(); FILE*hardf=getenv("HARD")?fopen(getenv("HARD"),"w"):nullptr; long nhard=0;
   // argv[9]: "bfs:N:file" = expand breadth-first until N open cells, then dump them; "sub:path:h;h;.." = start at that cell
   long bfsN=0; string dumpf; vector<vector<long long>> hist;
   if(argc>9){ string a=argv[9]; 
@@ -287,7 +291,7 @@ int main(int argc,char**argv){
         vector<long long>h; stringstream ss(one); string tok; while(getline(ss,tok,','))h.push_back(atoll(tok.c_str()));
         if((int)h.size()!=k){fprintf(stderr,"bad sub\n");return 2;}
         r.G.push_back(mk(path[d]=='0'?h:neg(h))); }
-      r.path=path; r.depth=path.size(); initbasis(r); } }
+      r.path=path; r.depth=path.size(); initbasis(r); if(getenv("BFSN")){bfsN=atol(getenv("BFSN"));dumpf=getenv("BFSF");} } }
   auto t0=chrono::steady_clock::now(); auto el=[&](){return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
   vector<Cell> st; st.push_back(r); long cells=0,leaves=0,tight=0,empty=0,nval=0,nspa=0; int maxd=0; bool done=true;
   vector<Cand> cd; double wb[20];
@@ -333,10 +337,10 @@ int main(int argc,char**argv){
       for(int side=0;side<2;side++){ double v=side?b:a; if(v<=1e-9)continue; vector<long long>z=side?hT(c.T|1<<(c.p&31)):neg(hT(c.T)); double lo=maxform(C,z); double dep=min(v,lo); if(dep<=1e-5||present(z)) continue; good=true;
         double sc=(tcur-c.v)*min(dep,0.08); if(sc>bestsc){bestsc=sc;h=z;} } nb_+=good; }
     else { // strong branching: simulate both children of the most promising hyperplanes for a few pivots
-      struct HC{double sc;vector<long long>z;bool r;}; vector<HC> hc; set<int> seen; int lim=0;
+      struct HC{double sc;vector<long long>z;bool r;}; vector<HC> hc; set<int> seen; set<vector<long long>> seenf; int lim=0;
       for(auto&c:bad){ if(lim>=SBPOOL)break; double a=over(c.T),b=under(c.T|1<<(c.p&31));
         for(int side=0;side<2;side++){ double v=side?b:a; if(v<=1e-9)continue; int U=side?(c.T|1<<(c.p&31)):c.T; if(!seen.insert(U).second)continue; vector<long long>z=side?hT(U):neg(hT(U)); double lo=maxform(C,z); double dep=min(v,lo); if(dep<=1e-5||present(z))continue; lim++; hc.push_back({(tcur-c.v)*min(dep,0.08),z,false}); }
-        if(vmid(c.p)&&seen.insert(1<<30|c.T<<5|(c.p&31)).second){ auto z=midf(c.T,c.p&31); double dep=min(maxform(C,z),maxform(C,neg(z))); if(dep>1e-5&&!present(z)){lim++;hc.push_back({(tcur-c.v)*min(dep,0.08),z,false});} } }
+        for(auto&z:conds(c.T,c.p)){ if(!seenf.insert(z).second)continue; double dep=min(maxform(C,z),maxform(C,neg(z))); if(dep>1e-5&&!present(z)){lim++;hc.push_back({(tcur-c.v)*min(dep,0.08),z,false});} } }
       for(int j=0;j<ne/3;j++){ int b[3]={pp[3*j],pp[3*j+1],pp[3*j+2]}; double x[3]; for(int i=0;i<3;i++)x[i]=max(1e-9,I.y[b[i]]); double viol=(I.e[3*j]*x[2]+I.e[3*j+1]*x[0]+I.e[3*j+2]*x[1]-2*x[0]*x[1]*x[2])/max(x[0],max(x[1],x[2])); if(viol<1e-8)continue;
         for(int i=0;i<3;i++){ int A=b[i],D=b[(i+1)%3]; double r=x[i]/x[(i+1)%3]; int g=0; while(g<(int)GV.size()&&double(GV[g][0])/GV[g][1]<r)g++; // bracket the current ratio
           for(int dir=0;dir<2;dir++){ int q=dir?g:g-1; for(int step=0;step<8&&q>=0&&q<(int)GV.size();step++,q+=dir?1:-1){ vector<long long> f(k,0); f[D]=GV[q][0]; f[A]=-GV[q][1]; double dep=min(maxform(C,f),maxform(C,neg(f)))/GV[q][1]; if(dep<=1e-6||present(f))continue; hc.push_back({(tcur-B0<CCG?10*CCW:CCW)*viol*min(dep*4,0.08),f,true}); break; } } } }
@@ -344,8 +348,23 @@ int main(int argc,char**argv){
       auto child=[&](const vector<long long>&z,bool isr){ Cell K=C; for(auto&x:K.ov)if(x==0)x=-1; K.ccdone=false; K.G.push_back(mk(z)); if(isr)gencc(K); int add=0,tst=0; for(auto&c:bad){ if(++tst>40||add>=8)break; if(maxform(K,hT(c.T))<=1e-9&&maxform(K,neg(hT(c.T|1<<(c.p&31))))<=1e-9&&midok(K,c.T,c.p)){K.strats.push_back({c.T,c.p});add++;} } int st=simplex(K,SBPIV); double t=K.x[tpos(K)]; if(st==1||st==2)t=TARGET; return min(t,tcur); };
       double gap=tcur-TARGET;
       int stale=0;
-      for(auto&x:hc){ if(++stale>SBLOOK)break; double d0=(tcur-child(x.z,x.r))/gap; if(max(d0,1e-4)<=bestsc)continue; double d1=(tcur-child(neg(x.z),x.r))/gap; double sc=max(d0,1e-4)*max(d1,1e-4); if(sc>bestsc){bestsc=sc;h=x.z;stale=0;} if(bestsc>0.9999)break; } }
+      vector<HC> h0; // near equality: cuts through a tight point w0=W/D of the cell, so that the pieces stay cones with apex w0
+      if(APEX&&tcur-B0<CCG){ double tot=0; for(int i=0;i<k;i++)tot+=I.y[i]; vector<long long> W; long long Dn=0;
+        for(int d:{10,20,30,40,60}){ vector<long long> v(k); long long s_=0; double far=0; for(int i=0;i<k;i++){v[i]=llround(d*I.y[i]/tot);s_+=v[i];far=max(far,fabs(double(v[i])/d-I.y[i]/tot));} if(s_!=d||far>0.03)continue; bool in=true; for(auto&f:C.G){long long q=0;for(int i=0;i<k;i++)q+=f.z[i]*v[i]; if(q<0){in=false;break;}} if(in){W=v;Dn=d;break;} }
+        if(Dn){ auto addh=[&](vector<long long> z,double sc){ long long g_=0; for(auto x:z)g_=__gcd(g_,x<0?-x:x); if(!g_)return; for(auto&x:z)x/=g_; if(present(z))return; double nz=mk(z).nrm; if(min(maxform(C,z),maxform(C,neg(z)))/nz<=1e-6)return; for(auto&x:h0)if(x.z==z||x.z==neg(z))return; h0.push_back({sc,z,true}); };
+          double A[20][20],ev[20],U_[20][20]; for(int i=0;i<k;i++)for(int j=0;j<k;j++)A[i][j]=I.Y[i][j]-I.y[i]*I.y[j]/tot; jacobi(A,ev,U_); vector<int> od(k); for(int i=0;i<k;i++)od[i]=i; sort(od.begin(),od.end(),[&](int a,int b){return ev[a]>ev[b];});
+          for(int a=0;a<8;a++){ int q=od[a]; if(ev[q]<1e-13)break; double sc=0; for(int i=0;i<k;i++)sc=max(sc,fabs(U_[i][q])); vector<long long> u(k),z(k); long long c0=0; for(int i=0;i<k;i++){u[i]=llround(U_[i][q]/sc*8);c0+=u[i]*W[i];} for(int i=0;i<k;i++)z[i]=Dn*u[i]-c0; addh(z,ev[q]); }
+          vector<unsigned> cl; vector<int> sup; for(int i=0;i<k;i++)if(W[i])sup.push_back(i); unsigned sm=0; for(int i:sup)sm|=1u<<i; vector<char> us(k,0);
+          for(int i:sup)if(!us[i]){ unsigned m=0; for(int j:sup)if(!us[j]&&(na[i]&sm&~(na[j]))==0&&(na[j]&sm&~na[i])==0){m|=1u<<j;us[j]=1;} cl.push_back(m); }
+          for(int i:sup)for(int j:sup)if(i<j){ vector<long long> z(k,0); z[i]=W[j]; z[j]=-W[i]; addh(z,1e-3); }
+          for(size_t a=0;a<cl.size();a++)for(size_t b=0;b<cl.size();b++)if(a!=b){ long long wa=0,wb_=0; for(int i=0;i<k;i++){if(cl[a]>>i&1)wa+=W[i]; if(cl[b]>>i&1)wb_+=W[i];} vector<long long> z(k,0); for(int i=0;i<k;i++){if(cl[a]>>i&1)z[i]=wb_; if(cl[b]>>i&1)z[i]=-wa;} addh(z,1e-2); for(int o=0;o<k;o++)if(!W[o]&&I.y[o]>1e-9){ auto z2=z; z2[o]=wb_; addh(z2,I.y[o]*1e-2); } }
+          stable_sort(h0.begin(),h0.end(),[](const HC&x,const HC&y){return x.sc>y.sc;}); if((int)h0.size()>APEX)h0.resize(APEX); } }
+      for(auto&x:hc){ if(++stale>SBLOOK)break; double d0=(tcur-child(x.z,x.r))/gap; if(max(d0,1e-4)<=bestsc)continue; double d1=(tcur-child(neg(x.z),x.r))/gap; double sc=max(d0,1e-4)*max(d1,1e-4); if(sc>bestsc){bestsc=sc;h=x.z;stale=0;} if(bestsc>0.9999)break; }
+      if(bestsc<0.9999)for(auto&x:h0){ double d0=(tcur-child(x.z,x.r))/gap; if(max(d0,1e-4)<=bestsc)continue; double d1=(tcur-child(neg(x.z),x.r))/gap; double sc=max(d0,1e-4)*max(d1,1e-4); if(sc>bestsc){bestsc=sc;h=x.z;napex++;} if(bestsc>0.9999)break; }
+      if(!h0.empty()&&!h.empty()&&bestsc<1.5e-8){ h=h0[0].z; } }
     if(h.empty()&&!C.fresh){ C.fresh=true; initbasis(C); nfresh++; cells--; st.push_back(move(C)); continue; } // first retry from a clean basis: the inherited one may be numerically bad
+    if(h.empty()&&hardf&&tcur-B0<1e-4){ // leave the cell to the cubic certificates
+      fprintf(hardf,"%s:",C.path.c_str()); for(size_t j=forms0;j<C.G.size();j++){ if(j>forms0)fprintf(hardf,";"); bool pos=C.path[j-forms0]=='0'; for(int i=0;i<k;i++)fprintf(hardf,"%s%lld",i?",":"",(long long)(pos?C.G[j].z[i]:-C.G[j].z[i])); } fprintf(hardf," %.12f",tcur); for(int i=0;i<k;i++)fprintf(hardf," %.7f",I.y[i]); fprintf(hardf,"\n"); fflush(hardf); nhard++; if(out)fprintf(out,"H %s\n",C.path.c_str()); continue; }
     if(h.empty()){ // spatial split through the pseudo-mean
       double A[20][20],ev[20],U_[20][20]; for(int i=0;i<k;i++)for(int j=0;j<k;j++)A[i][j]=I.Y[i][j]-I.y[i]*I.y[j]; jacobi(A,ev,U_); vector<int> od(k); for(int i=0;i<k;i++)od[i]=i; sort(od.begin(),od.end(),[&](int a,int b){return ev[a]>ev[b];});
       for(int att=0;att<2*k&&h.empty();att++){ int q=od[att/2]; double sc=0; for(int i=0;i<k;i++)sc=max(sc,fabs(U_[i][q])); vector<long long> u(k); for(int i=0;i<k;i++)u[i]=llround(U_[i][q]/sc*64);
@@ -355,7 +374,7 @@ int main(int argc,char**argv){
       if(h.empty()){ fprintf(stderr,"no cut found at %s\n",C.path.c_str()); done=false; break; } nspa++; }
     else nval++;
     if(verb>2){ printf("E="); for(int q=0;q<ne;q++)printf("%.6f ",I.e[q]); double tr=0; for(int i=0;i<k;i++)tr+=I.Y[i][i]-I.y[i]*I.y[i]; printf(" trace(cov)=%.3g diag",tr); for(int i=0;i<k;i++)printf(" %.2g",I.Y[i][i]-I.y[i]*I.y[i]); printf("\nCC:"); for(int i=0;i<R;i++)if(C.bas[i].type==7&&C.x[i]>1e-7)printf(" (%d %d %d/%d %d/%d: %.3g)",CC[C.bas[i].a].id[0],CC[C.bas[i].a].id[1],GV[CC[C.bas[i].a].id[2]][0],GV[CC[C.bas[i].a].id[2]][1],GV[CC[C.bas[i].a].id[3]][0],GV[CC[C.bas[i].a].id[3]][1],C.x[i]); printf("\nCCall:"); for(size_t q=0;q<C.cv.size();q++)if(C.cv[q]==1){double v=0;const double*y=&C.Bi[tpos(C)*R];for(int j=0;j<N;j++)v+=y[j]*CC[q].col[j]; printf(" (%d %d %d/%d %d/%d: %.3g)",CC[q].id[0],CC[q].id[1],GV[CC[q].id[2]][0],GV[CC[q].id[2]][1],GV[CC[q].id[3]][0],GV[CC[q].id[3]][1],v);} for(int j=0;j<2;j++)for(int K=0;K<3;K++){int A=pp[3*j+K],B=pq[3*j+K],D=pq[3*j+(K+1)%3];printf(" [%d %d: A%d B%d D%d g=%d h=%d]",j,K,A,B,D,maxratio(C,A,D),maxratio(C,B,D));} printf("\nST:"); for(int i=0;i<R;i++)if((C.bas[i].type==2||C.bas[i].type==5||C.bas[i].type==4||C.bas[i].type==3)&&C.x[i]>1e-7){ printf(" (%d %d %d: %.3g",C.bas[i].type,C.bas[i].a,C.bas[i].b,C.x[i]); if(C.bas[i].type==5)for(int o:OP[C.bas[i].a].o)printf(",%d",o); printf(")");} printf("\n"); }
-    if(verb){ printf("w="); for(int i=0;i<k;i++)printf("%.5f ",I.y[i]); printf(" h="); for(auto z:h)printf("%lld ",z); printf("\n"); }
+    if(verb){ printf("w="); for(int i=0;i<k;i++)printf("%.8f ",I.y[i]); printf(" h="); for(auto z:h)printf("%lld ",z); printf("\n"); }
     if(verb) printf("%ld d=%d open=%zu t=%.9f strats=%zu sq=%zu forms=%zu\n",cells,C.depth,st.size(),tcur,C.strats.size(),C.sq.size(),C.G.size());
     if(out){fprintf(out,"S %s ",C.path.empty()?"-":C.path.c_str());for(int i=0;i<k;i++)fprintf(out,"%s%lld",i?",":"",h[i]);fprintf(out,"\n");}
     // keep only squares in basis
@@ -364,7 +383,7 @@ int main(int argc,char**argv){
     st.push_back(move(C)); st.push_back(move(D));
   }
   if(out){fprintf(out,"END orders=%zu done=%d cells=%ld leaves=%ld\n",OP.size(),done,cells,leaves);fclose(out);}
-  printf("orders=%zu %s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d open=%zu pivots=%lld repairfail=%ld resolves=%ld restarts=%ld time=%.1fs\n",OP.size(),g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,st.size(),pivots,nrep,nresolve,nfresh,el());
+  printf("hard=%ld orders=%zu %s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d apex=%ld open=%zu pivots=%lld repairfail=%ld resolves=%ld restarts=%ld time=%.1fs\n",nhard,OP.size(),g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,napex,st.size(),pivots,nrep,nresolve,nfresh,el());
   if(getenv("TIM"))printf("smallLP %.1f/%ld simplex %.1f/%ld orders %.1f/%ld rankS %.1f/%ld tighten %.1f/%ld ratio %.1f/%ld refac %.1f/%ld\n",TT[0],TN[0],TT[1],TN[1],TT[2],TN[2],TT[3],TN[3],TT[4],TN[4],TT[5],TN[5],TT[6],TN[6]);
   return done?0:3;
 }
