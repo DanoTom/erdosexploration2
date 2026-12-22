@@ -96,6 +96,7 @@ def check_leaf(n, E, G, L, K=50):
             for i in range(n): r[i] -= m * G[a][i]
         need(all(x >= 0 for x in r), "validity of a half not proved")
     for item in L["s"]:
+        need(len(item) == (3 if item[0] == -1 else 5), "bad strategy")
         T, p, m = item[:3]
         need(isint(T, p, m) and m >= 0, "bad strategy")
         tot += m                                     # weight of the strategy is 4 m / D
@@ -160,9 +161,11 @@ def verify(lines, K=50):
     return head["core"], n, leaves
 
 def no_floats(x): raise Reject("floating-point number in the file: " + x[:20])
+def no_duplicates(pairs):
+    need(len({k for k, v in pairs}) == len(pairs), "duplicate key in a record"); return dict(pairs)
 def load(fn):
     with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f:
-        return [json.loads(l, parse_float=no_floats, parse_constant=no_floats) for l in f]
+        return [json.loads(l, parse_float=no_floats, parse_constant=no_floats, object_pairs_hook=no_duplicates) for l in f]
 def job(fn):
     try: c, n, l = verify(load(fn)); return (True, f"ACCEPT {c} k={n} leaves={l}")
     except Reject as e: return (False, f"REJECT {fn}: {e}")
@@ -185,6 +188,7 @@ def selftest(fn):
         L[0]["root"].append([1 if i == (0) else -1 if i == 1 else 0 for i in range(n)] if not used else [-x for x in used[0]])
     def t_float(L): L[0]["root"][0] = [float(x) for x in L[0]["root"][0]]     # 1.0 == 1, but not exact arithmetic
     def t_bool(L): L[0]["root"][0] = [x == 1 for x in L[0]["root"][0]]
+    def t_extra(L): leafs(L)[0]["s"][0].append([7, 7])            # an ignored extra field is refused too
     allok = True
     for name, t in list(locals().items()):
         if name.startswith("t_"):

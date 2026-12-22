@@ -4,7 +4,7 @@
 
 - **Dónde estamos (2026-12-22, noche):** Etapa B en cierre. Resultado: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch (16 vértices), tiene una mitad rala.** Es un parcial del #128. Contiene los grafos de Vega de índice 2 sin condición de grado. Corolario [CONDICIONAL] a un teorema publicado: vale para todo grafo homomorfo a un grafo sin triángulos y sin menor K₅, en particular plano.
 - **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en unos 3 a 5 minutos en 4 núcleos.
-- **En curso, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices). Ver §7.
+- **Sin terminar, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices), 137 de 400 subárboles. Ver §7.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 
 ## 1. Marco común (definiciones y lemas base)
@@ -87,7 +87,7 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 
 ## 7. Qué sigue
 
-1. **Υ₃** (Vega de índice 3, 16 vértices, `named_graphs.vega(3)`). Cubriría todo el índice 3, porque las otras tres variantes son subgrafos. La búsqueda está dividida en 400 subárboles. Para seguir: compilar `cellsearch.cpp` (§5) y correr `stageB/src/split_run.sh <cellsearch> 'OhdL?m`gQTAc?G?FhQogs' <carpeta> 400 4 <salida.xz>`; es reanudable. Si termina: copiar el archivo a `stageB/certificates/`, agregar `("Vega 3", vega(3))` a `NAMED` en `stageB/named_graphs.py` y ampliar el Teorema 1.
+1. **Υ₃** (Vega de índice 3, 16 vértices, `named_graphs.vega(3)`). Cubriría todo el índice 3, porque las otras tres variantes son subgrafos. **Sin terminar: 137 de 400 subárboles** (21.092 hojas). Los subárboles que siguen pasan de 2.000 hojas cada uno, así que falta más de un día de cómputo en 4 núcleos (estimación gruesa). Punto de control en `stageB/checkpoints/vega3/`; por ahora no prueba nada. Para seguir: compilar `cellsearch.cpp` (§5) y correr ``stageB/src/split_run.sh <cellsearch> 'OhdL?m`gQTAc?G?FhQogs' stageB/checkpoints/vega3 400 4 <salida.xz>``; saltea lo ya hecho. Al terminar: copiar la salida a `stageB/certificates/`, agregar `("Vega 3", vega(3))` a `NAMED` en `stageB/named_graphs.py` y ampliar el Teorema 1.
 2. Los 91 núcleos de 14 vértices: mismo método; costo sin medir, seguramente bastante mayor que el de los 24 de 13.
 3. Para todo índice i hace falta una idea nueva (ver Cementerio).
 4. Formalizar en Lean los Lemas 1 a 6 y el verificador. Hoy no hay nada en Lean.
@@ -106,3 +106,19 @@ No encontró errores en los Lemas 1 a 6. Objeciones:
 | 4 | Rechazar el certificado con 1/51 solo muestra que ese archivo no prueba 1/51 | cosmética | De acuerdo. Es una prueba del verificador, no una afirmación matemática |
 
 El revisor escribió su propio verificador, con otro método. Quedó en el repo como `stageB/second_verifier.py` (opcional, necesita `networkx`).
+
+### Segunda ronda (otro subagente, con el texto final, los programas y los 42 certificados)
+
+Veredicto del revisor: ningún error fatal y ningún hueco; el Corolario 3 está bien deducido del teorema citado. Todas las objeciones son de forma.
+
+| # | Objeción | Respuesta |
+|---|---|---|
+| 1 | `verify_cells.py` ignoraba campos sobrantes en una estrategia y aceptaba claves JSON repetidas (vale la última). No afecta la validez | Corregido: rechaza ambas cosas. Hay una prueba nueva (`t_extra`) |
+| 2 | `verify_all.py` decía "ALL CORES CERTIFIED (N=11)" si se lo corría con un N menor, y una primera línea vacía daba un error de Python en lugar de FAILED | Corregido: el mensaje dice hasta cuántos vértices, y un archivo ilegible es FAILED |
+| 3 | Numeración salteada y referencias a archivos no incluidos | Es de la copia recortada que recibió el revisor; en el repo están |
+| 4 | "Sparse half" no estaba definido | Definido en §1 |
+| 5 | El Corolario 2 decía "sin triángulos" sin indicar dónde se comprueba | Agregada la referencia |
+| 6 | "El problema tiene respuesta positiva para G" era impreciso | Reescrito |
+| 7 | Etiquetas en español en un texto en inglés | Se mantienen, porque las pide la consigna; se agregó su significado en inglés |
+
+Qué comprobó por su cuenta: un verificador propio en C++ (`stageB/third_verifier.cpp`; otra fórmula de costo, otro lector) aceptó los 42 archivos completos, 161.923 hojas; una enumeración propia sin usar el Lema 5 dio los mismos 41 núcleos; 70 falsificaciones a mano y unas 25.000 mutaciones al azar sin que pasara ninguna falsa; 15 ataques a `verify_all.py`; unos 37 millones de evaluaciones de β sin superar 1/50 [NUMÉRICO]. Qué no comprobó: el texto de las fuentes externas, la prueba del teorema de Naserasr–Nigussie–Škrekovski y toda afirmación de novedad.

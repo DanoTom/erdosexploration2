@@ -24,7 +24,7 @@ One command, from a clean clone. It needs `python3` (3.8 or later) and no packag
 bash verify.sh
 ```
 
-It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, ten tampered copies and a forged file, enumerates all
+It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, eleven tampered copies and a forged file, enumerates all
 cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them and for the Clebsch graph. The last
 line must be `EVERYTHING VERIFIED`. It takes about 3 minutes on 4 idle cores. The clone is about 140 MB.
 
@@ -50,6 +50,8 @@ See `PROBLEM.md` for the exact statements, the state of the art, the collision s
 | `verify.sh` | Single command that re-checks everything the proof relies on |
 | `stageB/verify_cells.py`, `verify_all.py`, `enumerate_cores.py`, `named_graphs.py`, `check_razborov_algebra.py` | Independent checkers (standard library, exact arithmetic) |
 | `stageB/second_verifier.py` | Optional second verifier, written from scratch by a separate reviewer (needs `networkx`) |
+| `stageB/third_verifier.cpp` | Optional third verifier in C++, written by the referee of the second review; checks all files in about half a minute on 4 cores |
+| `stageB/checkpoints/vega3/` | Unfinished work on the Vega graph of index 3. It proves nothing yet and no claim uses it |
 | `stageB/forged/` | A false certificate that must be rejected |
 | `stageB/certificates/`, `stageB/CERTIFICATE_FORMAT.md` | One exact certificate per core, and the file format |
 | `stageB/src/`, `stageB/count_mtf.py`, `stageB/results/` | Untrusted search programs, an extra cross-check of the core lists, logs |

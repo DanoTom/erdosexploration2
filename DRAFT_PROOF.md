@@ -6,17 +6,19 @@
 spans more than n²/50 edges. Must G contain a triangle? Equivalently (the *sparse halves conjecture*): every
 triangle-free graph on n vertices has a set of at least ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
+For a graph G on n ≥ 1 vertices, a **sparse half** is a set of exactly ⌊n/2⌋ vertices of G spanning at most n²/50 edges. (Deleting vertices from a set never adds edges, so "at least" and "exactly" give the same conjecture.)
+
 **Theorem 1.** Let F be one of the following graphs:
  (a) a triangle-free graph with at most 13 vertices;
  (b) the Clebsch graph, that is, the graph on the 16 vectors of 𝔽₂⁴ in which x and y are adjacent exactly when x + y ∈ {1000, 0100, 0010, 0001, 1111}.
 Let G be a graph on n ≥ 1 vertices that admits a homomorphism to F. Then G has a set of exactly ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
-Here n is arbitrary and there is no degree condition. In other words, Problem #128 has a positive answer for every
+Here n is arbitrary and there is no degree condition. In other words, the sparse halves conjecture holds for every
 graph G that is a subgraph of a blow-up of a triangle-free graph with at most 13 vertices, or of a blow-up of the Clebsch graph. The classes of the blow-up may have any sizes.
 
 **Corollary 2.** Let Υ be a Vega graph of index 2, that is, one of Υ₂, Υ₂−y, Υ₂−r₀, Υ₂−{y,r₀} in the notation of
 Bispo, Mendonça and Mota (arXiv:2612.17292, Section 2). Every graph homomorphic to Υ has a sparse half.
-*Proof.* Υ is triangle-free and has 13, 12, 12 or 11 vertices. Apply Theorem 1(a). ∎
+*Proof.* Υ has 13, 12, 12 or 11 vertices, and it is triangle-free (well known; `stageB/verify_all.py` checks it for the four graphs built from the definition in `stageB/named_graphs.py`). Apply Theorem 1(a). ∎
 
 Corollary 2 settles the index-2 case of a question in Section 6 of that paper: "does every graph homomorphic to a Vega
 graph contain a sparse half?" They prove it for blow-ups of Vega graphs with minimum degree greater than n/3.
@@ -42,6 +44,8 @@ improve the constant for general triangle-free graphs. The question about Vega g
 certificates checked by a program.
 
 ## 3. Table of claims
+
+The labels are: [DEMOSTRADO] = complete written proof; [CERTIFICADO] = exhaustive computation or certificate that another program can check; [CONDICIONAL] = depends on a named theorem or hypothesis.
 
 | Claim | Label | Where it is checked |
 |---|---|---|
@@ -277,12 +281,13 @@ are nonnegative.
 
 **Proposition 7 (computer-checked).** Each of the 41 cores with 3 to 13 vertices, and the Clebsch graph, has a certificate satisfying (V1) and (V2).
 
-*Verification.* `stageB/verify_all.py` enumerates the cores with `enumerate_cores.py`, checks that each of them is isomorphic to the graph of some file in `stageB/certificates/`, does the same for the Clebsch graph and the Vega graphs of index 2 built from their definitions (`stageB/named_graphs.py`), and checks (V1), (V2) and the tree structure of
+*Verification.* `stageB/verify_all.py 13` enumerates the cores with `enumerate_cores.py`, checks that each of them is isomorphic to the graph of some file in `stageB/certificates/`, does the same for the Clebsch graph and the Vega graphs of index 2 built from their definitions (`stageB/named_graphs.py`), and checks (V1), (V2) and the tree structure of
 every file with `verify_cells.py`. This program uses only the Python standard library and integer arithmetic. In a file, rational numbers are stored as integers with a common denominator, and the program compares coefficients as integers. It shares no
 code with the programs that found the certificates. Before any arithmetic it checks that the file contains nothing but
-integers, strings, lists and records of the expected shape. The self-test accepts a genuine certificate and must reject ten tampered copies (for example: the constant 1/51 instead of 1/50 with the same data, a missing leaf, a wrong weight, a wrong product term, a negative multiplier,
-missing validity multipliers, a dependent set in a root form, an unjustified symmetry form, floating-point entries) and a forged file kept in `stageB/forged/`. The program does not trust the search in any way: floating-point numbers were used only to guess the certificates.
-A second verifier, `stageB/second_verifier.py`, was written from scratch by a separate reviewer from the format description. It uses another method (exact evaluation at the points e_i and e_i + e_j) and accepts the same files. It is optional because it needs the package `networkx`.
+integers, strings, lists and records of the expected shape. The self-test accepts a genuine certificate and must reject eleven tampered copies (for example: the constant 1/51 instead of 1/50 with the same data, a missing leaf, a wrong weight, a wrong product term, a negative multiplier,
+missing validity multipliers, a dependent set in a root form, an unjustified symmetry form, floating-point entries, extra fields) and a forged file kept in `stageB/forged/`. The program does not trust the search in any way: floating-point numbers were used only to guess the certificates.
+A second verifier, `stageB/second_verifier.py`, was written from scratch by a separate reviewer from the format description. It uses another method (exact evaluation at the points e_i and e_i + e_j). It is optional because it needs the package `networkx`.
+A third one, `stageB/third_verifier.cpp`, was written in C++ by the referee of a second review. The three programs accept all 42 files.
 
 *History.* An earlier version of `verify_cells.py` compared the unit vectors with `==` only. In Python 1.0 == 1, so floating-point entries could enter the arithmetic, and the reviewer built forged certificates that this version accepted.
 The forged file is now part of the self-test. All certificates listed below were checked with the corrected program.
