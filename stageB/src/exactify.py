@@ -145,6 +145,9 @@ def main():
     o=gzip.open(fout,"wt",compresslevel=9); lines=f.read().split("\n"); i=0
     while lines[i].startswith("g "): root.append([int(x) for x in lines[i][2:].split(",")]); i+=1
     o.write(json.dumps({"core":hd[1],"root":root},separators=(",",":"))+"\n")
+    if len(sys.argv)>3:                             # subtree file: splits of the ancestors come from the top file
+        for l in open(sys.argv[3]):
+            if l.startswith("S "): _,p,h=l.split(); splits["" if p=="-" else p]=[int(x) for x in h.split(",")]
     def forms(path):
         G=list(root)
         for j in range(len(path)):

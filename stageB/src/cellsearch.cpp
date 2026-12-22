@@ -15,6 +15,7 @@
 #include <cmath>
 #include <vector>
 #include <map>
+#include <set>
 #include <string>
 #include <algorithm>
 #include <random>
@@ -101,6 +102,8 @@ static int tpos(const Cell&C){for(int i=0;i<R;i++)if(C.bas[i].type==0)return i;r
 struct YInfo{ double Y[20][20]; double y[20]; double tau; };
 static void getY(const Cell&C,int ti,YInfo&I){ const double*y=&C.Bi[ti*R]; for(int i=0;i<k;i++)for(int j=i;j<k;j++)I.Y[i][j]=I.Y[j][i]=y[idx[i][j]]; I.tau=y[N]; for(int i=0;i<k;i++){I.y[i]=0;for(int j=0;j<k;j++)I.y[i]+=I.Y[i][j];} }
 
+static int envi(const char*n,int d){const char*e=getenv(n);return e?atoi(e):d;}
+static int SB=envi("SB",0),SBPOOL=envi("SBPOOL",40),SBPIV=envi("SBPIV",40);
 static double TARGET=0.02-2e-6, SLACKT=getenv("SLACKT")?atof(getenv("SLACKT")):0.0198;
 // simplex over products/strategies/squares ; returns status 0 optimal, 1 reached target, 2 unbounded, 3 iteration limit
 static int simplex(Cell&C,int maxit){
@@ -269,9 +272,17 @@ int main(int argc,char**argv){
     // branch
     vector<long long> h; 
     double bestsc=-1; int nb_=0;
-    for(auto&c:bad){ if(nb_>=6)break; bool good=false; double a=over(c.T),b=under(c.T|1<<c.p);
+    if(SB==0) for(auto&c:bad){ if(nb_>=6)break; bool good=false; double a=over(c.T),b=under(c.T|1<<c.p);
       for(int side=0;side<2;side++){ double v=side?b:a; if(v<=1e-9)continue; vector<long long>z=side?hT(c.T|1<<c.p):neg(hT(c.T)); double lo=maxform(C,z); double dep=min(v,lo); if(dep<=1e-5) continue; good=true;
         double sc=(tcur-c.v)*min(dep,0.08); if(sc>bestsc){bestsc=sc;h=z;} } nb_+=good; }
+    else { // strong branching: simulate both children of the most promising hyperplanes for a few pivots
+      struct HC{double sc;vector<long long>z;}; vector<HC> hc; set<int> seen; int lim=0;
+      for(auto&c:bad){ if(++lim>SBPOOL)break; double a=over(c.T),b=under(c.T|1<<c.p);
+        for(int side=0;side<2;side++){ double v=side?b:a; if(v<=1e-9)continue; int U=side?(c.T|1<<c.p):c.T; if(!seen.insert(U).second)continue; vector<long long>z=side?hT(U):neg(hT(U)); double lo=maxform(C,z); double dep=min(v,lo); if(dep<=1e-5)continue; hc.push_back({(tcur-c.v)*min(dep,0.08),z}); } }
+      stable_sort(hc.begin(),hc.end(),[](const HC&x,const HC&y){return x.sc>y.sc;}); if((int)hc.size()>SB)hc.resize(SB);
+      auto child=[&](const vector<long long>&z){ Cell K=C; K.G.push_back(mk(z)); int add=0,tst=0; for(auto&c:bad){ if(++tst>40||add>=8)break; if(maxform(K,hT(c.T))<=1e-9&&maxform(K,neg(hT(c.T|1<<c.p)))<=1e-9){K.strats.push_back({c.T,c.p});add++;} } int st=simplex(K,SBPIV); double t=K.x[tpos(K)]; if(st==1||st==2)t=TARGET; return min(t,tcur); };
+      double gap=tcur-TARGET;
+      for(auto&x:hc){ double d0=(tcur-child(x.z))/gap, d1=(tcur-child(neg(x.z)))/gap; double sc=max(d0,1e-4)*max(d1,1e-4); if(sc>bestsc){bestsc=sc;h=x.z;} } }
     if(h.empty()){ // spatial split through the pseudo-mean
       double A[20][20],ev[20],U_[20][20]; for(int i=0;i<k;i++)for(int j=0;j<k;j++)A[i][j]=I.Y[i][j]-I.y[i]*I.y[j]; jacobi(A,ev,U_); int q=0;for(int i=1;i<k;i++)if(ev[i]>ev[q])q=i;
       double m=0,mx=0;for(int i=0;i<k;i++)m+=U_[i][q]*I.y[i];V u(k);for(int i=0;i<k;i++){u[i]=U_[i][q]-m;mx=max(mx,fabs(u[i]));}h.resize(k);for(int i=0;i<k;i++)h[i]=llround(u[i]/mx*64);nspa++; }

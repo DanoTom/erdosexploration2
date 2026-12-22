@@ -7,8 +7,25 @@ one of the labels [DEMOSTRADO] (proved), [CERTIFICADO] (exhaustive or certificat
 computation), [CONDICIONAL] (conditional), [NUMÉRICO] (numerical evidence only) or [CONJETURA] (conjecture).
 The working notes (`PROBLEM.md`, `RESEARCH.md`) are in Spanish.
 
-**Status (2026-12-22):** Stage A (problem selection) is complete. Stage B (research)
-has not started. No result on the open problem is claimed yet.
+**Status (2026-12-22):** partial result, waiting for an independent audit. The open problem itself is **not** solved.
+
+> **Theorem.** Let F be a triangle-free graph with at most 13 vertices. Every graph on n vertices that is homomorphic to F
+> has ⌊n/2⌋ vertices spanning at most n²/50 edges.
+
+This includes the Vega graphs of index 2, without any degree condition. The statement, its relation to the problem, the proof and
+the table of claims are in [`DRAFT_PROOF.md`](DRAFT_PROOF.md). The proof is computer-assisted.
+
+## Verify everything
+
+One command, from a clean clone. It needs `python3` (3.8 or later) and no packages:
+
+```bash
+bash verify.sh
+```
+
+It checks the polynomial identities of Lemma 4, tests the verifier on one genuine and eight tampered certificates, enumerates all
+cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them. The last line must be
+`EVERYTHING VERIFIED`.
 
 ## The problem
 
@@ -25,12 +42,17 @@ See `PROBLEM.md` for the exact statements, the state of the art, the collision s
 | Path | Content |
 |---|---|
 | `PROBLEM.md` | Problem, Lean statement and commit, readings, literature, collision table, candidate comparison, goals |
-| `RESEARCH.md` | Status block, base lemmas P1–P3 with proofs, strategies, planned experiments, failed attempts |
+| `RESEARCH.md` | Status block, base lemmas, strategies, results table, failed attempts, next steps (Spanish) |
 | `selection/filter.py` | Stage A1 filter of the community database (533 problems on 2026-12-22) |
 | `selection/scan_activity.py`, `selection/activity_snapshot_2026-12-22.tsv` | Activity snapshot of the 533 problems (forum claims, tracker submissions, LLM-attempt tracker) |
+| `DRAFT_PROOF.md` | The result, its complete proof, table of claims, limitations |
+| `verify.sh` | Single command that re-checks everything the proof relies on |
+| `stageB/verify_cells.py`, `verify_all.py`, `enumerate_cores.py`, `check_razborov_algebra.py` | Independent checkers (standard library, exact arithmetic) |
+| `stageB/certificates/`, `stageB/CERTIFICATE_FORMAT.md` | One exact certificate per core, and the file format |
+| `stageB/src/`, `stageB/count_mtf.py`, `stageB/results/` | Untrusted search programs, an extra cross-check of the core lists, logs |
 | `pilot/` | Pilot reproducing known results: exhaustive check n ≤ 13 and exact weighted values |
 
-## Reproduce
+## Reproduce Stage A
 
 Stage A1 filter (needs Python 3 with PyYAML):
 
