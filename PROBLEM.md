@@ -1,6 +1,6 @@
 # PROBLEM.md — Problema de Erdős #128 (mitades ralas en grafos sin triángulos)
 
-Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. La Etapa B no empezó.
+Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. Etapa B en curso (ver `RESEARCH.md`). La búsqueda de colisiones se repitió para el resultado exacto de la Etapa B: ver §6 bis.
 
 ## 1. Identificación y enlaces
 
@@ -74,9 +74,25 @@ Ejemplos extremales conjeturados: los blow-ups balanceados de C5 y del grafo de 
 | 4c | GitHub `555tery/quandle-orbit-series` issue #114 ("finite-dimensional reduction") | GET | **HTTP 403: NO REVISADA** |
 | 5a | Palomar API | `q=Erdos 128`, `q=triangle free 50` | las 2 entradas de la tabla de §5 |
 | 5b | Rastreador LLM-hunter (`data/erdos_data.js`) | id 128 | 3 intentos, todos `unresolved` (17 ene y 23 sep 2026) |
-| 6 | Foro de erdosproblems.com | campo `proof_claims: 1` en la base | **no revisado** (el sitio excluye agentes; te lo pido en §9) |
+| 6 | Foro de erdosproblems.com | capturas que mandó el usuario (22 dic) | un solo reclamo: Amir Sarid, 7 ago 2026, cota 131/5000 = 0.0262 condicionada a un teorema de Balogh–Clemen–Lidický. Es una mejora de cota, no una solución. El usuario no encontró "Vega" ni "homomorphic"; sí "blow-up" |
 
-"No encontré nada" no significa "no existe". En particular no pude ver el foro oficial ni el issue de `555tery`.
+"No encontré nada" no significa "no existe". En particular no pude ver el issue de `555tery`.
+
+## 6 bis. Segunda búsqueda de colisiones, para el resultado exacto (2026-12-22, tarde)
+
+Resultado buscado: *todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices tiene una mitad rala*, y sus casos (Vega de índice 2, blow-ups arbitrarios de Petersen y de Grötzsch).
+
+| Fuente | Qué miré | Resultado |
+|---|---|---|
+| FC `128.lean`, `openai/math` `CONTENTS.md`, base `teorth` | descarga de hoy | sin cambios; nada sobre este enunciado |
+| erdosproblemaday, los 4 envíos del #128 | lectura completa de las 4 fichas | **Italiano (21 dic, PARTIAL)** prueba el caso ponderado α ≥ 2/5 y de ahí **todo blow-up del grafo de Petersen** (su número cromático fraccionario es 5/2). También un caso cercano a C5, cubelike y circulantes. No trata grafos de Vega, Grötzsch ni listas de grafos chicos. Tušar: n = 26 fijo |
+| arXiv | "sparse halves", "sparse half", "Vega graph(s)" | 2612.17292 sigue siendo el único que trata Vega, y lo deja como pregunta |
+| Norin–Yepremyan 1311.5818 | texto completo, búsqueda de homomorfismos y pesos | usan pesos y homomorfismos a grafos de Andrásfai con grado mínimo ≥ 5/14; no hay lista de grafos chicos |
+| GitHub, 10 repositorios sobre el #128 | README completo de `cxh1145147` (22 dic, 1/42), `matthewvandiest89-web` (22 dic, densidad ≤ 0.1956), `patators-commits`, `cormundus`, `AltSlate-Labs`, `Jotanune`, `Komeiji-Shiki`, `lluiseriksson` (2), `aimir` | ninguno prueba un caso "todo grafo homomorfo a F" fuera de C5 y Petersen balanceados. `cormundus` tiene una exploración **numérica** (no prueba) de pesos en los 88 grafos conexos sin triángulos de hasta 7 vértices |
+| Zenodo | 5 consultas | nada pertinente |
+| Palomar | su buscador no respondió (404) en esta ronda | **no revisado** hoy; en la Etapa A solo tenía cotas |
+
+**Consecuencias para lo que reclamamos.** No es nuestro: C5 y los grafos de Andrásfai (Bedenknecht–Mota–Reiher–Schacht), y Petersen (sale directo del corolario 3.7 de Razborov; Italiano lo escribió el 21 dic). Lo que no encontramos en ningún lado: los otros 37 núcleos de hasta 13 vértices, incluidos los tres grafos de Vega de índice 2, sin condición de grado.
 
 ## 7. Comparación con los otros candidatos (A2)
 

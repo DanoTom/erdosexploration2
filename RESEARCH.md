@@ -2,10 +2,10 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos:** terminó la Etapa A (2026-12-22). Problema elegido: **#128** (mitades ralas, US$250). Suplente: **#552** (R(C4, K1,n), US$100). El piloto pasó: exhaustivo n ≤ 13, valores exactos de C5, Petersen y Clebsch, y fórmula de reducción cotejada con fuerza bruta.
-- **En pausa:** esperando que el usuario escriba "Dale, arrancá la Etapa B". No empezar nada de la Etapa B antes de eso.
-- **Próximo paso (cuando se autorice):** experimento E1 (§3): mapa exacto de los máximos de β(Υ₂, w), con búsqueda que parta de subestructuras y verificación exacta de cada candidato.
-- **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
+- **Dónde estamos (2026-12-22, tarde):** Etapa B autorizada y en curso. Resultado principal: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices tiene una mitad rala** (parcial del #128; contiene los grafos de Vega de índice 2). La demostración está en `DRAFT_PROOF.md`; la parte computada son certificados exactos en `stageB/certificates/`, uno por "núcleo".
+- **Avance de los certificados:** ver §6. El comando `bash verify.sh` dice si falta alguno.
+- **Próximo paso:** ver §7.
+- **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 
 ## 1. Marco común (definiciones y lemas base)
 
@@ -51,9 +51,38 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 
 ## 4. Cementerio de intentos fallidos
 
+- *(Etapa B)* **Prototipo en Python (`stageB/src/bb_proto.py`).** Resolver cada celda con un solucionador cónico de punto interior y pasarlo a exacto no sirve: las soluciones quedan en el interior de la cara óptima y no se pueden redondear en las celdas ajustadas. Se reemplazó por un símplex propio en C++, cuyas soluciones son básicas y se reconstruyen exactas.
+- *(Etapa B)* **Dual símplex para quitar la perturbación.** En celdas muy degeneradas cicla, y la búsqueda dividía la misma celda para siempre (profundidad ~600). Solución: volver a resolver con otra perturbación (`tighten` en `cellsearch.cpp`) y, si falla el paso a exacto, resolver el LP con HiGHS y reconstruir desde el soporte (`fallback` en `exactify.py`).
+- *(Etapa B)* **Reducir el índice i de un grafo de Vega "colapsando" clases consecutivas del borde.** La idea era fundir r_j con r_{j+1} sin bajar β. [NUMÉRICO] En grafos de Andrásfai con α ≤ 2/5, falla en el 84 % de los pesos al azar con índice 3, en el 9 % con índice 4 y en 0 de 60 con índice 5. Con índice 3 y 4 es falso; para índice grande no hay prueba. Aunque valiera desde i = 5, el caso base sería Υ₄ (19 vértices), fuera de alcance.
+- *(Etapa B)* **Acotar el índice con las condiciones de primer orden (KKT) en un maximizador.** El argumento pide una masa media ā > 0.2533, y en C5 ā = 0.2. No alcanza.
+- *(Etapa B)* **Extender el promedio de intervalos de BMRS (arXiv:1609.05712, §3) a Vega.** Para un borde de masa ρ y grado medio d̄ el promedio da mitades de intervalo de costo ≤ ½(h − (ρ−d̄)/2)², ajustado solo si las 8 clases externas pesan 0. Con masa externa ε la cota pasa a ser del orden de 1/50 + ε/10, y hay que recuperar esa pérdida metiendo clases externas en la mitad. No encontré una combinación que lo haga para todos los pesos. Queda abierto.
+
 - *(2026-12-22, piloto)* **La búsqueda local al azar no sirve para estimar el máximo de β.** En C5 llegó a 0.019875 (el máximo es 1/50), y en Υ₂ dio 0.0168, cuando sabemos que el máximo es ≥ 1/50 porque Υ₂ contiene un C5 inducido. Por qué falla: el máximo está en una cara del símplex (peso 0 en 8 de los 13 vértices), y una búsqueda que arranca adentro no llega. Qué cambiar: sembrar en las caras, a partir de subestructuras.
 
 ## 5. Datos y reproducibilidad
 
 - Selección: `selection/filter.py` (A1: 533 problemas) y `selection/activity_snapshot_2026-12-22.tsv` (actividad de los 533).
 - Piloto: `bash pilot/run_pilot.sh [--with-n13]`. Resultados en `pilot/results/`.
+- **Etapa B, verificación completa:** `bash verify.sh` (solo `python3`, sin paquetes).
+- **Etapa B, regenerar un certificado:** compilar `g++ -O3 -march=native -o cellsearch stageB/src/cellsearch.cpp`; después `cellsearch '<graph6>' 100000000 7200 salida.txt 25 0.004 1`, `python3 stageB/src/exactify.py salida.txt cert.jsonl.gz` (necesita `python-flint`, `numpy`, `scipy`) y `python3 stageB/verify_cells.py cert.jsonl.gz`. Los listados de núcleos salen de `python3 stageB/enumerate_cores.py 13`.
+- **Dividir una búsqueda grande:** argumento 9 de `cellsearch`: `bfs:N:archivo` expande hasta N celdas abiertas y las vuelca; `sub:camino:h;h;…` arranca en una de ellas.
+
+## 6. Resultados de la Etapa B
+
+| Afirmación | Etiqueta | Dónde |
+|---|---|---|
+| Basta con "núcleos": grafos maximales sin triángulos y sin vértices gemelos (Lema 3 del borrador) | [DEMOSTRADO] | `DRAFT_PROOF.md` §5 |
+| Si un conjunto independiente pesa ≥ 2/5, hay mitad rala (Lema 4; argumento de Razborov, reescrito completo) | [DEMOSTRADO] | `DRAFT_PROOF.md` §6 |
+| Hay exactamente 41 núcleos con 3 a 13 vértices (1, 0, 0, 1, 1, 2, 4, 8, 24 para k = 5..13) | [CERTIFICADO] | `stageB/enumerate_cores.py`; dos generadores independientes (geng y el nuestro) dan el mismo conjunto |
+| β ≤ 1/50 en todos los núcleos con ≤ 12 vértices (17) | [CERTIFICADO] | `stageB/verify_all.py 12` |
+| β ≤ 1/50 en los 24 núcleos con 13 vértices | @@K13@@ | `stageB/verify_all.py 13` |
+| En los 36 núcleos de 11 a 13 vértices el máximo hallado es 0.0200000, en C5, en Petersen o en combinaciones de C5 | [NUMÉRICO] | `stageB/results/explore_n*.txt` |
+
+**Qué es conocido y qué no:** C5, Γ₃, Γ₄ (Bedenknecht–Mota–Reiher–Schacht) y Petersen (Razborov, corolario 3.7; Italiano, 21 dic 2026) ya se conocían. Los otros 37 núcleos no los encontramos en ninguna fuente (`PROBLEM.md` §6 bis).
+
+## 7. Qué sigue
+
+1. Terminar los certificados de 13 vértices y correr `bash verify.sh` desde un clon limpio.
+2. Responder las objeciones de la revisión adversarial (§8).
+3. Más allá: Υ₃ (16 vértices). El mismo método debería alcanzar, con la búsqueda dividida en subárboles; estimación: de varias horas a un día de CPU en 4 núcleos y certificados de cientos de MB.
+4. Para todo índice i hace falta una idea nueva (ver Cementerio).
