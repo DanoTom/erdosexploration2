@@ -1,0 +1,4 @@
+A. identidades: OK
+B. {'a>=1/2': 2951, 'caso1': 47, 'voraz': 2}
+A. identidades: OK
+B. {'caso1': 4339, None: 1178, 'a>=1/2': 365, 'voraz': 66, 'caso2': 52}

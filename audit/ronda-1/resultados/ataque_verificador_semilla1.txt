@@ -1,0 +1,27 @@
+mutaciones: autor acepta 17, rechaza 1483, diferencias con el auditor 0
+autor acepta lo que el auditor rechaza: 0
+  solo f=w/2 (falso en C5)                       rechazado: negative coefficient
+  clave D repetida                               rechazado: duplicate key in a record
+  D en notacion exponencial                      rechazado: floating-point number in the file: 174e2
+  NaN en D                                       rechazado: floating-point number in the file: NaN
+  Infinity en c                                  rechazado: floating-point number in the file: -Infinity
+  raiz con forma negativa -s (cono vacio)        rechazado: unknown root form
+  raiz con {2,-3} todo -3                        rechazado: root set not independent
+  forma raiz larga (6 entradas)                  rechazado: bad root form
+  sin formas de coordenadas                      rechazado: form 0 is not a coordinate
+  K5 en la cabecera                              rechazado: core has a triangle
+  control: K1 con f=w/2 es VERDADERO, debe aceptar ACEPTADO !!!
+  corte con h=0 y una sola hoja                  rechazado: missing cell 1
+  ciclo/hijo con camino unicode                  rechazado: duplicate or bad path
+  hoja y corte en el mismo nodo                  rechazado: duplicate or bad path
+  indice negativo de forma en c                  rechazado: bad product term
+  peso de estrategia negativo                    rechazado: bad strategy
+  T con p adentro                                rechazado: bad (T,p)
+  T fuera de rango                               rechazado: bad (T,p)
+  denominador negativo en multiplicadores        rechazado: bad denominator
+  D negativo                                     rechazado: bad D
+  constante como campo de la cabecera            rechazado: bad header
+  simetria: orbita del grupo entero              rechazado: symmetry form not justified
+  simetria: orden circular a>b, b>a              rechazado: symmetry form not justified
+  basura despues del JSON                        rechazado: malformed (JSONDecodeError: Extra data: line 1 column 412 (char 411))
+falsificaciones aceptadas: 0

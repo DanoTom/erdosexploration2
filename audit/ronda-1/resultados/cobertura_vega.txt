@@ -1,0 +1,36 @@
+aristas: 28  isomorfismo con k13_a0413d10 (Upsilon_2): {0: 0, 2: 4, 3: 6, 1: 2, 4: 10, 5: 8, 6: 11, 7: 5, 8: 12, 9: 9, 10: 3, 11: 1, 12: 7}
+ 5 DUW              k5_5470276c.jsonl.xz     -> Upsilon_2 por [0, 1, 2, 3, 4]
+ 8 GCrb`o           k8_3a1d5d17.jsonl.xz     -> Upsilon_2 por [0, 1, 7, 2, 3, 8, 4, 6]
+ 9 H?q`qjo          k9_8e24a34d.jsonl.xz     -> Upsilon_2 por [0, 6, 1, 10, 2, 8, 4, 12, 5]
+10 I?`FBqsF_        k10_f3fd97a0.jsonl.xz    -> Upsilon_2 por [0, 10, 1, 7, 2, 12, 5, 4, 8, 6]
+11 J?BD@g]Qvo?      k11_5593abda.jsonl.xz    -> Upsilon_2 por [0, 6, 1, 10, 11, 2, 8, 4, 9, 7, 5]
+11 J?`F?|wlF_?      k11_c5f05a50.jsonl.xz    -> Upsilon_2 por [1, 6, 0, 9, 4, 12, 5, 10, 2, 8, 3]
+12 K?BD@j_QvoBs     k12_c7d8e57d.jsonl.xz    -> Upsilon_2 por [0, 6, 1, 10, 11, 2, 8, 4, 3, 7, 5, 9]
+13 L?`DAboU`w@{hS   k13_a0413d10.jsonl.xz    -> Upsilon_2 por [0, 12, 1, 7, 2, 10, 3, 11, 8, 6, 4, 9, 5]
+sin antecedente despues de sumar Upsilon_2: 26 = 4 de 12 + 22 de 13
+   12 k12_d93a61c4.jsonl.xz
+   12 k12_e66c067a.jsonl.xz
+   12 k12_bed11a28.jsonl.xz
+   12 k12_2628806b.jsonl.xz
+   13 k13_f767b11e.jsonl.xz
+   13 k13_c4284cd4.jsonl.xz
+   13 k13_61b96c64.jsonl.xz
+   13 k13_da8e58f1.jsonl.xz
+   13 k13_851e41f5.jsonl.xz
+   13 k13_4611cd96.jsonl.xz
+   13 k13_cc759c42.jsonl.xz
+   13 k13_2376ea1e.jsonl.xz
+   13 k13_00e86e13.jsonl.xz
+   13 k13_6bec6752.jsonl.xz
+   13 k13_0c1341ce.jsonl.xz
+   13 k13_3f150010.jsonl.xz
+   13 k13_20f78333.jsonl.xz
+   13 k13_917c2073.jsonl.xz
+   13 k13_f3488bf9.jsonl.xz
+   13 k13_04a8b07c.jsonl.xz
+   13 k13_49a80161.jsonl.xz
+   13 k13_0b892f68.jsonl.xz
+   13 k13_f5a2aa73.jsonl.xz
+   13 k13_7388ef5b.jsonl.xz
+   13 k13_b5746117.jsonl.xz
+   13 k13_93648bca.jsonl.xz

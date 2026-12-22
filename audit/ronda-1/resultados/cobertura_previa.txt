@@ -1,0 +1,43 @@
+ 5 DUW                    k5_5470276c.jsonl.xz       Andrasfai G2; hom a Clebsch 06129; <=11 vertices (Nunez)
+ 8 GCrb`o                 k8_3a1d5d17.jsonl.xz       Andrasfai G3; hom a Clebsch 06b12493; <=11 vertices (Nunez)
+ 9 H?q`qjo                k9_8e24a34d.jsonl.xz       hom a Clebsch 036d149c2; <=11 vertices (Nunez)
+10 I?`FBqsF_              k10_f3fd97a0.jsonl.xz      hom a Clebsch 06db1729f3; <=11 vertices (Nunez)
+10 ICOf@pSb?              k10_e0e36d63.jsonl.xz      Petersen, Razborov 3.7; hom a Clebsch 06a17b259f; <=11 vertices (Nunez)
+11 J?BD@g]Qvo?            k11_5593abda.jsonl.xz      hom a Clebsch 036da1495b2; <=11 vertices (Nunez)
+11 J?`F?|wlF_?            k11_c5f05a50.jsonl.xz      <=11 vertices (Nunez)
+11 J?bFF`wN?{?            k11_21c06c5a.jsonl.xz      Andrasfai G4; <=11 vertices (Nunez)
+11 JCOf@pSb?{?            k11_9d9e7f70.jsonl.xz      hom a Clebsch 06a17b259f3; <=11 vertices (Nunez)
+12 K?AFE_]JVoN_           k12_d93a61c4.jsonl.xz      -- sin antecedente encontrado
+12 K?BD@g]UeQ^?           k12_304913dd.jsonl.xz      el de 12 vertices de Nunez
+12 K?BD@j_QvoBs           k12_c7d8e57d.jsonl.xz      -- sin antecedente encontrado
+12 K?`@F?{UckBw           k12_e66c067a.jsonl.xz      -- sin antecedente encontrado
+12 K?`@F@wlEcBw           k12_21362c88.jsonl.xz      hom a Clebsch 06db17c29f43
+12 K?`DFAsNAsBw           k12_bed11a28.jsonl.xz      -- sin antecedente encontrado
+12 K?`FAo]]DgSg           k12_2628806b.jsonl.xz      -- sin antecedente encontrado
+12 K?`FE`wl?{Dg           k12_a42d7c2f.jsonl.xz      hom a Clebsch 06ac1724e835
+13 L??E@egTH{Xg~?         k13_f767b11e.jsonl.xz      -- sin antecedente encontrado
+13 L??EDagRQhFo~?         k13_c4284cd4.jsonl.xz      -- sin antecedente encontrado
+13 L??FEagF`YIc~?         k13_61b96c64.jsonl.xz      -- sin antecedente encontrado
+13 L?AA@BoNayRWBw         k13_da8e58f1.jsonl.xz      -- sin antecedente encontrado
+13 L?AADBoVTsFoBw         k13_851e41f5.jsonl.xz      -- sin antecedente encontrado
+13 L?AAF@S}?}TSN_         k13_4611cd96.jsonl.xz      -- sin antecedente encontrado
+13 L?AAFBO^?}VOJg         k13_cc759c42.jsonl.xz      -- sin antecedente encontrado
+13 L?AAFBo^DsBwBw         k13_2376ea1e.jsonl.xz      -- sin antecedente encontrado
+13 L?ABAaJF`Y^?\G         k13_00e86e13.jsonl.xz      -- sin antecedente encontrado
+13 L?ABCfGF`h^?ZO         k13_6bec6752.jsonl.xz      -- sin antecedente encontrado
+13 L?ABE_lef_N_Bq         k13_0c1341ce.jsonl.xz      -- sin antecedente encontrado
+13 L?ABE`cJO{^?eg         k13_3f150010.jsonl.xz      -- sin antecedente encontrado
+13 L?ABEaYF`Y^?^?         k13_20f78333.jsonl.xz      -- sin antecedente encontrado
+13 L?AEB@sLfoBwa[         k13_917c2073.jsonl.xz      -- sin antecedente encontrado
+13 L?AEBAX{BwFoBs         k13_f3488bf9.jsonl.xz      -- sin antecedente encontrado
+13 L?BDA_NNAsTG}?         k13_04a8b07c.jsonl.xz      -- sin antecedente encontrado
+13 L?BDB?{{AsRGBs         k13_49a80161.jsonl.xz      -- sin antecedente encontrado
+13 L?`@?boNAsOwYO         k13_0b892f68.jsonl.xz      -- sin antecedente encontrado
+13 L?`@Cbod`wHWJO         k13_f5a2aa73.jsonl.xz      -- sin antecedente encontrado
+13 L?`@EboUckDgBw         k13_7388ef5b.jsonl.xz      -- sin antecedente encontrado
+13 L?`@F?kQ_}YSlC         k13_89eabbc4.jsonl.xz      hom a Clebsch 06ac17b259348
+13 L?`@F?k]CkBwsg         k13_b5746117.jsonl.xz      -- sin antecedente encontrado
+13 L?`DAboU`w@{hS         k13_a0413d10.jsonl.xz      -- sin antecedente encontrado
+13 L?`DE`gl@YJODg         k13_93648bca.jsonl.xz      -- sin antecedente encontrado
+16 Or`HOm@OhHBBEGHCgPSAJ  k16_clebsch.jsonl.xz       hom a Clebsch 0123456789abcdef
+nucleos 5..13: 41; declarados nuevos: 37; de esos -> Clebsch: 7; Nunez: 6; alguno de los dos: 9; quedan: 28

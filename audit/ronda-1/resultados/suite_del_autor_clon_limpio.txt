@@ -1,0 +1,99 @@
+== A. polynomial identities of Lemma 4
+ok    C1' (b) = 3/4 - a - b
+ok    C1 at b=a is (a/2)(1/2-a)
+ok    (b/2)h + uh + h^2/4 = bc/2 + c^2/4 + u(c-b)/2 - (3/4)u^2
+ok    Phi''(y) = -3/2
+ok    Phi'(d/2) = (b-a)/4
+ok    S1''(b) = -3/8
+ok    S1'(a) = (1-3a)/2
+ok    S1 at b=a is (a/2)(1/2-a)
+ok    ((a/2)(1/2-a))' = 1/4 - a
+ok    (a/2)(1/2-a) at a=2/5 is 1/50
+ok    control: a false identity is detected
+ALL OK
+== B. self-test of the verifier: a genuine certificate accepted, tampered copies and a forged file rejected
+ACCEPT I?`FBqsF_ k=10 leaves=104
+  t_const    rejected (negative coefficient)
+  t_missing  rejected (missing cell 1111)
+  t_weight   rejected (strategy weights do not sum to 1)
+  t_prod     rejected (negative coefficient)
+  t_neg      rejected (bad product term)
+  t_valid    rejected (validity of a half not proved)
+  t_indep    rejected (root set not independent)
+  t_sym      rejected (symmetry form not justified)
+  t_float    rejected (non-integer data in a root form)
+  t_bool     rejected (non-integer data in a root form)
+  t_extra    rejected (bad strategy)
+  forged C5 file: REJECT : floating-point number in the file: 1.0
+== C. all cores with 3..13 vertices, the Vega graphs of index 2 and the Clebsch graph
+[1] enumeration of the cores
+n=2: 1 mtf graphs (OEIS A216783 agrees), 1 twin-free
+n=3: 1 mtf graphs (OEIS A216783 agrees), 0 twin-free
+n=4: 2 mtf graphs (OEIS A216783 agrees), 0 twin-free
+n=5: 3 mtf graphs (OEIS A216783 agrees), 1 twin-free
+n=6: 4 mtf graphs (OEIS A216783 agrees), 0 twin-free
+n=7: 6 mtf graphs (OEIS A216783 agrees), 0 twin-free
+n=8: 10 mtf graphs (OEIS A216783 agrees), 1 twin-free
+n=9: 16 mtf graphs (OEIS A216783 agrees), 1 twin-free
+n=10: 31 mtf graphs (OEIS A216783 agrees), 2 twin-free
+n=11: 61 mtf graphs (OEIS A216783 agrees), 4 twin-free
+n=12: 147 mtf graphs (OEIS A216783 agrees), 8 twin-free
+n=13: 392 mtf graphs (OEIS A216783 agrees), 24 twin-free
+    41 cores with 3..13 vertices
+[2] coverage: every core has a certificate file
+    42 files; cores without a file: none
+    control (one file removed must be noticed): ok
+    C5 (built from its definition, 5 vertices): k5_5470276c.jsonl.xz
+    Petersen (built from its definition, 10 vertices): k10_e0e36d63.jsonl.xz
+    Vega 2 (built from its definition, 13 vertices): k13_a0413d10.jsonl.xz
+    Vega 2 - y (built from its definition, 12 vertices): k12_c7d8e57d.jsonl.xz
+    Vega 2 - r0 (built from its definition, 12 vertices): k12_c7d8e57d.jsonl.xz
+    Vega 2 - {y,r0} (built from its definition, 11 vertices): k11_5593abda.jsonl.xz
+    Clebsch (built from its definition, 16 vertices): k16_clebsch.jsonl.xz
+[3] exact verification of all files
+    ACCEPT L?ABCfGF`h^?ZO k=13 leaves=12756
+    ACCEPT Or`HOm@OhHBBEGHCgPSAJ k=16 leaves=11652
+    ACCEPT L?ABE_lef_N_Bq k=13 leaves=14337
+    ACCEPT L?AAF@S}?}TSN_ k=13 leaves=19815
+    ACCEPT L?ABE`cJO{^?eg k=13 leaves=9480
+    ACCEPT L?`@F?k]CkBwsg k=13 leaves=7830
+    ACCEPT L?AADBoVTsFoBw k=13 leaves=8242
+    ACCEPT L?AEBAX{BwFoBs k=13 leaves=6752
+    ACCEPT L?`@EboUckDgBw k=13 leaves=7293
+    ACCEPT L?ABAaJF`Y^?\G k=13 leaves=6622
+    ACCEPT L?BDA_NNAsTG}? k=13 leaves=7241
+    ACCEPT L??EDagRQhFo~? k=13 leaves=4098
+    ACCEPT L?AAFBO^?}VOJg k=13 leaves=3255
+    ACCEPT L?ABEaYF`Y^?^? k=13 leaves=5749
+    ACCEPT L?AEB@sLfoBwa[ k=13 leaves=6074
+    ACCEPT L?AA@BoNayRWBw k=13 leaves=3193
+    ACCEPT L?`@F?kQ_}YSlC k=13 leaves=1912
+    ACCEPT K?BD@g]UeQ^? k=12 leaves=2336
+    ACCEPT L?BDB?{{AsRGBs k=13 leaves=3029
+    ACCEPT L?AAFBo^DsBwBw k=13 leaves=1787
+    ACCEPT L??E@egTH{Xg~? k=13 leaves=2053
+    ACCEPT K?BD@j_QvoBs k=12 leaves=1723
+    ACCEPT L?`DAboU`w@{hS k=13 leaves=1667
+    ACCEPT K?`FAo]]DgSg k=12 leaves=1760
+    ACCEPT L??FEagF`YIc~? k=13 leaves=1644
+    ACCEPT K?`DFAsNAsBw k=12 leaves=1558
+    ACCEPT L?`DE`gl@YJODg k=13 leaves=1421
+    ACCEPT L?`@Cbod`wHWJO k=13 leaves=820
+    ACCEPT K?AFE_]JVoN_ k=12 leaves=1450
+    ACCEPT K?`@F@wlEcBw k=12 leaves=1102
+    ACCEPT K?`FE`wl?{Dg k=12 leaves=832
+    ACCEPT JCOf@pSb?{? k=11 leaves=121
+    ACCEPT J?`F?|wlF_? k=11 leaves=601
+    ACCEPT J?bFF`wN?{? k=11 leaves=133
+    ACCEPT K?`@F?{UckBw k=12 leaves=876
+    ACCEPT I?`FBqsF_ k=10 leaves=104
+    ACCEPT H?q`qjo k=9 leaves=28
+    ACCEPT GCrb`o k=8 leaves=11
+    ACCEPT DUW k=5 leaves=1
+    ACCEPT L?`@?boNAsOwYO k=13 leaves=56
+    ACCEPT ICOf@pSb? k=10 leaves=1
+    ACCEPT J?BD@g]Qvo? k=11 leaves=508
+    total leaves: 161923
+RESULT: ALL CORES WITH AT MOST 13 VERTICES CERTIFIED (113s)
+EVERYTHING VERIFIED
+exit 0
