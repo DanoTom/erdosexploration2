@@ -120,9 +120,10 @@ static int simplex(Cell&C,int maxit){
 }
 // Dual simplex on the UNPERTURBED right-hand side b=e_N, started from an optimal (dual feasible) basis.
 // Returns true when every basic value (except the free t) is >= -1e-12.
+static bool repair(Cell&C); static int simplex(Cell&C,int maxit);
 static bool repair(Cell&C){
   int m=C.G.size(); vector<double> GY(m*k),GZ(m*k); YInfo I; static V v;
-  for(int it=0;it<400;it++){
+  for(int it=0;it<150;it++){
     if(it%20==0) refactor(C);
     int ti=tpos(C),r=-1; double mn=-1e-12; for(int i=0;i<R;i++)if(i!=ti&&C.Bi[i*R+N]<mn){mn=C.Bi[i*R+N];r=i;}
     if(r<0){refactor(C);for(int i=0;i<R;i++)if(i!=tpos(C)&&C.Bi[i*R+N]<-1e-11)return false;return true;}
@@ -165,6 +166,23 @@ static void jacobi(double A[20][20],double*ev,double U[20][20]){
      for(int i=0;i<k;i++){double x=A[i][p],y=A[i][q];A[i][p]=c*x-sn*y;A[i][q]=sn*x+c*y;} for(int i=0;i<k;i++){double x=A[p][i],y=A[q][i];A[p][i]=c*x-sn*y;A[q][i]=sn*x+c*y;} for(int i=0;i<k;i++){double x=U[i][p],y=U[i][q];U[i][p]=c*x-sn*y;U[i][q]=sn*x+c*y;}}}
   for(int i=0;i<k;i++)ev[i]=A[i][i];
 }
+static void initbasis(Cell&C){ // t, uniform half, monomial slacks except one edge monomial (then t=1/8)
+  Col t;t.type=0; Col u;u.type=2;u.a=-1;u.b=-1; int eu=-1,ev=-1; for(int i=0;i<k&&eu<0;i++)for(int j=i+1;j<k;j++)if(nb[i]>>j&1){eu=i;ev=j;break;}
+  pertb[idx[eu][ev]]=0; C.bas.clear(); C.bas.push_back(t); C.bas.push_back(u);
+  for(int i=0;i<k;i++)for(int j=i;j<k;j++)if(!(i==eu&&j==ev)){Col c;c.type=1;c.a=i;c.b=j;C.bas.push_back(c);} refactor(C);
+}
+// Try to get a basis that is feasible for the unperturbed right-hand side and has t<=1/50.
+static long nresolve=0;
+static bool tighten(const Cell&C,Cell&K){
+  K=C; if(repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12) return true;
+  V save=pertb; double saveT=TARGET; TARGET=-1; bool ok=false; uniform_real_distribution<double>U(0.1,1);
+  for(int tr=0;tr<8&&!ok;tr++){ nresolve++; double e=(tr%2)?1e-9:1e-8; for(int j=0;j<N;j++)pertb[j]=-e*U(rng); pertb[N]=1;
+    K=C; initbasis(K); int s=simplex(K,20000); if(s!=0) continue; refactor(K); 
+    bool good=K.Bi[tpos(K)*R+N]<=B0+1e-12; for(int i=0;i<R&&good;i++)if(K.bas[i].type!=0&&K.Bi[i*R+N]<-1e-11)good=false;
+    if(!good&&K.Bi[tpos(K)*R+N]<=B0+1e-12) good=repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12;
+    ok=good; }
+  pertb=save; TARGET=saveT; return ok;
+}
 static FILE*out=nullptr;
 static void dumpForm(const Form&f){for(int i=0;i<k;i++)fprintf(out,"%s%lld",i?",":"",f.z[i]);}
 static void leaf(const Cell&C,const char*tag){
@@ -199,10 +217,7 @@ int main(int argc,char**argv){
   }
   if(out){fprintf(out,"G %s %d sym=%d\n",g.c_str(),k,sym);for(auto&f:r.G){fprintf(out,"g ");dumpForm(f);fprintf(out,"\n");}}
   pertb.assign(R,0.0); pertb[N]=1; uniform_real_distribution<double>U(0.5,1); for(int j=0;j<N;j++)pertb[j]=-1e-8*U(rng);
-  // initial basis: t, uniform half (T=-1), monomial slacks for all monomials but one edge monomial (then t=1/8)
-  { Col t;t.type=0; Col u;u.type=2;u.a=-1;u.b=-1; int eu=-1,ev=-1; for(int i=0;i<k&&eu<0;i++)for(int j=i+1;j<k;j++)if(nb[i]>>j&1){eu=i;ev=j;break;}
-    pertb[idx[eu][ev]]=0; r.bas.push_back(t); r.bas.push_back(u);
-    for(int i=0;i<k;i++)for(int j=i;j<k;j++)if(!(i==eu&&j==ev)){Col c;c.type=1;c.a=i;c.b=j;r.bas.push_back(c);} r.strats.push_back({-1,-1}); refactor(r); }
+  r.strats.push_back({-1,-1}); initbasis(r);
   r.depth=0; r.path="";
   // optional path prefix: argv[9]
   auto t0=chrono::steady_clock::now(); auto el=[&](){return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
@@ -219,7 +234,8 @@ int main(int argc,char**argv){
     for(int round=0;round<200;round++){
       status=simplex(C,20000); int ti=tpos(C); tcur=C.x[ti];
       if(status==1||status==2) break;
-      double t0x=C.Bi[ti*R+N]; if(t0x<=B0+1e-12){ Cell K=C; if(repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12){C=move(K);status=4;break;} nrep++; }
+      double t0x=C.Bi[ti*R+N]; if(verb>1&&t0x<B0+1e-7) printf("near-tight t0-1/50=%.3g tpert=%.3g round=%d status=%d\n",t0x-B0,tcur-B0,round,status);
+      if(t0x<=B0+1e-12){ Cell K; if(tighten(C,K)){C=move(K);status=4;break;} nrep++; }
       getY(C,ti,I); rankS(I,tcur-1e-7,cd,wb); int add=0,chk=0; bad.clear();
       for(auto&c:cd){ if(++chk>3000)break; bool have=false;for(auto&q:C.strats)if(q.first==c.T&&q.second==c.p)have=true; if(have)continue;
         if(over(c.T)<=1e-9&&under(c.T|1<<c.p)<=1e-9){C.strats.push_back({c.T,c.p});if(++add>=8)break;}
@@ -245,6 +261,7 @@ int main(int argc,char**argv){
       double A[20][20],ev[20],U_[20][20]; for(int i=0;i<k;i++)for(int j=0;j<k;j++)A[i][j]=I.Y[i][j]-I.y[i]*I.y[j]; jacobi(A,ev,U_); int q=0;for(int i=1;i<k;i++)if(ev[i]>ev[q])q=i;
       double m=0,mx=0;for(int i=0;i<k;i++)m+=U_[i][q]*I.y[i];V u(k);for(int i=0;i<k;i++){u[i]=U_[i][q]-m;mx=max(mx,fabs(u[i]));}h.resize(k);for(int i=0;i<k;i++)h[i]=llround(u[i]/mx*64);nspa++; }
     else nval++;
+    if(verb){ printf("w="); for(int i=0;i<k;i++)printf("%.5f ",I.y[i]); printf(" h="); for(auto z:h)printf("%lld ",z); printf("\n"); }
     if(verb) printf("%ld d=%d open=%zu t=%.6f strats=%zu sq=%zu forms=%zu\n",cells,C.depth,st.size(),tcur,C.strats.size(),C.sq.size(),C.G.size());
     if(out){fprintf(out,"S %s ",C.path.empty()?"-":C.path.c_str());for(int i=0;i<k;i++)fprintf(out,"%s%lld",i?",":"",h[i]);fprintf(out,"\n");}
     // keep only squares in basis
@@ -253,6 +270,6 @@ int main(int argc,char**argv){
     st.push_back(move(C)); st.push_back(move(D));
   }
   if(out){fprintf(out,"END done=%d cells=%ld leaves=%ld\n",done,cells,leaves);fclose(out);}
-  printf("%s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d open=%zu pivots=%lld repairfail=%ld time=%.1fs\n",g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,st.size(),pivots,nrep,el());
+  printf("%s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d open=%zu pivots=%lld repairfail=%ld resolves=%ld time=%.1fs\n",g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,st.size(),pivots,nrep,nresolve,el());
   return done?0:3;
 }

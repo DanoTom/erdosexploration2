@@ -56,7 +56,35 @@ class Ex:
         D=1
         for _,v in mu: D=lcm(D,v.denominator)
         return [D]+[[b,int(v*D)] for b,v in mu]
-    def leaf(s,G,rows,tight):
+    def fallback(s,G,rows):
+        """Resolve the tight cell with HiGHS and rebuild an exact solution from its support.
+        Unknowns: products of cell forms, strategies, squares; rows: monomials (<= s^2/50) and sum L = 1."""
+        import numpy as np
+        from scipy.optimize import linprog
+        k=s.k; N=s.N; cols=[]; tag=[]
+        for a in range(len(G)):
+            for b in range(max(a,k),len(G)): cols.append(s.quad(G[a],G[b])); tag.append(('c',a,b,0.0))
+        for r in rows:
+            if r[0]=='s': cols.append(s.Q4(r[1],r[2])); tag.append(r)
+            elif r[0]=='q': cols.append(s.quad(r[1],r[1])); tag.append(r)
+        A=np.array(cols,float).T; nrm=np.abs(A).max(0); nrm[nrm==0]=1; A=A/nrm
+        e=np.array([4/n if t[0]=='s' else 0. for t,n in zip(tag,nrm)])
+        rhs=np.array([0.02 if i==j else 0.04 for i,j in s.mon]); rng=np.random.default_rng(1)
+        for attempt in range(6):
+            cost=rng.random(len(cols))
+            r=linprog(cost,A_ub=A,b_ub=rhs,A_eq=e[None,:],b_eq=[1.0],bounds=[(0,None)]*len(cols),method="highs-ds",options=dict(primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10))
+            if r.status!=0: raise ValueError("fallback LP status %d"%r.status)
+            S=[j for j,v in enumerate(r.x) if v>1e-9]; T=[i for i in range(N) if r.slack[i]<1e-10]
+            # exact system: tight monomial rows (scaled by 50) and sum of 4*(L/4) = 1
+            M=[[50*cols[j][i] for j in S]+[1 if s.mon[i][0]==s.mon[i][1] else 2] for i in T]+[[4 if tag[j][0]=='s' else 0 for j in S]+[1]]
+            R,rk=fmpq_mat(fmpz_mat(M)).rref(); n=len(S)
+            piv=[next(c for c in range(n+1) if R[i,c]!=0) for i in range(rk)]
+            if n in piv or rk!=n: continue
+            x=[fr(R[i,n]) for i in range(n)]
+            if min(x)<0: continue
+            return [(tag[j][0],)+tuple(tag[j][1:]) for j in S]+[('t',None,None,0.0)],x+[Fr(1,50)]
+        raise ValueError("fallback: no exact vertex")
+    def leaf(s,G,rows,tight,fb=False):
         """rows: list of parsed basis columns"""
         k=s.k; N=s.N
         def attempt_exact():
@@ -69,7 +97,8 @@ class Ex:
             M=fmpz_mat([list(z) for z in zip(*cols)]); b=fmpz_mat([[0]]*N+[[1]])
             x=M.solve(b); return [fr(x[i,0]) for i in range(N+1)]
         if tight:
-            x=attempt_exact(); 
+            if fb: rows,x=s.fallback(G,rows)
+            else: x=attempt_exact()
             t=[v for r,v in zip(rows,x) if r[0]=='t'][0]
             if t>Fr(1,50): raise ValueError("t>1/50 by %.3g"%float(t-Fr(1,50)))
             mn=min(v for r,v in zip(rows,x) if r[0]!='t')
@@ -112,7 +141,7 @@ class Ex:
         return out
 
 def main():
-    fin,fout=sys.argv[1:3]; f=open(fin); hd=f.readline().split(); E=Ex(hd[1]); k=E.k; root=[]; splits={}; bad=0; nl=0; nt=0; mxd=0
+    fin,fout=sys.argv[1:3]; f=open(fin); hd=f.readline().split(); E=Ex(hd[1]); k=E.k; root=[]; splits={}; bad=0; nfb=0; nl=0; nt=0; mxd=0
     o=gzip.open(fout,"wt",compresslevel=9); lines=f.read().split("\n"); i=0
     while lines[i].startswith("g "): root.append([int(x) for x in lines[i][2:].split(",")]); i+=1
     o.write(json.dumps({"core":hd[1],"root":root},separators=(",",":"))+"\n")
@@ -140,13 +169,16 @@ def main():
                 else: rows.append(('q',[int(x) for x in z[1].split(",")],float(z[2])))
             i+=1; nl+=1; nt+=tag=="T"
             try:
-                c=E.leaf(forms(p),rows,tag=="T"); mxd=max(mxd,len(str(c["D"]))); c["p"]=p; o.write(json.dumps(c,separators=(",",":"))+"\n")
+                try: c=E.leaf(forms(p),rows,tag=="T")
+                except (ValueError,ZeroDivisionError) as e0:
+                    nfb+=1; c=E.leaf(forms(p),rows,True,fb=True)
+                mxd=max(mxd,len(str(c["D"]))); c["p"]=p; o.write(json.dumps(c,separators=(",",":"))+"\n")
             except (ValueError,ZeroDivisionError) as e:
                 bad+=1; 
                 if bad<=5: print("  FAIL",tag,p,e)
         elif l.startswith("END"): 
             if "done=1" not in l: print("INCOMPLETE SEARCH"); bad+=1
         else: raise SystemExit("unparsed "+l[:80])
-    o.close(); print(f"{hd[1]} leaves={nl} tight={nt} failures={bad} max_digits_D={mxd}")
+    o.close(); print(f"{hd[1]} leaves={nl} tight={nt} fallbacks={nfb} failures={bad} max_digits_D={mxd}")
     return 1 if bad else 0
 sys.exit(main())
