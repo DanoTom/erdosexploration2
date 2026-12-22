@@ -85,7 +85,7 @@ class Ex:
         for r in rows:
             if r[0] in 'soq' and repr(r[:3]) not in seen: seen.add(repr(r[:3])); tag.append(r)
         cols=[s.col(G,r) for r in tag]; fn=[sum(v*v for v in g)**.5 for g in G]    # scale every form to norm 1
-        nrm=np.array([50*fn[r[1]]*fn[r[2]] if r[0]=='c' else 51200. if r[0]=='q' else 50. if r[0]=='h' else 200. for r in tag]); A=np.array(cols,float).T/nrm
+        nrm=np.array([50*fn[r[1]]*fn[r[2]] if r[0]=='c' else 50.*sum(v*v for v in r[1]) if r[0]=='q' else 50. if r[0]=='h' else 200. for r in tag]); A=np.array(cols,float).T/nrm
         e=np.array([1. if t[0] in 'so' else 0. for t in tag]); rhs=np.array(s.sq,float)/50
         for att in range(8):
             rng=np.random.default_rng(att//2)

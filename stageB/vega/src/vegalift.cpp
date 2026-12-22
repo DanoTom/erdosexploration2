@@ -64,6 +64,7 @@ static const int ZT[6]={0,4,2,6,3,5}; /* thresholds in eighths */
 struct Col{ int type; int a,b; vector<int> l; }; // type 0: t ; 1: product g_a g_b ; 2: strategy (a=T,b=p) ; 3: square l
 struct Cell{ vector<signed char> ov,cv; bool ccdone=false; bool fresh=false; vector<Form> G; vector<Col> bas; vector<double> Bi; V x; int depth; vector<pair<int,int>> strats; vector<vector<int>> sq; string path; };
 
+static inline double lnorm(const vector<int>&l){ double n=0; for(int x:l)n+=(double)x*x; return n; }
 static void colvec(const Cell&C,const Col&c,V&v){
   v.assign(R,0.0);
   if(c.type==0){ for(int i=0;i<kb;i++)for(int j=i;j<kb;j++) v[idx[i][j]]=(i==j)?1:2; }
@@ -79,7 +80,7 @@ static void colvec(const Cell&C,const Col&c,V&v){
   } else if(c.type==4){ for(int j=0;j<N;j++)v[j]=-QC[c.a][j]; }
   else if(c.type==5){ const auto&q=OP[c.a].col; for(int j=0;j<N;j++)v[j]=-q[j]; v[N]=1; }
   
-  else { for(int i=0;i<k;i++)for(int j=i;j<k;j++) v[idx[i][j]]=-(double)c.l[i]*c.l[j]*((i==j)?1:2)/1024.0; }
+  else { double n2=lnorm(c.l); for(int i=0;i<k;i++)for(int j=i;j<k;j++) v[idx[i][j]]=-(double)c.l[i]*c.l[j]*((i==j)?1:2)/n2; }
 }
 static unordered_map<long long,int> SCix; static vector<V> SCP;
 static const double* scol(const Cell&C,int T,int pv){ long long key=((long long)T<<8)^(pv+1); auto it=SCix.find(key); if(it!=SCix.end())return SCP[it->second].data(); Col z;z.type=2;z.a=T;z.b=pv; V v; colvec(C,z,v); SCix[key]=SCP.size(); SCP.push_back(v); return SCP.back().data(); }
@@ -127,7 +128,7 @@ static int simplex(Cell&C,int maxit){ Tm tm(1);
     bool near=fabs(C.x[ti]-0.02)<1e-6; double best=near?-1e-11:-1e-8; Col c; c.type=-1; static thread_local vector<pair<double,array<int,3>>> pool; pool.clear(); double tol0=best;
     for(int a=0;a<m;a++)for(int b=a;b<m;b++){double s=0;const double*g=&GY[a*k];const double*h=C.G[b].c.data();for(int j=0;j<k;j++)s+=g[j]*h[j]; if(s<tol0){pool.push_back({s,{1,a,b}}); if(s<best){best=s;c.type=1;c.a=a;c.b=b;}}}
     for(auto&sp:C.strats){ Col z;z.type=2;z.a=sp.first;z.b=sp.second; const double*v=scol(C,z.a,z.b); const double*y=&C.Bi[ti*R]; double s=0;for(int j=0;j<R;j++)s-=y[j]*v[j]; if(s*3<tol0){pool.push_back({s*3,{2,z.a,z.b}}); if(s*3<best){best=s*3;c=z;}} }
-    for(size_t q=0;q<C.sq.size();q++){ double s=0; auto&l=C.sq[q]; for(int i=0;i<k;i++){double u=0;for(int j=0;j<k;j++)u+=I.Y[i][j]*l[j];s+=u*l[i];} s/=1024.0; if(s<tol0){pool.push_back({s,{3,(int)q,0}}); if(s<best){best=s;c.type=3;c.l=l;}} }
+    for(size_t q=0;q<C.sq.size();q++){ double s=0; auto&l=C.sq[q]; for(int i=0;i<k;i++){double u=0;for(int j=0;j<k;j++)u+=I.Y[i][j]*l[j];s+=u*l[i];} s/=lnorm(l); if(s<tol0){pool.push_back({s,{3,(int)q,0}}); if(s<best){best=s;c.type=3;c.l=l;}} }
     {const double*y=&C.Bi[ti*R]; for(size_t q=0;q<QC.size();q++){double s=0;for(int j=0;j<N;j++)s+=y[j]*QC[q][j]; if(s<tol0){pool.push_back({s,{4,(int)q,0}}); if(s<best){best=s;c.type=4;c.a=q;}}}
      C.ov.resize(OP.size(),-1); for(size_t q=0;q<OP.size();q++){ if(C.ov[q]==0)continue; double s=-y[N];for(int j=0;j<N;j++)s+=y[j]*OP[q].col[j]; if(s*3<best){ if(C.ov[q]<0)C.ov[q]=ordvalid(C,q); if(C.ov[q]==1){best=s*3;c.type=5;c.a=q;pool.push_back({s*3,{5,(int)q,0}});} } } }
     if(c.type<0) return 0;
@@ -216,6 +217,29 @@ static void jacobi(double A[32][32],double*ev,double U[32][32]){
      for(int i=0;i<k;i++){double x=A[i][p],y=A[i][q];A[i][p]=c*x-sn*y;A[i][q]=sn*x+c*y;} for(int i=0;i<k;i++){double x=A[p][i],y=A[q][i];A[p][i]=c*x-sn*y;A[q][i]=sn*x+c*y;} for(int i=0;i<k;i++){double x=U[i][p],y=U[i][q];U[i][p]=c*x-sn*y;U[i][q]=sn*x+c*y;}}}
   for(int i=0;i<k;i++)ev[i]=A[i][i];
 }
+static int verb=0; static string HTMP,MODEL; static long nhi=0;
+// Tight points (value exactly 1/50) seen so far, normalised to total mass 1. A square can only help near them if its form vanishes on them.
+static vector<V> TP;
+static long nproj=0;
+static void noteTight(const YInfo&I){ double A[32][32],ev[32],U[32][32]; memcpy(A,I.Y,sizeof A); jacobi(A,ev,U); int a=0; for(int i=0;i<k;i++)if(ev[i]>ev[a])a=i; double sec=0; for(int i=0;i<k;i++)if(i!=a)sec=max(sec,ev[i]); if(sec>1e-2*ev[a])return;
+  V v(k); double s=0; for(int i=0;i<k;i++){v[i]=U[i][a]; if(i<kb)s+=v[i];} if(fabs(s)<1e-9)return; for(auto&x:v)x/=s; for(auto&t:TP){double d=0;for(int i=0;i<k;i++)d=max(d,fabs(t[i]-v[i]));if(d<1e-5)return;} TP.push_back(v); }
+// integer forms close to the negative directions of Y and orthogonal to the rationalised span of the tight points of the cell
+static int projsquares(Cell&C,const YInfo&I){ double A[32][32],ev[32],U[32][32]; memcpy(A,I.Y,sizeof A); jacobi(A,ev,U); vector<V> S; double top=0; for(int i=0;i<k;i++)top=max(top,ev[i]);
+  for(int i=0;i<k;i++)if(ev[i]>1e-2*top){V v(k);double m=0;for(int j=0;j<k;j++)m=max(m,fabs(U[j][i]));for(int j=0;j<k;j++)v[j]=U[j][i]/m;S.push_back(v);}
+  for(auto&t:TP){bool in=true;for(auto&g:C.G){double x=0,n=0;for(int j=0;j<k;j++){x+=g.c[j]*t[j];n=max(n,fabs(g.c[j]));}if(x<-1e-4*n){in=false;break;}} if(in){V v=t;double m=0;for(double x:v)m=max(m,fabs(x));for(double&x:v)x/=m;S.push_back(v);}}
+  vector<int> piv; vector<V> B; // Gauss-Jordan with complete pivoting
+  while((int)B.size()<k-1){ int r=-1,c=-1;double m=2e-3;for(size_t i=0;i<S.size();i++)for(int j=0;j<k;j++)if(fabs(S[i][j])>m){m=fabs(S[i][j]);r=i;c=j;} if(r<0)break; V v=S[r];double p=v[c];for(double&x:v)x/=p; S.erase(S.begin()+r);
+    for(auto&w:S){double f=w[c];for(int j=0;j<k;j++)w[j]-=f*v[j];} for(auto&w:B){double f=w[c];for(int j=0;j<k;j++)w[j]-=f*v[j];} B.push_back(v);piv.push_back(c); }
+  int d=B.size(); long long D=1; bool rat=true; vector<vector<pair<int,int>>> Q(d,vector<pair<int,int>>(k));
+  for(int i=0;i<d&&rat;i++)for(int j=0;j<k&&rat;j++){ bool ok=false; for(int q=1;q<=12;q++){double x=B[i][j]*q,y=round(x);if(fabs(x-y)<q*1.5e-3){Q[i][j]={(int)y,q};ok=true;break;}} if(!ok)rat=false; else {D=D/__gcd(D,(long long)Q[i][j].second)*Q[i][j].second; if(D>400)rat=false;} }
+  if(!rat){ D=1<<14; for(int i=0;i<d;i++)for(int j=0;j<k;j++)Q[i][j]={(int)lround(B[i][j]*D),(int)D}; }
+  vector<char> isp(k,0); for(int c:piv)isp[c]=1; int na=0;
+  for(int e=0;e<k;e++)if(ev[e]<-1e-10){ double mx=0;for(int j=0;j<k;j++)if(!isp[j])mx=max(mx,fabs(U[j][e])); if(mx<1e-6)continue; vector<long long> l(k,0); for(int j=0;j<k;j++)if(!isp[j])l[j]=D*llround(U[j][e]/mx*32);
+    for(int i=0;i<d;i++){long long x=0;for(int j=0;j<k;j++)if(!isp[j])x-=l[j]/D*(long long)Q[i][j].first*(D/Q[i][j].second);l[piv[i]]=x;}
+    long long g=0;for(auto x:l)g=__gcd(g,llabs(x)); if(!g)continue; double s=0,n=0;for(auto&x:l){x/=g;n+=(double)x*x;} for(int i=0;i<k;i++)for(int j=0;j<k;j++)s+=I.Y[i][j]*l[i]*l[j]; if(s/n>-1e-11)continue;
+    vector<int> z(l.begin(),l.end()); if(find(C.sq.begin(),C.sq.end(),z)==C.sq.end()){C.sq.push_back(z);na++;} }
+  if(verb>2){for(int i=0;i<d;i++){printf("  B%d",piv[i]);for(int j=0;j<k;j++)printf(" %.4f",B[i][j]);printf("\n");}}
+  nproj+=na; if(verb>1)printf("  proj: tight pts %zu span %d %s D=%lld added %d\n",TP.size(),d,rat?"rational":"rounded",D,na); return na; }
 static void initbasis(Cell&C){ // t, uniform half, monomial slacks except one edge monomial (then t=1/8)
   Col t;t.type=0; Col u;u.type=2;u.a=-1;u.b=-1; int eu=-1,ev=-1; for(int i=0;i<kb&&eu<0;i++)for(int j=i+1;j<kb;j++)if(nb[i]>>j&1){eu=i;ev=j;break;}
   pertb[idx[eu][ev]]=0; C.bas.clear(); C.bas.push_back(t); C.bas.push_back(u);
@@ -233,14 +257,19 @@ static bool tighten(const Cell&C,Cell&K){ Tm tm(4);
     ok=good; }
   pertb=save; TARGET=saveT; return ok;
 }
-static string HTMP; static long nhi=0;
+
 // unperturbed LP over all columns of the cell, solved by HiGHS; returns its optimum and the dual vector
-static bool hisolve(const Cell&C,double&t,V&y){ Tm tm(6); nhi++; vector<V> cs; V v; Col u; u.a=u.b=-1; u.type=0; colvec(C,u,v); cs.push_back(v); int m=C.G.size();
+static bool hisolve(Cell&C,double&t,V&y){ Tm tm(6); nhi++; vector<V> cs; V v; Col u; u.a=u.b=-1; u.type=0; colvec(C,u,v); cs.push_back(v); int m=C.G.size();
   for(auto&sp:C.strats){u.type=2;u.a=sp.first;u.b=sp.second;colvec(C,u,v);cs.push_back(v);} for(size_t q=0;q<OP.size()&&q<C.ov.size();q++)if(C.ov[q]==1){u.type=5;u.a=q;colvec(C,u,v);cs.push_back(v);}
   long long hd[3]={R,0,(long long)cs.size()-1}; for(auto&l:C.sq){u.type=3;u.l=l;colvec(C,u,v);cs.push_back(v);} for(size_t q=0;q<QC.size();q++){u.type=4;u.a=q;colvec(C,u,v);cs.push_back(v);}
   for(int a=0;a<m;a++)for(int b=a;b<m;b++){u.type=1;u.a=a;u.b=b;colvec(C,u,v);cs.push_back(v);}
-  hd[1]=cs.size(); FILE*p=popen(("python3 hi.py "+HTMP).c_str(),"w"); if(!p)return false; fwrite(hd,8,3,p); for(auto&c:cs)fwrite(c.data(),8,R,p); if(pclose(p)!=0)return false;
-  FILE*f=fopen(HTMP.c_str(),"rb"); if(!f)return false; V r(R+2); size_t g=fread(r.data(),8,R+2,f); fclose(f); if(g!=(size_t)R+2||r[0]!=1)return false; t=r[1]; y.assign(r.begin()+2,r.end()); return true; }
+  hd[1]=cs.size(); vector<long long> bi; { map<pair<int,int>,int> is; int c0=1; for(auto&sp:C.strats)is[sp]=c0++; map<int,int> io; for(size_t q=0;q<OP.size()&&q<C.ov.size();q++)if(C.ov[q]==1)io[q]=c0++; map<vector<int>,int> iq; for(auto&l:C.sq)iq[l]=c0++; int ch=c0, cp=c0+QC.size();
+    for(auto&c:C.bas){ if(c.type==0)bi.push_back(0); else if(c.type==2)bi.push_back(is.count({c.a,c.b})?is[{c.a,c.b}]:-1); else if(c.type==5)bi.push_back(io.count(c.a)?io[c.a]:-1); else if(c.type==3)bi.push_back(iq.count(c.l)?iq[c.l]:-1); else if(c.type==4)bi.push_back(ch+c.a); else {long long a=min(c.a,c.b),b=max(c.a,c.b); bi.push_back(cp+a*m-a*(a-1)/2+(b-a));} }
+    vector<long long> g; for(auto x:bi)if(x>=0)g.push_back(x); bi=g; } hd[2]=bi.size();
+  FILE*p=popen(("python3 hi3.py "+MODEL+" "+HTMP+" 25"+(verb>1?" "+HTMP+"log":string(" /dev/null"))).c_str(),"w"); if(!p)return false; fwrite(hd,8,3,p); fwrite(bi.data(),8,bi.size(),p); for(auto&c:cs)fwrite(c.data(),8,R,p); if(pclose(p)!=0)return false;
+  FILE*f=fopen(HTMP.c_str(),"rb"); if(!f)return false; V r(R+3); size_t g=fread(r.data(),8,R+3,f); if(g!=(size_t)R+3||r[0]!=1){fclose(f);return false;} t=r[1]; y.assign(r.begin()+2,r.begin()+2+R); int ns=(int)r[R+2]; V z(k);
+  for(int q=0;q<ns;q++){ if(fread(z.data(),8,k,f)!=(size_t)k)break; vector<int> l(k); bool ok=true; for(int i=0;i<k;i++){if(fabs(z[i])>2e9)ok=false; else l[i]=(int)z[i];} if(ok&&find(C.sq.begin(),C.sq.end(),l)==C.sq.end())C.sq.push_back(l); } fclose(f);
+  if(verb>1){ifstream lg(HTMP+"log");string l,la;while(getline(lg,l))la=l;printf("%s\n",la.c_str());} return true; }
 static FILE*out=nullptr; static vector<double> QCn;
 static void dumpForm(const Form&f){for(int i=0;i<k;i++)fprintf(out,"%s%lld",i?",":"",f.z[i]);}
 static void leaf(const Cell&C,const char*tag,bool pool=false){ vector<Col> cols; if(pool){ Col u; u.a=u.b=-1; for(auto&sp:C.strats){u.type=2;u.a=sp.first;u.b=sp.second;cols.push_back(u);} for(size_t q=0;q<OP.size()&&q<C.ov.size();q++)if(C.ov[q]==1){u.type=5;u.a=q;u.b=0;cols.push_back(u);} for(auto&l:C.sq){u.type=3;u.l=l;cols.push_back(u);} } else cols=C.bas;
@@ -256,17 +285,17 @@ static void leaf(const Cell&C,const char*tag,bool pool=false){ vector<Col> cols;
         for(int sd=0;sd<2;sd++){ V f(k,0.0); unsigned U=sd?(c.a|1u<<c.b):c.a; for(int i=0;i<kb;i++)f[i]=(sd?-1:1)*(2*(int)((U>>i)&1)-1); vector<int> bs; double v=SmallLP::solve(C.G,f,&bs);
           fprintf(out," %.3g ",v); for(size_t i=0;i<bs.size();i++)fprintf(out,"%s%d",i?",":"",bs[i]); } }
       fprintf(out,"\n"); }
-    else {fprintf(out,"q ");for(int j=0;j<k;j++)fprintf(out,"%s%d",j?",":"",c.l[j]);fprintf(out," %.12g\n",x/1024.0);}
+    else {fprintf(out,"q ");for(int j=0;j<k;j++)fprintf(out,"%s%d",j?",":"",c.l[j]);fprintf(out," %.12g\n",x/lnorm(c.l));}
   } fprintf(out,"e\n");
 }
 int main(int argc,char**argv){
   // args: g6 maxcells timelimit outfile [prefix] [sqrounds]
   string g=argv[1]; long maxc=atol(argv[2]); double tl=atof(argv[3]); if(argc>4&&strcmp(argv[4],"-"))out=fopen(argv[4],"w");
-  int sqr=argc>5?atoi(argv[5]):25; double margin=argc>6?atof(argv[6]):0.004; bool sym=argc>7?atoi(argv[7]):0; int verb=argc>8?atoi(argv[8]):0;
+  int sqr=argc>5?atoi(argv[5]):25; double margin=argc>6?atof(argv[6]):0.004; bool sym=argc>7?atoi(argv[7]):0; verb=argc>8?atoi(argv[8]):0;
   ifstream mf(g); int nf,nq; mf>>k>>kb>>ne>>nf>>nq; memset(pid,-1,sizeof pid); for(int i=0;i<kb;i++)for(int j=0;j<kb;j++){int x;mf>>x;if(x)nb[i]|=1u<<j;} for(int i=0;i<kb;i++)na[i]=nb[i];
   for(int q=0;q<ne;q++){mf>>pp[q]>>pq[q]; pid[pp[q]][pq[q]]=pid[pq[q]][pp[q]]=q; pn[pp[q]]|=1u<<pq[q]; pn[pq[q]]|=1u<<pp[q]; na[pp[q]]|=1u<<pq[q]; na[pq[q]]|=1u<<pp[q];}
   for(int p=0;p<kb;p++){PX[p][0]=PX[p][1]=-1; for(int q=0;q<ne;q++){if(pp[q]==p){PX[p][0]=XV(q,0);PU[p][0]=pq[q];} if(pq[q]==p){PX[p][1]=XV(q,1);PU[p][1]=pp[q];}}}
-  HTMP=string(argc>4&&strcmp(argv[4],"-")?argv[4]:"hi")+".hi"+to_string((long)getpid());
+  MODEL=argv[1]; HTMP=string(argc>4&&strcmp(argv[4],"-")?argv[4]:"hi")+".hi"+to_string((long)getpid());
   NQ=0;for(int i=0;i<k;i++)for(int j=i;j<k;j++)idx[i][j]=idx[j][i]=NQ++; N=NQ; R=N+1; if(getenv("LAM"))LAM=atof(getenv("LAM"));
   Cell r; for(int q=0;q<nf;q++){vector<long long>z(k);for(auto&x:z)mf>>x;r.G.push_back(mk(z));}
   for(int q=0;q<nq;q++){vector<double> c(N);double m=0;for(auto&x:c){mf>>x;m=max(m,fabs(x));}for(auto&x:c)x/=m;QC.push_back(c);QCn.push_back(1/m);} if(!mf){fprintf(stderr,"bad model\n");return 2;}
@@ -299,21 +328,23 @@ int main(int argc,char**argv){
     map<int,double> cT; map<int,double> cU;
     auto over=[&](int T){auto it=cT.find(T);if(it!=cT.end())return it->second;return cT[T]=maxform(C,hT(T));};
     auto under=[&](int U_){auto it=cU.find(U_);if(it!=cU.end())return it->second;return cU[U_]=maxform(C,neg(hT(U_)));};
-    refactor(C); int status=0; YInfo I; int firstT=-1,firstp=-1; vector<Cand> bad; int sqdone=0; double tcur=1;
+    refactor(C); int status=0; YInfo I; int firstT=-1,firstp=-1; vector<Cand> bad; int sqdone=0,nh=0; bool force=false; double tcur=1;
     for(int round=0;round<400;round++){
       status=simplex(C,RL); int ti=tpos(C); tcur=C.x[ti];
       if(status==1||status==2) break;
       double t0x=C.Bi[ti*R+N]; if(verb>1&&t0x<B0+1e-7) printf("near-tight t0-1/50=%.3g tpert=%.3g round=%d status=%d\n",t0x-B0,tcur-B0,round,status);
       bool hiY=false; V yh;
-      if(t0x<=B0+1e-11){ Cell K=C; if(repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12){C=move(K);status=4;break;} nrep++; double th=1;
+      if(t0x<=B0+1e-11||force){ force=false; Cell K=C; if(t0x<=B0+1e-11&&repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12){C=move(K);status=4;break;} nrep++; double th=1;
         if(hisolve(C,th,yh)){ if(verb>1)printf("  highs t-1/50=%.3g\n",th-B0); if(th<=B0+1e-12){status=5;break;} hiY=true; } }
       if(hiY)getYv(yh.data(),I); else getY(C,ti,I); double teps=fabs(tcur-B0)<1e-6?1e-10:1e-7; rankS(I,tcur-teps,cd,wb); int add=0,chk=0; bad.clear();
       for(auto&c:cd){ if(++chk>3000)break; bool have=false;for(auto&q:C.strats)if(q.first==c.T&&q.second==c.p)have=true; if(have)continue;
         if(over(c.T)<=1e-9&&under(c.T|1<<c.p)<=1e-9){C.strats.push_back({c.T,c.p});if(++add>=8)break;}
         else if(bad.size()<600) bad.push_back(c); }
       size_t o0=OP.size(); if(ONS&&findorders(I,tcur-teps)){ C.ov.resize(OP.size(),-1); for(size_t q=o0;q<OP.size();q++){ C.ov[q]=ordvalid(C,q); add+=C.ov[q]; } }
+      if(hiY&&tcur<B0+1e-7){ noteTight(I); if(!add)add+=projsquares(C,I); }
       if(add) continue;
-      if(sqdone<(fabs(tcur-B0)<1e-6?4*sqr:sqr)&&tcur<B0+margin){ double A[32][32],ev[32],U_[32][32]; memcpy(A,I.Y,sizeof A); jacobi(A,ev,U_); int na=0;
+      if(!hiY&&tcur<B0+3e-7&&nh<20){nh++;force=true;continue;}   // near 1/50: solve exactly, with squares that vanish on the tight points
+      if(sqdone<sqr&&tcur<B0+margin&&!hiY){ double A[32][32],ev[32],U_[32][32]; memcpy(A,I.Y,sizeof A); jacobi(A,ev,U_); int na=0;
         for(int q=0;q<k;q++)if(ev[q]<(fabs(tcur-B0)<1e-6?-1e-10:-1e-6)){double mx=0;for(int i=0;i<k;i++)mx=max(mx,fabs(U_[i][q]));vector<int>l(k);for(int i=0;i<k;i++)l[i]=(int)lround(U_[i][q]/mx*32);
           double s=0;for(int i=0;i<k;i++)for(int j=0;j<k;j++)s+=I.Y[i][j]*l[i]*l[j]; if(s<0){C.sq.push_back(l);na++;}}
         if(na){sqdone++;continue;} }

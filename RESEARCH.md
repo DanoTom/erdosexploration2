@@ -160,3 +160,28 @@ Veredicto del revisor: ningún error fatal y ningún hueco; el Corolario 3 está
 | 7 | Etiquetas en español en un texto en inglés | Se mantienen, porque las pide la consigna; se agregó su significado en inglés |
 
 Qué comprobó por su cuenta: un verificador propio en C++ (`stageB/third_verifier.cpp`; otra fórmula de costo, otro lector) aceptó los 42 archivos completos, 161.923 hojas; una enumeración propia sin usar el Lema 5 dio los mismos 41 núcleos; 70 falsificaciones a mano y unas 25.000 mutaciones al azar sin que pasara ninguna falsa; 15 ataques a `verify_all.py`; unos 37 millones de evaluaciones de β sin superar 1/50 [NUMÉRICO]. Qué no comprobó: el texto de las fuentes externas, la prueba del teorema de Naserasr–Nigussie–Škrekovski y toda afirmación de novedad.
+
+### Tercera ronda (Teorema A): dos subagentes independientes
+
+**Revisor 1**, solo con el enunciado y la demostración escrita. Veredicto: ningún error fatal y ningún contraejemplo.
+
+| # | Objeción | Gravedad | Respuesta |
+|---|---|---|---|
+| 1 | La condición (W2) no decía que los bloques del arco son distintos y no están en 𝒪, ni que P ∉ T. Sin eso hay "pruebas" falsas; dio ejemplos | **BRECHA de redacción** | El programa ya lo controlaba (`half_cost` y `order_cost` en `verify_vega.py`). Se agregó al texto, y sus tres ejemplos falsos quedaron en el autotest (`repeated`, `inside`, `twice`): los tres se rechazan |
+| 2 | §10.6 definía el árbol "como en la Sección 8", sin decir qué es la lista de formas de una hoja ni la celda | **BRECHA de redacción** | Definiciones completas en §10.6 |
+| 3 a 10 | Referencias, el grafo vacío en el Corolario B, cita como preprint, qué vértice borra el otro artículo, orden de los pares parciales, letras repetidas | cosméticas | Corregidas |
+
+Qué comprobó con programas propios y aritmética exacta, sin encontrar violaciones: Lema 1 (55.558 casos), Lema 4 (unos 114.000), Lema 9 (unos 241.000, incluye que la constante ½ no se puede mejorar), Lema 10 (114.749), Lemas 11 y 12 (36.352 palabras con pesos), Lema 13 (21.128), Lema 14 (69.157), Lema 15 (215.244), el isomorfismo entre las dos definiciones de grafos de Vega para i = 2 a 8, y una búsqueda de contraejemplos al Teorema A que llegó a 1/50 exacto y nunca lo pasó [NUMÉRICO].
+
+**Revisor 2**, con la demostración, el formato, el verificador y 267 de las 277 partes. Escribió su propio verificador **antes** de leer el nuestro (`stageB/vega/second_verifier_vega.py`; otro método: evalúa en 351 puntos en lugar de desarrollar polinomios). Aceptó las 267 partes, 6.518 hojas. No encontró manera de que `verify_vega.py` acepte un certificado falso.
+
+| # | Objeción | Gravedad | Respuesta |
+|---|---|---|---|
+| 1 | Faltaban 10 partes, y hay palabras reales con pesos que caen en esas zonas | **BRECHA**, esperada en ese momento | Ver el estado en §9 |
+| 2 | El formato no describía las hojas vacías | **BRECHA de documentación** | Ver §9 y `stageB/vega/README.md` |
+| 3 | Los cuadrados admitían listas vacías en lugar de ceros. No encontró cómo aprovecharlo | cosmética | Corregido: todo coeficiente debe ser entero. Prueba nueva `square` en el autotest |
+| 4 | Si el sistema mata un proceso, el programa quedaba esperando | cosmética | Corregido: responde REJECT |
+| 5 a 8 | Mensajes de error, nombres de archivo sin controlar, `--jobs` | cosméticas | Corregidos |
+| 9 a 13 | Detalles del formato y de las referencias | cosméticas | Corregidos |
+
+Comparó además las fórmulas del programa con las suyas (4.500 mitades de bloques, 2.500 arcos, las 66 formas, las 20 relaciones, el grupo de 12 y la raíz) sin diferencias, y probó unas 13.000 alteraciones al azar por corrida.

@@ -116,6 +116,21 @@ Resultado buscado: *todo grafo homomorfo a un grafo sin triángulos con a lo sum
 
 **Consecuencias para lo que reclamamos.** De los 41 núcleos de hasta 13 vértices quedan **26** sin antecedente encontrado (`stageB/prior_coverage.py`). El resto, incluidos Vega de índice 2 y Clebsch, ya se conocía.
 
+## 6 quater. Tercera búsqueda, para el Teorema A (Vega de todo índice, 2026-12-22, noche)
+
+Resultado buscado: *todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala*. "No encontré nada" no es lo mismo que "no existe".
+
+| Fuente | Cómo se buscó | Qué hay |
+|---|---|---|
+| Left to Solve, paso `Erdos128.erdos_128.R2.H2.R2.H2.R1.H2` (todo índice i ≥ 3) | página del paso | figura como "open step"; el último intento, de hace 8 días, lo devolvió por demasiado difícil |
+| arXiv | "sparse halves" (5), "sparse half" (3), "Vega graphs" (3) | solo Bispo–Mendonça–Mota, que lo deja como pregunta abierta |
+| Zenodo | "sparse halves" (11), "sparse half" (3), "Vega graph(s)" (3) | Lin y otros con grado mínimo; van Diest (25429636) clasifica los grafos con grado mínimo ≥ n/3, no trata mitades ralas; van Diest (25523606) trata densidad ≤ 0,1956 o ≥ 0,391 y α ≥ (2/5 − ε)n |
+| Hexagon | "sparse halves", "Vega" | solo Clebsch |
+| Web, búsqueda extendida (3 consultas) | enunciado, lema circular, tesis en portugués | nada para todo índice sin condición de grado; nada con la forma del lema circular |
+| GitHub `buildinsilencedev/erdos-128` | descripción del buscador | dice cubrir todos los Vega **con grado ponderado mínimo ≥ 1/3**. **NO REVISADO directamente**: el entorno no autorizó el acceso |
+| GitHub `lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves` | descripción del buscador | según el buscador, enuncia la pregunta de BMM §6 como abierta, sin prueba. **NO REVISADO directamente**: el entorno no autorizó el acceso |
+| Tesis de C. Bispo (USP) y resumen de LAWCG 2024 | sin acceso | **NO REVISADAS**. Sus autores plantean la pregunta como abierta en diciembre de 2026 |
+
 ## 7. Comparación con los otros candidatos (A2)
 
 Para todos los criterios uso la base del 21 de diciembre y los envíos del rastreador al 22 de diciembre. La tabla completa de los 533 problemas está en `selection/activity_snapshot_2026-12-22.tsv`.

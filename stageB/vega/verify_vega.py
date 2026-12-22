@@ -14,7 +14,7 @@ costs at most s^2/50. The meaning of every object is proved in DRAFT_PROOF.md; h
 usage: verify_vega.py DIR [--jobs N]        verify all part files of DIR
        verify_vega.py --selftest DIR        altered copies must be rejected"""
 import sys, os, json, lzma, itertools, copy, glob, math
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 class Reject(Exception): pass
 def need(c, msg):
@@ -183,7 +183,7 @@ def check_leaf(G, L, K=50):
     for t in L.get("d", []):                                      # (a linear form with a proof that it is >= 0 on the cell) * (a form of the cell)
         need(len(t) == 4 and type(t[0]) is list and len(t[0]) == V and type(t[2]) is int and 0 <= t[2] < len(G) and type(t[3]) is int and t[3] >= 0, "bad derived product")
         prove(t[1], t[0], G); add_product(acc, t[0], G[t[2]], 50 * t[3])
-    for t in L.get("q", []): need(len(t) == V + 1 and t[0] >= 0, "bad square"); add_product(acc, t[1:], t[1:], 50 * t[0])
+    for t in L.get("q", []): need(len(t) == V + 1 and all(type(x) is int for x in t) and t[0] >= 0, "bad square"); add_product(acc, t[1:], t[1:], 50 * t[0])
     # (s^2/50) - (weighted costs) - (nonnegative terms) must have nonnegative coefficients
     need(all(50 * L["D"] * x >= K * a for x, a in zip(SQUARE, acc)), "negative coefficient")
 
@@ -257,26 +257,32 @@ def read_top(d):
     return recs[0]["root"], top
 def job(a):
     fn, root, top = a
-    try: return (fn, True) + check_part(load(fn), root, top)
+    try:
+        p, leaves = check_part(load(fn), root, top); need(os.path.basename(fn) == "part-%s.jsonl.xz" % p, "the file name does not agree with the path inside"); return fn, True, p, leaves
     except Reject as e: return fn, False, str(e), 0
     except Exception as e: return fn, False, "malformed (%s: %s)" % (type(e).__name__, e), 0
-def covers(starts, top):
-    """the parts are exactly the open ends of the tree formed by the top splits"""
-    S = set(starts); used = set()
+def uncovered(starts, top):
+    """compares the parts with the open ends of the tree formed by the top splits: returns the list of differences, [] if they agree"""
+    S = set(starts); used = set(); bad = []
     def go(p):
-        if p in S: S.discard(p); return True
-        if p not in top: return False
-        used.add(p); return go(p + "0") and go(p + "1")
-    return len(starts) == len(set(starts)) and go("") and not S and used == set(top)
+        if p in S: S.discard(p)
+        elif p in top: used.add(p); go(p + "0"); go(p + "1")
+        else: bad.append("missing " + p)
+    go(""); bad += ["extra " + p for p in sorted(S)] + ["unused split " + p for p in sorted(set(top) - used)]
+    return bad + (["repeated part"] if len(starts) != len(set(starts)) else [])
 def verify_dir(d, jobs=None):
     try: root, top = read_top(d)
     except Reject as e: print("REJECT top:", e); return False
-    files = sorted(glob.glob(os.path.join(d, "part-*.jsonl.xz"))); ok = bool(files); starts = []; total = 0
-    with Pool(jobs) as P:
-        for fn, good, info, leaves in P.imap_unordered(job, [(f, root, top) for f in files]):
+    except Exception as e: print("REJECT top: cannot be read (%s: %s)" % (type(e).__name__, e)); return False
+    files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.startswith("part-") and f.endswith(".jsonl.xz")); ok = bool(files); starts = []; total = 0
+    with ProcessPoolExecutor(jobs) as P:
+        for fut in as_completed([P.submit(job, (f, root, top)) for f in files]):
+            try: fn, good, info, leaves = fut.result()
+            except Exception as e: ok = False; print("REJECT: a worker process died (%s)" % type(e).__name__); break
             if good: starts.append(info); total += leaves
             else: ok = False; print("REJECT %s: %s" % (os.path.basename(fn), info), flush=True)
-    if ok and not covers(starts, top): ok = False; print("REJECT: the parts do not cover the root cell")
+    bad = uncovered(starts, top)
+    if bad: ok = False; print("REJECT: the parts do not cover the root cell (%d differences: %s)" % (len(bad), ", ".join(bad[:12])))
     print("%s: %d parts, %d leaves, %d root forms" % ("ACCEPT" if ok else "REJECT", len(files), total, len(root))); return ok
 
 def selftest(d):
@@ -298,9 +304,12 @@ def selftest(d):
     def t_arc(L, R): r = one(L, "o"); r["o"][0][3] = [1]
     def t_derived(L, R): r = one(L, "d"); r["d"][0][1] = [1]
     def t_repeated(L, R): r = one(L, "o"); r["o"][0][1].append(r["o"][0][1][0])
+    def t_inside(L, R): x = one(L, "o")["o"][0]; x[0] |= 1 << x[1][0]                       # a block of the arc also in the free set
+    def t_twice(L, R): x = next(x for r in leafs(L) for x in r.get("s", []) if x[0] >= 0); x[0] |= 1 << x[1]     # the partial block also complete
     def t_notfree(L, R): x = one(L, "o")["o"][0]; x[0] |= next(1 << i for i in range(n) if i not in x[1] and any(touch(i, j) for j in x[1]))
     def t_relation(L, R): r = one(L, "h"); r["h"][0][0] = (r["h"][0][0] + 1) % 20
     def t_split(L, R): r = next(r for r in L if "h" in r and type(r["h"][0]) is int); r["h"] = [-x for x in r["h"]]
+    def t_square(L, R): r = one(L, "q"); r["q"][0][1] = [r["q"][0][1]]
     def t_float(L, R): leafs(L)[0]["D"] = float(leafs(L)[0]["D"])
     def t_extra(L, R): leafs(L)[0]["note"] = 1
     def t_root(L, R): g = next(g for g in R if -3 in g and not any(g[n:])); g[g.index(2)] = -3
@@ -311,8 +320,11 @@ def selftest(d):
         try: check_root(R); check_part(L, R, top, K); print("  %-12s NOT rejected" % name[2:]); allok = False
         except Reject as e: print("  %-12s rejected (%s)" % (name[2:], e))
     starts = [min((r["p"] for r in load(f)), key=len) for f in files]
-    good = covers(starts, top); bad = covers(starts[1:], top) or covers(starts + starts[:1], top); print("  all parts cover the root cell, and not if one is removed or repeated:", good and not bad); return allok and good and not bad
+    good = not uncovered(starts, top); bad = not uncovered(starts[1:], top) or not uncovered(starts + starts[:1], top); print("  all parts cover the root cell, and not if one is removed or repeated:", good and not bad); return allok and good and not bad
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--selftest": sys.exit(0 if selftest(sys.argv[2]) else 1)
-    sys.exit(0 if verify_dir(sys.argv[1], int(sys.argv[3]) if "--jobs" in sys.argv else None) else 1)
+    if sys.argv[1:2] == ["--selftest"]: sys.exit(0 if selftest(sys.argv[2]) else 1)
+    args = sys.argv[1:]; jobs = None
+    if "--jobs" in args: i = args.index("--jobs"); jobs = int(args[i + 1]); del args[i:i + 2]
+    if len(args) != 1: sys.exit(__doc__)
+    sys.exit(0 if verify_dir(args[0], jobs) else 1)
