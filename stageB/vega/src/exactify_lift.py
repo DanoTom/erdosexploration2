@@ -9,6 +9,7 @@ fr=lambda q: Fr(int(q.p),int(q.q))
 def lcm(a,b): return a//gcd(a,b)*b
 class Ex:
     def __init__(s,model):
+        s.model=model; s.note=''
         L=[[int(x) for x in l.split()] for l in open(model)]; k,kb,m,nf,nq=L[0]; s.k,s.kb,s.m=k,kb,m; i=1; s.F=L[i:i+kb]; i+=kb; s.P=[tuple(x) for x in L[i:i+m]]; i+=m; s.root=L[i:i+nf]; i+=nf; s.H=L[i:i+nq]
         s.mon=[(a,b) for a in range(k) for b in range(a,k)]; s.N=len(s.mon); s.pos={}
         for t,(a,b) in enumerate(s.mon): s.pos[a,b]=s.pos[b,a]=t
@@ -87,7 +88,7 @@ class Ex:
         cols=[s.col(G,r) for r in tag]; fn=[sum(v*v for v in g)**.5 for g in G]    # scale every form to norm 1
         nrm=np.array([50*fn[r[1]]*fn[r[2]] if r[0]=='c' else 50.*sum(v*v for v in r[1]) if r[0]=='q' else 50. if r[0]=='h' else 200. for r in tag]); A=np.array(cols,float).T/nrm
         e=np.array([1. if t[0] in 'so' else 0. for t in tag]); rhs=np.array(s.sq,float)/50
-        for att in range(8):
+        for att in range(4):
             rng=np.random.default_rng(att//2)
             r=linprog(rng.random(len(cols)),A_ub=A,b_ub=rhs,A_eq=e[None,:],b_eq=[1.0],bounds=(0,None),method="highs-ds",options=dict(primal_feasibility_tolerance=[1e-10,1e-9][att%2],dual_feasibility_tolerance=1e-9,time_limit=60))
             if r.status==4 or r.status==1: continue
@@ -99,7 +100,141 @@ class Ex:
             x=[fr(R[i,n]) for i in range(n)]
             if min(x)<0: continue
             return [tag[j] for j in S],x
-        raise ValueError("fallback: no exact vertex")
+        return s.solve_basis(cols,tag,A,rhs,e,nrm)
+    def solve_tight(s,G,rows,tries=6):
+        """leaf whose optimum is exactly 1/50: exact points of the cell where 1/50 is attained decide which terms must vanish"""
+        import sys as _s, random, time, itertools, highspy, numpy as np
+        from scipy.sparse import csc_matrix
+        old=_s.argv; _s.argv=['x',s.model]; import face; _s.argv=old
+        k=s.k; inf=highspy.kHighsInf; S=highspy.HighsBasisStatus; pure=[('c',a,b) for a in range(len(G)) for b in range(max(a,k),len(G))]+[('h',i) for i in range(len(s.H))]; seen=set(); cand=[]; sq=[]
+        for r in rows:
+            if r[0] in 'soq' and repr(r[:3] if r[0]!='q' else r[1]) not in seen: seen.add(repr(r[:3] if r[0]!='q' else r[1])); (sq if r[0]=='q' else cand).append(r)
+        fn=[sum(v*v for v in g)**.5 for g in G]; norm=lambda r: 50*fn[r[1]]*fn[r[2]] if r[0]=='c' else 50.*sum(v*v for v in r[1]) if r[0]=='q' else 50. if r[0]=='h' else 200.
+        def lp(cols,nr,cost,lo,up,extra,strat=1):
+            h=highspy.Highs(); n=len(cols); M=csc_matrix(np.vstack([np.array(cols,float).T/nr,extra]))
+            for o,v in dict(output_flag=False,threads=1,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=90.,simplex_strategy=strat).items(): h.setOptionValue(o,v)
+            p=highspy.HighsLp(); p.num_col_=n; p.num_row_=s.N+1; p.col_cost_=cost; l=np.zeros(n)
+            if extra[-1]==0 and cost[-1]==1: l[-1]=-inf
+            p.col_lower_=l; p.col_upper_=np.full(n,inf); p.row_lower_=lo; p.row_upper_=up; p.a_matrix_.format_=highspy.MatrixFormat.kColwise; p.a_matrix_.start_=M.indptr; p.a_matrix_.index_=M.indices; p.a_matrix_.value_=M.data; h.passModel(p); h.run(); return h
+        # 1. dual solution -> numerical tight point (column generation over the products)
+        tag=pure+cand+sq; nr=np.array([norm(r) for r in tag]); C=np.array([s.col(G,r) for r in tag],float).T/nr; e=np.array([1. if r[0] in 'so' else 0. for r in tag])
+        h=highspy.Highs(); t0=time.time()
+        for o,v in dict(output_flag=False,threads=1,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=90.).items(): h.setOptionValue(o,v)
+        h.addVar(-inf,inf); h.changeColCost(0,1.); none=np.array([],dtype=np.int32)
+        for i in range(s.N): h.addRow(-inf,0.,1,np.array([0],dtype=np.int32),np.array([-float(s.sq[i])]))
+        h.addRow(1.,1.,0,none,np.array([])); inn=np.zeros(len(tag),bool); act=[j for j,r in enumerate(tag) if r[0]!='c']; y=None; pos=[]
+        for it in range(200):
+            for j in act: inn[j]=True; pos.append(j); z=np.append(C[:,j],e[j]); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz])
+            h.setOptionValue("simplex_strategy",4 if it else 1); h.run()
+            if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: raise ValueError("tight: first LP")
+            d=np.array(h.getSolution().row_dual); rc=-(d[:s.N]@C)-d[s.N]*e; rc[inn]=0; bad=np.nonzero(rc<-1e-10)[0]
+            if not len(bad): break
+            act=list(bad[np.argsort(rc[bad])[:300]])
+        # the basis of this solution may already be exact
+        b=h.getBasis(); J=[j for j,q in enumerate(b.col_status) if q==S.kBasic]; T=[i for i,q in enumerate(b.row_status) if q!=S.kBasic]; direct=""
+        if len(J)==len(T) and J[0]==0 and T[-1]==s.N:
+            cj=[[-v for v in s.sq]]+[s.col(G,tag[pos[j-1]]) for j in J[1:]]; ej=[0]+[4 if tag[pos[j-1]][0] in 'so' else 0 for j in J[1:]]
+            try:
+                xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in T]).solve(fmpz_mat([[0]]*(len(T)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(J))]; Tset=set(T)
+                if xx[0]<=1 and min(xx[1:])>=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in Tset): s.note="LP1 basis exact %.1fs"%(time.time()-t0); return [tag[pos[j-1]] for j in J[1:]],xx[1:]
+                direct="basis t-1 %.1g min %.1g; "%(float(xx[0]-1),float(min(xx[1:])))
+            except ZeroDivisionError: direct="singular; "
+        y=-d[:s.N]; Y=np.zeros((k,k)); c=0
+        for i in range(k):
+            for j in range(i,k): Y[i,j]=Y[j,i]=y[c]; c+=1
+        info=direct+"LP1 it %d %.1fs t-1/50=%.1g; "%(it,time.time()-t0,h.getInfo().objective_function_value-.02)
+        ev,U=np.linalg.eigh(Y); v=U[:,-1]; om=5*v/v[:s.kb].sum(); idn=face.identify(om)
+        if idn is None: raise ValueError("tight: no type "+info)
+        res,dead,sup=idn; x0=face.fit(om,sup)[1]; R=random.Random(5); pts=[]
+        GF=np.array(G,float); GFn=np.abs(GF).max(1); x0={q:max(v,1e-6) for q,v in x0.items()}; info+='type %.1fs '%(time.time()-t0)
+        for t in range(3000):
+            sc=[0,1e-4,1e-3,1e-2,.05][t%5]; x={q:v*(1+sc*R.uniform(-1,1)) for q,v in x0.items()}
+            for d in range(5):
+                z=sum(v for q,v in x.items() if q[1]==d)
+                for q in x:
+                    if q[1]==d: x[q]/=z
+            wf=np.array([float(a) for a in face.model(sup,x)]); wf[dead]=np.maximum(om[dead],0)
+            if ((GF@wf)/GFn).min()<-1e-7: continue
+            x={q:Fr(max(1,round(10**7*v)),10**7) for q,v in x.items()}
+            for d in range(5):
+                z=sum(v for q,v in x.items() if q[1]==d)
+                for q in x:
+                    if q[1]==d: x[q]/=z
+            w=face.model(sup,x); w=[Fr(a) for a in w]
+            for j in dead: w[j]=Fr(max(0,round(om[j]*10**6)),10**6)
+            if all(sum(a*b for a,b in zip(g,w) if a)>=0 for g in G): pts.append(w)
+            if len(pts)>=12: break
+        N=[l for l in face.span(sup,dead)]
+        info+='pts %d %.1fs '%(len(pts),time.time()-t0)
+        num=not pts
+        if num: wf=[float(a) for a in face.model(sup,x0)]; pts=[[max(0.,float(om[j])) if j in dead else a for j,a in enumerate(wf)]]      # the cell only touches the face: decide with tolerances
+        z0=lambda v,sc,tol: abs(v)<=tol*sc if num else v==0
+        # 2. keep only the terms that vanish at the exact points; the rows of positive monomials become equations
+        gz=[[(0 if z0(q,fn[a_],3e-4) else q) for q in (sum(a*b for a,b in zip(g,w) if a) for w in pts)] for a_,g in enumerate(G)]; ix=[(i,j) for i in range(k) for j in range(i,k)]
+        val=lambda col,w: sum(cc*w[i]*w[j] for cc,(i,j) in zip(col,ix) if cc)
+        keep=[r for r in pure if r[0]=='c' and all(a==0 or b==0 for a,b in zip(gz[r[1]],gz[r[2]]))]+[r for r in pure if r[0]=='h' and all(z0(val(s.H[r[1]],w),1,1e-3) for w in pts)]
+        keep+=[r for r in cand if all(z0(val(s.col(G,r),w)-100,100,1e-3) for w in pts)]        # 200*cost = 4 s^2 with s = 5
+        sqs=[r for r in sq if all(z0(sum(a*b for a,b in zip(r[1],w)),sum(v*v for v in r[1])**.5,1e-6) for w in pts)]; have=set(tuple(r[1]) for r in sqs)
+        for a in range(len(N)):
+            for l in [N[a]]+[[p+q*z for p,q in zip(N[a],N[b])] for b in range(a) for z in (1,-1)]:
+                if tuple(l) not in have: have.add(tuple(l)); sqs.append(('q',l,0.))
+        used=set(r[1:3] for r,q in zip(tag,inn) if q and r[0]=='c'); keep+=sqs; full=keep; keep=[r for r in keep if r[0]!='c' or r[1:3] in used]; info+='of %d '%len(full); eq=[any(w[i]*w[j]>(1e-3 if num else 0) for w in pts) for i,j in ix]; cols=[s.col(G,r) for r in keep]; nr=np.array([norm(r) for r in keep]); rhs=np.array(s.sq,float)/50; e=np.array([1. if r[0] in 'so' else 0. for r in keep]); why=[]
+        info+='keep %d %.1fs '%(len(keep),time.time()-t0)
+        ids=set(repr(r[:3]) if r[0]!='q' else repr(r[1]) for r in full); ID=lambda r: repr(r[:3]) if r[0]!='q' else repr(r[1]); names=[None]+[tag[q] for q in pos]; have2=set(ID(r) for r in names[1:])
+        h.changeColBounds(0,.02,.02); h.changeColCost(0,0.)
+        for q,r in enumerate(names):
+            if r is not None and ID(r) not in ids: h.changeColBounds(q,0.,0.)
+        for r in full:
+            if r[0]=='q' and ID(r) not in have2: z=np.array(s.col(G,r),float)/norm(r); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz]); names.append(r)
+        for q in range(s.N):
+            if eq[q]: h.changeRowBounds(q,0.,0.)
+        allin=False
+        for att in range(tries):
+            if att and not (allin and att==1):
+                rng=np.random.default_rng(att)
+                for q in range(1,len(names)): h.changeColCost(q,float(rng.random()))
+            h.setOptionValue("simplex_strategy",[4,1][att%2]); h.setOptionValue("time_limit",h.getRunTime()+30.); h.run()
+            if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: 
+                why.append("status "+str(h.getModelStatus()).split('.')[-1]+" %.1fs"%(time.time()-t0))
+                break
+                allin=True; have3=set(ID(r) for r in names[1:])            # not enough columns: add all the admissible ones
+                for r in full:
+                    if ID(r) not in have3: z=np.append(np.array(s.col(G,r),float)/norm(r),1. if r[0] in 'so' else 0.); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz]); names.append(r)
+                continue
+            why.append('lp %.1fs'%(time.time()-t0)); os.environ.get('NOTE') and print(info,why,flush=True)
+            keep=names; cols=[None if r is None else s.col(G,r) for r in names]
+            b=h.getBasis(); J=[j for j,q in enumerate(b.col_status) if q==S.kBasic and j]; T=[i for i,q in enumerate(b.row_status) if q!=S.kBasic]
+            # equations may be dependent: exact elimination on the basic columns with all equations and active rows
+            M=[[cols[j][i] for j in J]+[s.sq[i]] for i in range(s.N) if eq[i] or i in set(T)]+[[4 if keep[j][0] in 'so' else 0 for j in J]+[1]]
+            Q,rk=fmpq_mat(fmpz_mat(M)).rref(); n=len(J); piv=[next(c for c in range(n+1) if Q[i,c]!=0) for i in range(rk)]
+            if n in piv: why.append("inconsistent"); continue
+            x=[Fr(0)]*n
+            for i,c in enumerate(piv): x[c]=fr(Q[i,n])
+            if min(x)<0: why.append("neg %.1g"%float(min(x))); continue
+            if any(s.sq[i]-sum(x[q]*cols[j][i] for q,j in enumerate(J) if cols[j][i])<0 for i in range(s.N)): why.append("slack"); continue
+            s.note=info+'LP2 %.1fs att %d'%(time.time()-t0,att); return [keep[j] for j in J],x
+        raise ValueError(info+"tight: pts %d keep %d (%d cand) "%(len(pts),len(keep),int(e.sum()))+" ".join(why))
+    def solve_basis(s,cols,tag,A,rhs,e,nrm):
+        """vertex from the basis that HiGHS reports, solved exactly"""
+        import highspy, numpy as np
+        from scipy.sparse import csc_matrix
+        n=A.shape[1]; M=csc_matrix(np.vstack([A,e[None,:]])); inf=highspy.kHighsInf; S=highspy.HighsBasisStatus; why=[]
+        for att in range(10):
+            h=highspy.Highs(); rng=np.random.default_rng(100+att)
+            for o,v in dict(output_flag=False,threads=1,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-9,time_limit=60.,simplex_strategy=[4,1][att%2],presolve=["off","on"][att//2%2]).items(): h.setOptionValue(o,v)
+            lp=highspy.HighsLp(); lp.num_col_=n; lp.num_row_=s.N+1; lp.col_cost_=rng.random(n)*(0 if att==0 else 1); lp.col_lower_=np.zeros(n); lp.col_upper_=np.full(n,inf); lp.row_lower_=np.append(np.full(s.N,-inf),1.); lp.row_upper_=np.append(rhs,1.)
+            lp.a_matrix_.format_=highspy.MatrixFormat.kColwise; lp.a_matrix_.start_=M.indptr; lp.a_matrix_.index_=M.indices; lp.a_matrix_.value_=M.data; h.passModel(lp); h.run()
+            if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: why.append(str(h.getModelStatus())[-12:]); continue
+            b=h.getBasis(); J=[j for j,q in enumerate(b.col_status) if q==S.kBasic]; T=[i for i,q in enumerate(b.row_status) if q!=S.kBasic]
+            if len(J)!=len(T): why.append("shape"); continue
+            B=[[cols[j][i] for j in J] if i<s.N else [4 if tag[j][0] in 'so' else 0 for j in J] for i in T]; r=[[s.sq[i]] if i<s.N else [1] for i in T]
+            try: x=fmpz_mat(B).solve(fmpz_mat(r))
+            except ZeroDivisionError: why.append("singular"); continue
+            x=[fr(x[i,0]) for i in range(len(J))]
+            if min(x)<0: why.append("neg %.1g"%float(min(x)*0+min(x))); continue
+            if any(s.sq[i]-sum(x[q]*cols[j][i] for q,j in enumerate(J) if cols[j][i])<0 for i in set(range(s.N))-set(T)): why.append("slack"); continue
+            return [tag[j] for j in J],x
+        raise ValueError("no exact vertex: "+" ".join(why))
     def empty(s,G):
         """m >= 0 with sum m_a g_a negative in every coordinate"""
         import numpy as np
@@ -131,7 +266,7 @@ class Ex:
             js=[i for i,r in enumerate(rows) if r[0] in 'so']; big=max(js,key=lambda i:iv[i]); iv[big]+=D//4-sum(iv[i] for i in js)
             if iv[big]<0: raise ValueError("rounding")
         else:
-            rows,x=(s.exact if mode=='exact' else s.solve_fb)(G,rows); D=1
+            rows,x={'exact':s.exact,'tight':s.solve_tight,'fb':s.solve_fb}[mode](G,rows); D=1
             for v in x: D=lcm(D,v.denominator)
             iv=[int(v*D) for v in x]
         acc=[0]*s.N; out={"D":D,"s":[],"o":[],"h":[],"c":[],"q":[]}; cached={}
@@ -153,8 +288,9 @@ class Ex:
                 if r[1]>=s.k or r[2]>=s.k: out["c"].append([r[1],r[2],v])
             else: out["q"].append([v]+r[1])
         return {a:b for a,b in out.items() if b or a=="D"}
+import os
 def main():
-    model,cells,num,fin,fout=sys.argv[1:6]; E=Ex(model); path,hs=next(l.strip().split(":") for l in open(cells) if l.startswith(num+":")); anc={}
+    SH=[int(q) for q in os.environ.get('SHARD','0/1').split('/')]; cnt=-1; only=set(sys.argv[6:]); model,cells,num,fin,fout=sys.argv[1:6]; E=Ex(model); path,hs=next(l.strip().split(":") for l in open(cells) if l.startswith(num+":")); anc={}
     for d,h in enumerate(hs.split(";") if path else []): anc[path[:d]]=([int(x) for x in h.split(",")]+[0]*(E.k-E.kb))[:E.k]
     lines=lzma.open(fin,"rt").read().split("\n"); i=1; root=[]
     while lines[i].startswith("g "): root.append([int(x) for x in lines[i][2:].split(",")]); i+=1
@@ -166,11 +302,11 @@ def main():
     while i<len(lines):
         l=lines[i]; i+=1
         if not l: continue
-        if l.startswith("S "): _,p,h=l.split(); splits[p]=ints(h); dump({"p":p,"h":splits[p]}); continue
+        if l.startswith("S "): _,p,h=l.split(); splits[p]=ints(h); SH[0]==0 and dump({"p":p,"h":splits[p]}); continue
         if l.startswith("END"): done="done=1" in l; continue
         if l[0]=="E":
             p=l.split()[1]; ns[0]+=1; ns[3]+=1
-            try: dump({"p":p,"e":E.empty(forms(p))})
+            try: SH[0]==0 and dump({"p":p,"e":E.empty(forms(p))})
             except ValueError as e: bad+=1; print("FAIL empty",p,e)
             continue
         if l[0] not in "LTX": raise SystemExit("unparsed "+l[:80])
@@ -184,7 +320,11 @@ def main():
             elif z[0]=='o': rows.append(('o',int(z[1]),ints(z[2]),ints(z[5]),float(z[3])))
             elif z[0]=='s': rows.append(('s',int(z[1]),int(z[2]))+tuple(ints(x) for x in z[5::2])+(float(z[3]),))
             else: raise SystemExit("row "+z[0])
-        i+=1; G=forms(p); c=None; ns[0]+=1; ns[1]+=tag=="T"; err=[]
+        i+=1
+        if only and p not in only: continue
+        cnt+=1
+        if cnt%SH[1]!=SH[0]: continue
+        G=forms(p); c=None; ns[0]+=1; ns[1]+=tag=="T"; err=[]
         if tag=="L":
             for D0 in (4*10**3,4*10**4,4*10**5,4*10**6,4*10**8,4*10**10):
                 try: c=E.leaf(G,rows,'round',D0); break
@@ -192,14 +332,19 @@ def main():
         if c is None and tag!="X":
             try: c=E.leaf(G,rows,'exact')
             except (ValueError,ZeroDivisionError) as e: err.append(str(e))
-        if c is None:
+        if c is None and tag=="X":
+            try: c=E.leaf(G,rows,'tight')
+            except (ValueError,ZeroDivisionError) as e: err.append(str(e))
+            if os.environ.get('NOTE'): print(p[-12:],err[-1] if c is None else E.note,flush=True)
+        if c is None and tag!="X":
             ns[2]+=1
             try: c=E.leaf(G,rows,'fb')
             except (ValueError,ZeroDivisionError) as e: err.append(str(e))
         if c is None:
             bad+=1
-            if bad<=4: print("FAIL",tag,p,err)
+            print("FAIL",tag,p,err,flush=True)
             continue
         mxd=max(mxd,len(str(c["D"]))); dump({"p":p,**c})
+    if os.environ.get("NOTE"): print(E.note)
     o.close(); print("cell",num,"leaves",ns[0],"tight",ns[1],"empty",ns[3],"fallback",ns[2],"failures",bad,"digits",mxd,"complete" if done else "INCOMPLETE",flush=True); return bad or not done
 if __name__=="__main__": sys.exit(main())

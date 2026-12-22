@@ -335,15 +335,15 @@ int main(int argc,char**argv){
       double t0x=C.Bi[ti*R+N]; if(verb>1&&t0x<B0+1e-7) printf("near-tight t0-1/50=%.3g tpert=%.3g round=%d status=%d\n",t0x-B0,tcur-B0,round,status);
       bool hiY=false; V yh;
       if(t0x<=B0+1e-11||force){ force=false; Cell K=C; if(t0x<=B0+1e-11&&repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12){C=move(K);status=4;break;} nrep++; double th=1;
-        if(hisolve(C,th,yh)){ if(verb>1)printf("  highs t-1/50=%.3g\n",th-B0); if(th<=B0+1e-12){status=5;break;} hiY=true; } }
+        if(hisolve(C,th,yh)){ if(verb>1)printf("  highs t-1/50=%.3g\n",th-B0); if(th<=B0+2e-14){status=5;break;} hiY=true; } }
       if(hiY)getYv(yh.data(),I); else getY(C,ti,I); double teps=fabs(tcur-B0)<1e-6?1e-10:1e-7; rankS(I,tcur-teps,cd,wb); int add=0,chk=0; bad.clear();
       for(auto&c:cd){ if(++chk>3000)break; bool have=false;for(auto&q:C.strats)if(q.first==c.T&&q.second==c.p)have=true; if(have)continue;
         if(over(c.T)<=1e-9&&under(c.T|1<<c.p)<=1e-9){C.strats.push_back({c.T,c.p});if(++add>=8)break;}
         else if(bad.size()<600) bad.push_back(c); }
       size_t o0=OP.size(); if(ONS&&findorders(I,tcur-teps)){ C.ov.resize(OP.size(),-1); for(size_t q=o0;q<OP.size();q++){ C.ov[q]=ordvalid(C,q); add+=C.ov[q]; } }
-      if(hiY&&tcur<B0+1e-7){ noteTight(I); if(!add)add+=projsquares(C,I); }
+      if(hiY&&tcur<B0+1e-7){ noteTight(I); if(!add&&nh<=2)add+=projsquares(C,I); }
       if(add) continue;
-      if(!hiY&&tcur<B0+3e-7&&nh<20){nh++;force=true;continue;}   // near 1/50: solve exactly, with squares that vanish on the tight points
+      if(!hiY&&tcur<B0+3e-7&&nh<6){nh++;force=true;continue;}   // near 1/50: solve exactly, with squares that vanish on the tight points
       if(sqdone<sqr&&tcur<B0+margin&&!hiY){ double A[32][32],ev[32],U_[32][32]; memcpy(A,I.Y,sizeof A); jacobi(A,ev,U_); int na=0;
         for(int q=0;q<k;q++)if(ev[q]<(fabs(tcur-B0)<1e-6?-1e-10:-1e-6)){double mx=0;for(int i=0;i<k;i++)mx=max(mx,fabs(U_[i][q]));vector<int>l(k);for(int i=0;i<k;i++)l[i]=(int)lround(U_[i][q]/mx*32);
           double s=0;for(int i=0;i<k;i++)for(int j=0;j<k;j++)s+=I.Y[i][j]*l[i]*l[j]; if(s<0){C.sq.push_back(l);na++;}}
@@ -354,6 +354,7 @@ int main(int argc,char**argv){
     if(status==3) fprintf(stderr,"simplex iteration limit\n");
     if(status==1||status==2){leaves++; // optimise a little further: more slack means shorter exact numbers
       double sv=TARGET; TARGET=SLACKT; if(status==1){Cell K=C; int s2=simplex(K,400); if(K.Bi[tpos(K)*R+N]<=C.Bi[tpos(C)*R+N]&&s2!=2)C=move(K);} TARGET=sv; leaf(C,"L");continue;}
+    static int split0=envi("SPLIT0",0); if((status==4||status==5)&&cells<=split0) status=0;   // the exact conversion failed for this cell: split it
     if(status==4){leaves++;tight++;leaf(C,"T");continue;}
     if(status==5){leaves++;tight++;leaf(C,"X",true);continue;}
     // branch
