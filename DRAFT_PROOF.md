@@ -204,8 +204,8 @@ By Lemma 5, applied to a vertex v of minimum degree, this finds every mtf graph 
 an mtf graph on n ≥ 2 vertices has no isolated vertex (two non-adjacent vertices have a common neighbour), and a triangle-free graph has a
 vertex of degree at most n/2 (if xy is an edge, N(x) and N(y) are disjoint). Replacing H by an isomorphic graph only relabels the results.
 
-The numbers of mtf graphs found for n = 1, …, 13 are 1, 1, 1, 2, 3, 4, 6, 10, 16, 31, 61, 147, 392. They agree with OEIS A216783; this agreement is a cross-check
-and is not used in the proof. The numbers of twin-free ones, the cores, are
+The numbers of mtf graphs found for n = 1, …, 13 are 1, 1, 1, 2, 3, 4, 6, 10, 16, 31, 61, 147, 392. They agree with OEIS A216783. The program asserts this agreement as a
+cross-check; it can only make the program stop, and it is not used in the proof. The numbers of twin-free ones, the cores, are
 
 | n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -236,7 +236,7 @@ the function f^j(w) = w/2, or a pair (T,p) with T ⊆ V(F), p ∉ T, which stand
 For a pair (T,p) the leaf contains nonnegative rational multipliers μ_a, ν_a such that all coefficients of the linear forms
 s − 2w(T) − Σ μ_a (g_a·w) and 2w(T∪{p}) − s − Σ ν_a (g_a·w) are nonnegative. Finally, all coefficients (of w_i² and of w_i w_j, i < j) of the quadratic form
 
-  R(w) = s²/50 − Σ_j L_j Q_F(f^j(w)) − Σ_{a≤b} c_{ab} (g_a·w)(g_b·w) − Σ_l d_l (l·w)²
+  R(w) = s²/50 − Σ_j L_j Q_F(f^j(w)) − Σ_{a,b} c_{ab} (g_a·w)(g_b·w) − Σ_l d_l (l·w)²
 
 are nonnegative.
 
@@ -264,8 +264,13 @@ are nonnegative.
 
 *Verification.* `stageB/verify_all.py` enumerates the cores with `enumerate_cores.py`, checks that each of them is isomorphic to the core of some file in `stageB/certificates/`, and checks (V1), (V2) and the tree structure of
 every file with `verify_cells.py`. This program uses only the Python standard library and integer arithmetic. In a file, rational numbers are stored as integers with a common denominator, and the program compares coefficients as integers. It shares no
-code with the programs that found the certificates. The self-test accepts a genuine certificate and must reject eight tampered copies: the constant 1/51 instead of 1/50, a missing leaf, a wrong weight, a wrong product term, a negative multiplier,
-missing validity multipliers, a dependent set in a root form, and an unjustified symmetry form. The program does not trust the search in any way: floating-point numbers were used only to guess the certificates.
+code with the programs that found the certificates. Before any arithmetic it checks that the file contains nothing but
+integers, strings, lists and records of the expected shape. The self-test accepts a genuine certificate and must reject ten tampered copies (for example: the constant 1/51 instead of 1/50 with the same data, a missing leaf, a wrong weight, a wrong product term, a negative multiplier,
+missing validity multipliers, a dependent set in a root form, an unjustified symmetry form, floating-point entries) and a forged file kept in `stageB/forged/`. The program does not trust the search in any way: floating-point numbers were used only to guess the certificates.
+A second verifier, `stageB/second_verifier.py`, was written from scratch by a separate reviewer from the format description. It uses another method (exact evaluation at the points e_i and e_i + e_j) and accepts the same files. It is optional because it needs the package `networkx`.
+
+*History.* An earlier version of `verify_cells.py` compared the unit vectors with `==` only. In Python 1.0 == 1, so floating-point entries could enter the arithmetic, and the reviewer built forged certificates that this version accepted.
+The forged file is now part of the self-test. All certificates listed below were checked with the corrected program.
 
 @@TABLE@@
 
