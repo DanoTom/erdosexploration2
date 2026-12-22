@@ -162,7 +162,7 @@ def prove(terms, target, G):
         for i, x in enumerate(G[a]): r[i] -= m * x
     need(min(r) >= 0, "a condition is not proved on the cell")
 def check_leaf(G, L, K=50):
-    need(ints([v for k, v in L.items() if k != "p"]) and set(L) <= set("pDsohcq") and type(L["D"]) is int and L["D"] > 0, "bad leaf")
+    need(ints([v for k, v in L.items() if k != "p"]) and set(L) <= set("pDsohcqd") and type(L["D"]) is int and L["D"] > 0, "bad leaf")
     need(all(type(L[k]) is list and all(type(t) is list for t in L[k]) for k in L if k not in "pD"), "bad leaf")
     acc = [0] * SIZE; total = 0
     def plus(v, c):
@@ -180,6 +180,9 @@ def check_leaf(G, L, K=50):
     for t in L.get("h", []): need(len(t) == 2 and 0 <= t[0] < len(INEQ), "bad inequality"); plus(INEQ[t[0]], 50 * t[1])
     for t in L.get("c", []):
         need(len(t) == 3 and 0 <= t[0] < len(G) and 0 <= t[1] < len(G) and t[2] >= 0, "bad product"); add_product(acc, G[t[0]], G[t[1]], 50 * t[2])
+    for t in L.get("d", []):                                      # (a linear form with a proof that it is >= 0 on the cell) * (a form of the cell)
+        need(len(t) == 4 and type(t[0]) is list and len(t[0]) == V and type(t[2]) is int and 0 <= t[2] < len(G) and type(t[3]) is int and t[3] >= 0, "bad derived product")
+        prove(t[1], t[0], G); add_product(acc, t[0], G[t[2]], 50 * t[3])
     for t in L.get("q", []): need(len(t) == V + 1 and t[0] >= 0, "bad square"); add_product(acc, t[1:], t[1:], 50 * t[0])
     # (s^2/50) - (weighted costs) - (nonnegative terms) must have nonnegative coefficients
     need(all(50 * L["D"] * x >= K * a for x, a in zip(SQUARE, acc)), "negative coefficient")
@@ -278,7 +281,7 @@ def verify_dir(d, jobs=None):
 
 def selftest(d):
     root, top = read_top(d); files = sorted(glob.glob(os.path.join(d, "part-*.jsonl.xz")), key=os.path.getsize); allok = True
-    loaded = (load(f) for f in files); sample = next(r for r in loaded if all(any(k in x for x in r) for k in "sohceq")); check_part(sample, root, top); print("  genuine part accepted")
+    loaded = (load(f) for f in files); sample = next(r for r in loaded if all(any(k in x for x in r) for k in "sohced")); check_part(sample, root, top); print("  genuine part accepted")
     def leafs(L): return [r for r in L if "D" in r]
     def one(L, k): return next(r for r in leafs(L) if k in r)
     def t_constant(L, R): return 51
@@ -287,6 +290,7 @@ def selftest(d):
     def t_product(L, R): r = one(L, "c"); r["c"][0][2] += r["D"]
     def t_negative(L, R): r = one(L, "h"); r["h"][0][1] = -r["h"][0][1]
     def t_condition(L, R): r = one(L, "o"); r["o"][0][3] = [1]
+    def t_derived(L, R): r = one(L, "d"); r["d"][0][1] = [1]
     def t_order(L, R): r = one(L, "o"); o = r["o"][0][1]; o[0], o[1] = o[1], o[0]
     def t_relation(L, R): r = one(L, "h"); r["h"][0][0] = (r["h"][0][0] + 1) % 20
     def t_empty(L, R): r = next(r for r in L if "e" in r); r["e"] = r["e"][1:]

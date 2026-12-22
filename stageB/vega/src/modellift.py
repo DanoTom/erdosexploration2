@@ -3,7 +3,7 @@ variables 0..13: block masses w; 14+2k: x_k0 = e_k/w_p (mean mass of q-neighbour
 file: "K kb m nf nq", K.. : kb x kb full adjacency, m pairs, nf root forms (first K = coordinates), nq quadratic forms >= 0 (coefficients over monomials i<=j)"""
 import sys
 from model import build
-Mo=build(2,'half'); n=Mo['n'] if 'n' in Mo else 14; m=Mo['m']; P=Mo['pairs']; K=n+2*m
+Mo=build(2,'half',2); n=Mo['n'] if 'n' in Mo else 14; m=Mo['m']; P=Mo['pairs']; K=n+2*m
 X=lambda k,side: n+2*k+side
 forms=[[int(i==j) for j in range(K)] for i in range(K)]
 base=[list(f)+[0]*(2*m) for f in Mo['forms'][n:]]; forms+=base

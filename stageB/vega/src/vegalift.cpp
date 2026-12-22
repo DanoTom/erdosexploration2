@@ -111,7 +111,7 @@ static int tpos(const Cell&C){for(int i=0;i<R;i++)if(C.bas[i].type==0)return i;r
 struct YInfo{ double e[8]; double Y[32][32]; double y[32]; double tau; };
 static void getY(const Cell&C,int ti,YInfo&I){ const double*y=&C.Bi[ti*R]; for(int i=0;i<k;i++)for(int j=i;j<k;j++)I.Y[i][j]=I.Y[j][i]=y[idx[i][j]]; I.tau=y[N]; for(int q=0;q<ne;q++)I.e[q]=I.Y[pp[q]][XV(q,0)]; for(int i=0;i<k;i++){I.y[i]=0;for(int j=0;j<kb;j++)I.y[i]+=I.Y[i][j];} }
 
-static int RFR=envi("RFR",250); static double CCW=getenv("CCW")?atof(getenv("CCW")):1.0, CCG=getenv("CCG")?atof(getenv("CCG")):2e-4;
+static int RL=envi("RL",1000); static int TOPK=envi("TOPK",4); static int RFR=envi("RFR",250); static double CCW=getenv("CCW")?atof(getenv("CCW")):1.0, CCG=getenv("CCG")?atof(getenv("CCG")):2e-4;
 static int SB=envi("SB",20),SBPOOL=envi("SBPOOL",40),SBPIV=envi("SBPIV",100),SBLOOK=envi("SBLOOK",5);
 static double TARGET=0.02-2e-6, SLACKT=getenv("SLACKT")?atof(getenv("SLACKT")):0.0198;
 static int ordvalid(const Cell&C,int q){ V c(k,0.0); for(int i=0;i<kb;i++)c[i]=-(double)OP[q].val[i]; return SmallLP::solve(C.G,c)<=1e-9; }
@@ -122,13 +122,17 @@ static int simplex(Cell&C,int maxit){ Tm tm(1);
     if(C.x[ti]<TARGET) return 1;
     getY(C,ti,I);
     for(int a=0;a<m;a++)for(int j=0;j<k;j++){double s=0;for(int i=0;i<k;i++)s+=C.G[a].c[i]*I.Y[i][j];GY[a*k+j]=s;}
-    bool near=fabs(C.x[ti]-0.02)<1e-6; double best=near?-1e-11:-1e-8; Col c; c.type=-1;
-    for(int a=0;a<m;a++)for(int b=a;b<m;b++){double s=0;const double*g=&GY[a*k];const double*h=C.G[b].c.data();for(int j=0;j<k;j++)s+=g[j]*h[j]; if(s<best){best=s;c.type=1;c.a=a;c.b=b;}}
-    for(auto&sp:C.strats){ Col z;z.type=2;z.a=sp.first;z.b=sp.second; const double*v=scol(C,z.a,z.b); const double*y=&C.Bi[ti*R]; double s=0;for(int j=0;j<R;j++)s-=y[j]*v[j]; if(s*3<best){best=s*3;c=z;} }
-    for(size_t q=0;q<C.sq.size();q++){ double s=0; auto&l=C.sq[q]; for(int i=0;i<k;i++){double u=0;for(int j=0;j<k;j++)u+=I.Y[i][j]*l[j];s+=u*l[i];} s/=1024.0; if(s<best){best=s;c.type=3;c.l=l;} }
-    {const double*y=&C.Bi[ti*R]; for(size_t q=0;q<QC.size();q++){double s=0;for(int j=0;j<N;j++)s+=y[j]*QC[q][j]; if(s<best){best=s;c.type=4;c.a=q;}}
-     C.ov.resize(OP.size(),-1); for(size_t q=0;q<OP.size();q++){ if(C.ov[q]==0)continue; double s=-y[N];for(int j=0;j<N;j++)s+=y[j]*OP[q].col[j]; if(s*3<best){ if(C.ov[q]<0)C.ov[q]=ordvalid(C,q); if(C.ov[q]==1){best=s*3;c.type=5;c.a=q;} } } }
+    bool near=fabs(C.x[ti]-0.02)<1e-6; double best=near?-1e-11:-1e-8; Col c; c.type=-1; static thread_local vector<pair<double,array<int,3>>> pool; pool.clear(); double tol0=best;
+    for(int a=0;a<m;a++)for(int b=a;b<m;b++){double s=0;const double*g=&GY[a*k];const double*h=C.G[b].c.data();for(int j=0;j<k;j++)s+=g[j]*h[j]; if(s<tol0){pool.push_back({s,{1,a,b}}); if(s<best){best=s;c.type=1;c.a=a;c.b=b;}}}
+    for(auto&sp:C.strats){ Col z;z.type=2;z.a=sp.first;z.b=sp.second; const double*v=scol(C,z.a,z.b); const double*y=&C.Bi[ti*R]; double s=0;for(int j=0;j<R;j++)s-=y[j]*v[j]; if(s*3<tol0){pool.push_back({s*3,{2,z.a,z.b}}); if(s*3<best){best=s*3;c=z;}} }
+    for(size_t q=0;q<C.sq.size();q++){ double s=0; auto&l=C.sq[q]; for(int i=0;i<k;i++){double u=0;for(int j=0;j<k;j++)u+=I.Y[i][j]*l[j];s+=u*l[i];} s/=1024.0; if(s<tol0){pool.push_back({s,{3,(int)q,0}}); if(s<best){best=s;c.type=3;c.l=l;}} }
+    {const double*y=&C.Bi[ti*R]; for(size_t q=0;q<QC.size();q++){double s=0;for(int j=0;j<N;j++)s+=y[j]*QC[q][j]; if(s<tol0){pool.push_back({s,{4,(int)q,0}}); if(s<best){best=s;c.type=4;c.a=q;}}}
+     C.ov.resize(OP.size(),-1); for(size_t q=0;q<OP.size();q++){ if(C.ov[q]==0)continue; double s=-y[N];for(int j=0;j<N;j++)s+=y[j]*OP[q].col[j]; if(s*3<best){ if(C.ov[q]<0)C.ov[q]=ordvalid(C,q); if(C.ov[q]==1){best=s*3;c.type=5;c.a=q;pool.push_back({s*3,{5,(int)q,0}});} } } }
     if(c.type<0) return 0;
+    if(TOPK>1&&pool.size()>1){ int K=min<int>(TOPK,pool.size()); partial_sort(pool.begin(),pool.begin()+K,pool.end()); static thread_local V v,d; double bi=-1; 
+      static thread_local vector<int> nz; for(int t=0;t<K;t++){ Col z; z.type=pool[t].second[0]; z.a=pool[t].second[1]; z.b=pool[t].second[2]; if(z.type==3)z.l=C.sq[z.a]; colvec(C,z,v); d.assign(R,0.0); nz.clear(); for(int j=0;j<R;j++)if(v[j]!=0)nz.push_back(j);
+        if((int)nz.size()*3<R){ for(int i=0;i<R;i++){double q=0;const double*b=&C.Bi[i*R];for(int j:nz)q+=b[j]*v[j];d[i]=q;} } else for(int i=0;i<R;i++){double q=0;const double*b=&C.Bi[i*R];for(int j=0;j<R;j++)q+=b[j]*v[j];d[i]=q;}
+        double th=1e300; for(int i=0;i<R;i++)if(i!=ti&&d[i]>1e-9)th=min(th,max(0.0,C.x[i])/d[i]); if(th>1e299){c=z;break;} double im=th*d[ti]; if(im>bi){bi=im;c=z;} } }
     if(!pivot(C,c,ti,st)) return 2;
     if(++since>=RFR){refactor(C);since=0;}
   }
@@ -285,8 +289,8 @@ int main(int argc,char**argv){
     auto over=[&](int T){auto it=cT.find(T);if(it!=cT.end())return it->second;return cT[T]=maxform(C,hT(T));};
     auto under=[&](int U_){auto it=cU.find(U_);if(it!=cU.end())return it->second;return cU[U_]=maxform(C,neg(hT(U_)));};
     refactor(C); int status=0; YInfo I; int firstT=-1,firstp=-1; vector<Cand> bad; int sqdone=0; double tcur=1;
-    for(int round=0;round<200;round++){
-      status=simplex(C,20000); int ti=tpos(C); tcur=C.x[ti];
+    for(int round=0;round<400;round++){
+      status=simplex(C,RL); int ti=tpos(C); tcur=C.x[ti];
       if(status==1||status==2) break;
       double t0x=C.Bi[ti*R+N]; if(verb>1&&t0x<B0+1e-7) printf("near-tight t0-1/50=%.3g tpert=%.3g round=%d status=%d\n",t0x-B0,tcur-B0,round,status);
       if(t0x<=B0+1e-11){ Cell K; if(tighten(C,K)){C=move(K);status=4;break;} nrep++; }
@@ -300,7 +304,7 @@ int main(int argc,char**argv){
         for(int q=0;q<k;q++)if(ev[q]<(fabs(tcur-B0)<1e-6?-1e-10:-1e-6)){double mx=0;for(int i=0;i<k;i++)mx=max(mx,fabs(U_[i][q]));vector<int>l(k);for(int i=0;i<k;i++)l[i]=(int)lround(U_[i][q]/mx*32);
           double s=0;for(int i=0;i<k;i++)for(int j=0;j<k;j++)s+=I.Y[i][j]*l[i]*l[j]; if(s<0){C.sq.push_back(l);na++;}}
         if(na){sqdone++;continue;} }
-      break;
+      if(status==3)continue; break;
     }
     if(verb>1){printf("status %d t=%g ti=%d x0=%g tau=%g\n",status,tcur,tpos(C),C.x[0],I.tau);for(int i=0;i<k;i++){for(int j=0;j<k;j++)printf("%.3f ",I.Y[i][j]);printf("\n");}}
     if(status==3) fprintf(stderr,"simplex iteration limit\n");
