@@ -3,7 +3,7 @@
 # usage: split_run.sh <cellsearch binary> <graph6> <workdir> <open cells> <processes> <output .jsonl.xz>
 # Resumable: finished parts (part_*.jsonl.gz) are kept.
 set -u; B=$1; G=$2; W=$3; N=$4; P=$5; OUT=$6; H=$(cd "$(dirname "$0")"; pwd); mkdir -p "$W"
-export B G W H SB=${SB:-20} SBPOOL=${SBPOOL:-40} SBPIV=${SBPIV:-150}
+export B G W H SB=${SB:-20} SBPOOL=${SBPOOL:-40} SBPIV=${SBPIV:-100}
 [ -s "$W/open.txt" ] || "$B" "$G" 100000000 100000 "$W/top.txt" 25 0.004 1 0 "bfs:$N:$W/open.txt" 2>/dev/null
 [ -s "$W/top.jsonl.gz" ] || python3 "$H/exactify.py" "$W/top.txt" "$W/top.jsonl.gz"
 one(){ line=$1; id=${line%%:*}; o="$W/part_$id"; [ -s "$o.jsonl.gz" ] && exit 0

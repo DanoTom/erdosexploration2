@@ -13,7 +13,7 @@ Certificate = compressed (.gz or .xz) JSON lines (see CERTIFICATE_FORMAT.md).
 usage: verify_cells.py cert.jsonl.gz [...]      verify certificates
        verify_cells.py --selftest cert.jsonl.gz  tampered copies must be rejected
 """
-import sys, gzip, lzma, json, copy, itertools
+import sys, os, gzip, lzma, json, copy, itertools
 from multiprocessing import Pool
 
 class Reject(Exception): pass
@@ -185,10 +185,6 @@ def selftest(fn):
         L[0]["root"].append([1 if i == (0) else -1 if i == 1 else 0 for i in range(n)] if not used else [-x for x in used[0]])
     def t_float(L): L[0]["root"][0] = [float(x) for x in L[0]["root"][0]]     # 1.0 == 1, but not exact arithmetic
     def t_bool(L): L[0]["root"][0] = [x == 1 for x in L[0]["root"][0]]
-    def t_overflow(L):                                         # forgery found by the adversarial review: floats + huge multipliers
-        k = len(L[0]["root"][0]); L[0]["root"][0] = [float(x) for x in L[0]["root"][0]]
-        for r in leafs(L): r["c"].append([0, k, 10 ** 400 * r["D"]])
-        return 10 ** 6
     allok = True
     for name, t in list(locals().items()):
         if name.startswith("t_"):
@@ -196,6 +192,9 @@ def selftest(fn):
             try: verify(L, K); print("  %-10s NOT rejected" % name); allok = False
             except Reject as e: print("  %-10s rejected (%s)" % (name, e))
             except Exception as e: print("  %-10s crashed instead of a clean rejection: %r" % (name, e)); allok = False
+    # a forged file made by the adversarial review; an earlier version of this program accepted it (floats in the root forms)
+    fake = os.path.join(os.path.dirname(os.path.abspath(__file__)), "forged", "forged_c5_floats.jsonl.xz")
+    good_, msg = job(fake); print("  forged C5 file:", msg.replace(fake, "").strip()); allok &= not good_
     return allok
 
 if __name__ == "__main__":

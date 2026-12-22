@@ -23,7 +23,7 @@ One command, from a clean clone. It needs `python3` (3.8 or later) and no packag
 bash verify.sh
 ```
 
-It checks the polynomial identities of Lemma 4, tests the verifier on one genuine and eight tampered certificates, enumerates all
+It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, ten tampered copies and a forged file, enumerates all
 cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them. The last line must be
 `EVERYTHING VERIFIED`.
 

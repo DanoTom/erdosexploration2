@@ -188,6 +188,7 @@ def main():
         elif l.startswith("END"): 
             if "done=1" not in l: print("INCOMPLETE SEARCH"); bad+=1
         else: raise SystemExit("unparsed "+l[:80])
+    if not any(l.startswith("END ") for l in lines[-3:]): print("INCOMPLETE SEARCH (no END line)"); bad+=1
     o.close(); print(f"{hd[1]} leaves={nl} tight={nt} fallbacks={nfb} failures={bad} max_digits_D={mxd}")
     return 1 if bad else 0
 sys.exit(main())
