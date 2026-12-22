@@ -1,0 +1,104 @@
+DUW k=5 forms0=15 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=30 repairfail=0 time=0.0s
+GCrb`o k=8 forms0=24 done=1 cells=21 leaves=11 tight=6 empty=0 splits(valid=10 spatial=0) maxdepth=7 open=0 pivots=2883 repairfail=0 time=0.0s
+H?q`qjo k=9 forms0=26 done=1 cells=55 leaves=28 tight=13 empty=0 splits(valid=27 spatial=0) maxdepth=7 open=0 pivots=10549 repairfail=0 time=0.1s
+GCrb`o leaves=11 tight=6 failures=0 max_digits_D=11
+DUW leaves=1 tight=1 failures=0 max_digits_D=5
+H?q`qjo leaves=28 tight=13 failures=0 max_digits_D=16
+ACCEPT GCrb`o k=8 leaves=11
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+ACCEPT DUW k=5 leaves=1
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+ICOf@pSb? k=10 forms0=40 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=373 repairfail=0 time=0.0s
+ACCEPT H?q`qjo k=9 leaves=28
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+ICOf@pSb? leaves=1 tight=1 failures=0 max_digits_D=11
+ACCEPT ICOf@pSb? k=10 leaves=1
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+I?`FBqsF_ k=10 forms0=27 done=1 cells=207 leaves=104 tight=44 empty=0 splits(valid=103 spatial=0) maxdepth=16 open=0 pivots=61443 repairfail=0 time=0.8s
+I?`FBqsF_ leaves=104 tight=44 failures=0 max_digits_D=55
+ACCEPT I?`FBqsF_ k=10 leaves=104
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+J?bFF`wN?{? k=11 forms0=33 done=1 cells=265 leaves=133 tight=82 empty=0 splits(valid=132 spatial=0) maxdepth=15 open=0 pivots=134828 repairfail=0 time=2.3s
+J?bFF`wN?{? leaves=133 tight=82 failures=0 max_digits_D=37
+JCOf@pSb?{? k=11 forms0=38 done=1 cells=241 leaves=121 tight=64 empty=0 splits(valid=120 spatial=0) maxdepth=14 open=0 pivots=103968 repairfail=0 time=2.1s
+ACCEPT J?bFF`wN?{? k=11 leaves=133
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+JCOf@pSb?{? leaves=121 tight=64 failures=0 max_digits_D=37
+ACCEPT JCOf@pSb?{? k=11 leaves=121
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+J?BD@g]Qvo? k=11 forms0=32 done=1 cells=1015 leaves=508 tight=164 empty=0 splits(valid=507 spatial=0) maxdepth=24 open=0 pivots=451516 repairfail=0 time=9.5s
+J?`F?|wlF_? k=11 forms0=29 done=1 cells=1201 leaves=601 tight=243 empty=0 splits(valid=600 spatial=0) maxdepth=28 open=0 pivots=561727 repairfail=0 time=10.0s
+J?BD@g]Qvo? leaves=508 tight=164 failures=0 max_digits_D=75
+ACCEPT J?BD@g]Qvo? k=11 leaves=508
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+J?`F?|wlF_? leaves=601 tight=243 failures=0 max_digits_D=75
+ACCEPT J?`F?|wlF_? k=11 leaves=601
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+K?AFE_]JVoN_ k=12 forms0=31 done=1 cells=2899 leaves=1450 tight=488 empty=0 splits(valid=1449 spatial=0) maxdepth=27 open=0 pivots=1845922 repairfail=0 time=44.8s
+K?`@F@wlEcBw k=12 forms0=41 done=1 cells=2203 leaves=1102 tight=399 empty=0 splits(valid=1101 spatial=0) maxdepth=24 open=0 pivots=1342472 repairfail=0 time=38.3s
+K?AFE_]JVoN_ leaves=1450 tight=488 failures=0 max_digits_D=92
+ACCEPT K?AFE_]JVoN_ k=12 leaves=1450
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+K?`@F@wlEcBw leaves=1102 tight=399 failures=0 max_digits_D=70
+ACCEPT K?`@F@wlEcBw k=12 leaves=1102
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+K?BD@j_QvoBs k=12 forms0=33 done=1 cells=3445 leaves=1723 tight=655 empty=0 splits(valid=1721 spatial=1) maxdepth=26 open=0 pivots=2116641 repairfail=1 time=55.5s
+K?BD@j_QvoBs leaves=1723 tight=655 failures=0 max_digits_D=94
+ACCEPT K?BD@j_QvoBs k=12 leaves=1723
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+K?BD@g]UeQ^? k=12 forms0=32 done=1 cells=4671 leaves=2336 tight=971 empty=0 splits(valid=2332 spatial=3) maxdepth=34 open=0 pivots=2903502 repairfail=0 time=70.6s
+K?BD@g]UeQ^? leaves=2336 tight=971 failures=0 max_digits_D=95
+ACCEPT K?BD@g]UeQ^? k=12 leaves=2336
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
+    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
