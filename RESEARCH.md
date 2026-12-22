@@ -2,7 +2,8 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos (2026-12-22):** **la auditoría, ronda 1, rechazó la entrega por novedad, y tiene razón.** No encontró errores matemáticos. Clebsch con pesos arbitrarios (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026) ya eran públicos. Sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`). Diagnóstico completo en `RESPUESTA_AUDITORIA.md`. **Trabajo frenado hasta que el usuario elija cómo seguir. Las frases de novedad de `DRAFT_PROOF.md`, `README.md`, `PROBLEM.md` §6 bis y §§6–7 de este archivo todavía no están corregidas: no usarlas.** Resultado matemático, correcto pero en gran parte ya conocido: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch (16 vértices), tiene una mitad rala.** Es un parcial del #128. Contiene los grafos de Vega de índice 2 sin condición de grado. Corolario [CONDICIONAL] a un teorema publicado: vale para todo grafo homomorfo a un grafo sin triángulos y sin menor K₅, en particular plano.
+- **Dónde estamos (2026-12-22):** la auditoría, ronda 1, rechazó la entrega por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Los textos ya están corregidos. El usuario eligió **atacar Vega para todo índice i** (pregunta de BMM §6). **Leer la §9: ahí está la idea nueva, el problema finito al que se reduce y cómo seguir.** Todavía no está probado.
+- **Resultado ya certificado:** todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch, tiene una mitad rala. Es un parcial del #128 y en gran parte ya se conocía: Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026). Sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`).
 - **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en 1,5 a 4 minutos en 4 núcleos. Corrido desde un clon limpio: `EVERYTHING VERIFIED`.
 - **Sin terminar, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices), 137 de 400 subárboles. Ver §7.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
@@ -83,13 +84,13 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 | Corolario 3 (homomorfos a grafos sin triángulos y sin menor K₅) | [CONDICIONAL] a Naserasr–Nigussie–Škrekovski 2009, Teorema 16 | `DRAFT_PROOF.md` §1 |
 | En los 36 núcleos de 11 a 13 vértices el máximo hallado es 0.0200000, en C5, en Petersen o en combinaciones de C5 | [NUMÉRICO] | `stageB/results/explore_n*.txt` |
 
-**Qué es conocido y qué no:** C5, Γ₃, Γ₄ (Bedenknecht–Mota–Reiher–Schacht) y Petersen (Razborov, corolario 3.7; Italiano, 21 dic 2026) ya se conocían. Los otros 37 núcleos no los encontramos en ninguna fuente (`PROBLEM.md` §6 bis).
+**Qué es conocido y qué no:** C5, Γ₃, Γ₄ (Bedenknecht–Mota–Reiher–Schacht) y Petersen (Razborov, corolario 3.7; Italiano, 21 dic 2026) ya se conocían. También Clebsch (Reznikov), Υ₂ (Left to Solve) y todo lo homomorfo a ellos. Quedan 26 núcleos sin antecedente encontrado (`stageB/prior_coverage.py`, `PROBLEM.md` §6 ter).
 
 ## 7. Qué sigue
 
 1. **Υ₃** (Vega de índice 3, 16 vértices, `named_graphs.vega(3)`). Cubriría todo el índice 3, porque las otras tres variantes son subgrafos. **Sin terminar: 137 de 400 subárboles** (21.092 hojas). Los subárboles que siguen pasan de 2.000 hojas cada uno, así que falta más de un día de cómputo en 4 núcleos (estimación gruesa). Punto de control en `stageB/checkpoints/vega3/`; por ahora no prueba nada. Para seguir: compilar `cellsearch.cpp` (§5) y correr ``stageB/src/split_run.sh <cellsearch> 'OhdL?m`gQTAc?G?FhQogs' stageB/checkpoints/vega3 400 4 <salida.xz>``; saltea lo ya hecho. Al terminar: copiar la salida a `stageB/certificates/`, agregar `("Vega 3", vega(3))` a `NAMED` en `stageB/named_graphs.py` y ampliar el Teorema 1.
 2. Los 91 núcleos de 14 vértices: mismo método; costo sin medir, seguramente bastante mayor que el de los 24 de 13.
-3. Para todo índice i hace falta una idea nueva (ver Cementerio).
+3. Para todo índice i: en curso, §9.
 4. Formalizar en Lean los Lemas 1 a 6 y el verificador. Hoy no hay nada en Lean.
 
 ## 8. Revisión adversarial y respuestas

@@ -1,6 +1,6 @@
 # PROBLEM.md — Problema de Erdős #128 (mitades ralas en grafos sin triángulos)
 
-Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. Etapa B terminada con resultado PARCIAL, a la espera de auditoría (ver `RESEARCH.md`). La búsqueda de colisiones se repitió para el resultado exacto de la Etapa B: ver §6 bis.
+Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. Etapa B terminada con resultado PARCIAL. **La auditoría, ronda 1, encontró antecedentes que mi búsqueda no vio**: las filas equivocadas de §6 bis están marcadas y corregidas, y §6 ter tiene lo que faltaba.
 
 ## 1. Identificación y enlaces
 
@@ -80,6 +80,8 @@ Ejemplos extremales conjeturados: los blow-ups balanceados de C5 y del grafo de 
 
 ## 6 bis. Segunda búsqueda de colisiones, para el resultado exacto (2026-12-22, tarde)
 
+**Esta búsqueda fue insuficiente.** Las filas marcadas CORREGIDO decían lo contrario antes de la auditoría.
+
 Resultado buscado: *todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices tiene una mitad rala*, y sus casos (Vega de índice 2, blow-ups arbitrarios de Petersen y de Grötzsch).
 
 | Fuente | Qué miré | Resultado |
@@ -88,21 +90,31 @@ Resultado buscado: *todo grafo homomorfo a un grafo sin triángulos con a lo sum
 | erdosproblemaday, los 4 envíos del #128 | lectura completa de las 4 fichas | **Italiano (21 dic, PARTIAL)** prueba el caso ponderado α ≥ 2/5 y de ahí **todo blow-up del grafo de Petersen** (su número cromático fraccionario es 5/2). También un caso cercano a C5, cubelike y circulantes. No trata grafos de Vega, Grötzsch ni listas de grafos chicos. Tušar: n = 26 fijo |
 | arXiv | "sparse halves", "sparse half", "Vega graph(s)" | 2612.17292 sigue siendo el único que trata Vega, y lo deja como pregunta |
 | Norin–Yepremyan 1311.5818 | texto completo, búsqueda de homomorfismos y pesos | usan pesos y homomorfismos a grafos de Andrásfai con grado mínimo ≥ 5/14; no hay lista de grafos chicos |
-| GitHub, 10 repositorios sobre el #128 | README completo de `cxh1145147` (22 dic, 1/42), `matthewvandiest89-web` (22 dic, densidad ≤ 0.1956), `patators-commits`, `cormundus`, `AltSlate-Labs`, `Jotanune`, `Komeiji-Shiki`, `lluiseriksson` (2), `aimir` | ninguno prueba un caso "todo grafo homomorfo a F" fuera de C5 y Petersen balanceados. `cormundus` tiene una exploración **numérica** (no prueba) de pesos en los 88 grafos conexos sin triángulos de hasta 7 vértices |
-| Zenodo | 5 consultas | nada pertinente |
+| GitHub, 10 repositorios sobre el #128 | README completo de `cxh1145147` (22 dic, 1/42), `matthewvandiest89-web` (22 dic, densidad ≤ 0.1956), `patators-commits`, `cormundus`, `AltSlate-Labs`, `Jotanune`, `Komeiji-Shiki`, `lluiseriksson` (2), `aimir` | **CORREGIDO.** `Jotanune` sí enuncia casos "todo grafo homomorfo a F": en su inventario (línea 203) y en sus artículos, no en el README, que fue lo único que leí. Cubre todos los grafos de hasta 11 vértices y registra Vega de índice 2 como probado. `cormundus` tiene una exploración **numérica** (no prueba) de pesos en los 88 grafos conexos sin triángulos de hasta 7 vértices |
+| Zenodo | 5 consultas, sin comillas (54.606 resultados; miré 25) | **CORREGIDO.** Con comillas aparecen el depósito de Reznikov sobre Clebsch (25311955), el artículo de Lin (23664492) y el de van Diest (25523606) |
 | Palomar | su buscador no respondió (404) en esta ronda | **no revisado** hoy; en la Etapa A solo tenía cotas |
 
 **Tercera ronda, por el agregado de Clebsch y del corolario sobre grafos sin menor K₅** (misma fecha):
 
 | Fuente | Qué miré | Resultado |
 |---|---|---|
-| Búsqueda web | "sparse half" con Clebsch, homomorfismos y blow-ups; con grafos planos | Clebsch aparece solo con pesos **uniformes** (valor 1/64 en `cormundus` y `lluiseriksson`; Razborov prueba la conjetura para los fuertemente regulares, sin pesos). Nada con pesos arbitrarios, ni sobre blow-ups de grafos planos |
-| Descargas anteriores (12 repositorios y fichas) | búsqueda de "Clebsch" | igual: pesos uniformes, o algunos pesos sueltos como prueba de programas |
+| Búsqueda web | "sparse half" con Clebsch, homomorfismos y blow-ups; con grafos planos | Clebsch aparece solo con pesos **uniformes** (valor 1/64 en `cormundus` y `lluiseriksson`; Razborov prueba la conjetura para los fuertemente regulares, sin pesos). **CORREGIDO:** con pesos arbitrarios lo probó Reznikov el 17 de diciembre. Sobre blow-ups de grafos planos no encontré nada, pero sale en un renglón de su teorema |
+| Descargas anteriores (12 repositorios y fichas) | búsqueda de "Clebsch" | en esas descargas, solo pesos uniformes o algunos pesos sueltos |
 | GitHub `chy4pro/erdos-128-sparse-halves` | apareció recién en esta búsqueda | **NO REVISADO**: el entorno no me permitió abrirlo |
 | Tesis de C. Bispo (USP, 2024), "Metades esparsas em grafos livres de triângulos" | búsqueda web | **NO REVISADA**: no la encontré. Sus autores dejan abierta la pregunta de Vega en el artículo de diciembre de 2026, que es posterior |
 | Guenin, "Packing T-joins and edge colouring in planar graphs" | página del autor | **NO REVISADO**: no se pudo descargar. Por eso el Corolario 3 va como [CONDICIONAL] |
 
-**Consecuencias para lo que reclamamos.** No es nuestro: C5 y los grafos de Andrásfai (Bedenknecht–Mota–Reiher–Schacht), y Petersen (sale directo del corolario 3.7 de Razborov; Italiano lo escribió el 21 dic). Lo que no encontramos en ningún lado: los otros 37 núcleos de hasta 13 vértices, incluidos los grafos de Vega de índice 2, sin condición de grado; y Clebsch con pesos arbitrarios.
+## 6 ter. Lo que faltaba (después de la auditoría, 2026-12-22)
+
+| Fuente | Qué prueba | Efecto |
+|---|---|---|
+| I. Reznikov, <https://hexagonmath.org/2612.03191>, 17 dic 2026 | β ≤ 1/50 en el grafo de Clebsch con pesos arbitrarios, con caracterización de la igualdad | nuestro Teorema 1(b) y el Corolario 3 no son nuevos |
+| Left to Solve, paso `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1`, 12 dic 2026 | Vega de índice 2 con pesos arbitrarios, en Lean | nuestro Corolario 2 no es nuevo |
+| Y.-M. Lin, Zenodo 23664492, 26 oct 2026 | la conjetura con grado mínimo > n/3 | anterior a Bispo–Mendonça–Mota |
+| M. van Diest, Zenodo 25523606, 22 dic 2026 | la conjetura si α ≥ (2/5 − ε)n, con un ε > 0 no explícito | no cubre nuestros casos |
+| Left to Solve, paso `Erdos128.erdos_128.R2.H2.R2.H2.R1.H2` | Vega de índice i ≥ 3: **sigue abierto** al 22 de diciembre | es el objetivo actual |
+
+**Consecuencias para lo que reclamamos.** De los 41 núcleos de hasta 13 vértices quedan **26** sin antecedente encontrado (`stageB/prior_coverage.py`). El resto, incluidos Vega de índice 2 y Clebsch, ya se conocía.
 
 ## 7. Comparación con los otros candidatos (A2)
 

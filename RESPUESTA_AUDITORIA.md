@@ -4,8 +4,16 @@
 
 - **Informe:** `audit/ronda-1/INFORME.md`, commit `1a495147c5d92cc969d8072585cd4cf77c92efc4`. Veredicto: RECHAZADO, por novedad.
 - **Fecha de esta respuesta:** 2026-12-22.
-- **Etapa:** solo diagnóstico. El hallazgo muestra que parte del resultado ya se conocía, y en ese caso la consigna es frenar y avisar antes de seguir.
-  Por eso **`DRAFT_PROOF.md`, `README.md` y `PROBLEM.md` siguen sin corregir: todavía contienen las afirmaciones de novedad que acá se aceptan como falsas.**
+- **Etapa:** diagnóstico entregado, y textos corregidos después de que el usuario eligió cómo seguir ("Atacar Vega general"). Dónde se comprueba:
+
+| Archivo | Qué cambió |
+|---|---|
+| `DRAFT_PROOF.md` | §1: el Corolario 2 dice que ya se conocía y por quién. §10 reescrita: lo conocido con sus autores, y 26 núcleos sin antecedente en lugar de 37 |
+| `README.md` | estado, y párrafo debajo del teorema |
+| `PROBLEM.md` | §6 bis: filas de GitHub, Zenodo y Clebsch marcadas CORREGIDO. §6 ter nueva, con lo que faltaba |
+| `RESEARCH.md` | estado, §6 y §7 |
+
+  El enunciado matemático y los certificados no cambiaron.
 
 ### Resumen
 
@@ -81,7 +89,7 @@ El corolario ya estaba marcado `[CONDICIONAL]` y así queda. Después de R1-01 t
 
 ### El mismo error en el resto del repositorio
 
-Busqué todas las afirmaciones de novedad. Son falsas o están incompletas, y **están pendientes de corregir**:
+Busqué todas las afirmaciones de novedad. Eran falsas o estaban incompletas. **Ya están corregidas**:
 
 - `DRAFT_PROOF.md`: título; §1, Corolario 2 ("settles the index-2 case"); §10 completo.
 - `README.md`: el enunciado y la mención a los grafos de Vega.

@@ -20,8 +20,9 @@ graph G that is a subgraph of a blow-up of a triangle-free graph with at most 13
 Bispo, Mendonça and Mota (arXiv:2612.17292, Section 2). Every graph homomorphic to Υ has a sparse half.
 *Proof.* Υ has 13, 12, 12 or 11 vertices, and it is triangle-free (well known; `stageB/verify_all.py` checks it for the four graphs built from the definition in `stageB/named_graphs.py`). Apply Theorem 1(a). ∎
 
-Corollary 2 settles the index-2 case of a question in Section 6 of that paper: "does every graph homomorphic to a Vega
-graph contain a sparse half?" They prove it for blow-ups of Vega graphs with minimum degree greater than n/3.
+This is the index-2 case of a question in Section 6 of that paper: "does every graph homomorphic to a Vega graph contain a
+sparse half?" **Corollary 2 is not new:** the index-2 case was proved in Lean on Left to Solve on 12 December 2026, before this work
+(Section 10). With minimum degree greater than n/3 the statement was known for every index (Lin; Bispo, Mendonça and Mota).
 
 **Corollary 3 [CONDICIONAL].** Assume the following published theorem.
 
@@ -34,6 +35,8 @@ Let F be a finite triangle-free graph without a K₅-minor, for example any tria
 
 Why this is labelled conditional: we did not check the proof of (NNŠ). It uses the Four Colour Theorem and a theorem of Guenin (planar 5-graphs are 5-edge-colourable), which the paper cites as "to appear"; we could not open that source.
 What it says and what it does not: a large graph without a K₅-minor has few edges, so it has a sparse half for trivial reasons. The content is in the blow-ups: F may have any number of vertices, and its classes may have any sizes.
+
+**Much of Theorem 1 was already known**, including all of part (b). Section 10 lists what was known and by whom.
 
 **What this is not.** Theorem 1 is a *special case* of Problem #128. It does not solve the problem, and it does not
 improve the constant for general triangle-free graphs. The question about Vega graphs remains open for index i ≥ 3.
@@ -350,21 +353,25 @@ Every core with 3 to 13 vertices is good, by Proposition 7 and Lemma 6; K₁ and
 
 **Sharpness.** The constant 1/50 cannot be lowered in Theorem 1(a). This is well known and is not used here: for C₅ with weights 1/5 each, every half costs at least 1/50 (exact computation in `pilot/`), and the balanced blow-ups of C₅ show it for graphs.
 
-## 10. What is new and what was known
+## 10. What was known and what we did not find elsewhere
+
+An independent audit (round 1, `audit/ronda-1/INFORME.md`) showed that an earlier version of this section claimed too much. The answer is in `RESPUESTA_AUDITORIA.md`.
 
 Known before:
-- The conjecture for every graph homomorphic to an Andrásfai graph Γ_d (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). In the table: C₅ = Γ₂, Γ₃ and Γ₄. Norin and Yepremyan (arXiv:1311.5818) had proved it for graphs homomorphic to Γ₅ with minimum degree ≥ 5n/14, and
-  already used weights and homomorphisms in this problem.
+- **Theorem 1(b), the Clebsch graph with arbitrary weights:** I. Reznikov, *Sparse Halves of Graphs Homomorphic to the Clebsch Graph*, 17 December 2026 (https://hexagonmath.org/2612.03191; certificate in Zenodo 25311955), Theorem 1.1 and Corollary 1.2. That paper also describes the cases of equality. Our Corollary 3 follows from it in one line.
+- **Corollary 2, Vega graphs of index 2 with arbitrary weights:** step `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1` of Left to Solve (https://lefttosolve.com/p/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1), proved in Lean by @DonnieFi with @tharunekam, 12 December 2026. `stageB/prior_coverage.py` checks that the graph in that step is isomorphic to Υ₂.
+- Graphs with at most 11 vertices: M. Núñez Gallego-Albertos states the result in the repository `Jotanune/erdos-128-formalization` and describes a certificate for one core with 12 vertices (`k12_304913dd` here). The account `faddat` announced all graphs with at most 12 vertices on 10 December 2026, without code; we know this only through the auditor.
+- The conjecture for every graph homomorphic to an Andrásfai graph Γ_d (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). In the table: C₅ = Γ₂, Γ₃ and Γ₄. Norin and Yepremyan (arXiv:1311.5818) had proved it for graphs homomorphic to Γ₅ with minimum degree ≥ 5n/14, and already used weights and homomorphisms in this problem.
 - Lemma 4: Razborov (arXiv:2104.09406, Theorem 3.6 and Corollary 3.7). Our text is a rewriting for real weights.
 - All blow-ups of the Petersen graph, because every weight on it has an independent set of weight ≥ 2/5. This follows from Razborov's corollary; Italiano wrote it explicitly in a submission to erdosproblemaday.com (21 December 2026), with a weighted form of Lemma 4.
-- Blow-ups of Vega graphs with minimum degree > n/3: Bispo, Mendonça, Mota (arXiv:2612.17292, Theorem 1.2).
-- The *balanced* weights on the Clebsch graph: the exact value 1/64 appears in public repositories (`cormundus/erdos-128-census`, `lluiseriksson/erdos128-matching-intersection`), and `pilot/` reproduces it. Razborov (arXiv:2104.09406) treats strongly regular triangle-free graphs.
-- The reduction to weighted problems and the enumeration of mtf graphs by adding a vertex are standard ideas.
+- Minimum degree > n/3, hence blow-ups of Vega graphs of every index under that condition: Y.-M. Lin (Zenodo 23664492, 26 October 2026), and later Bispo, Mendonça and Mota (arXiv:2612.17292, Theorem 1.2).
+- The reduction to weighted problems and the enumeration of maximal triangle-free graphs by adding a vertex are standard ideas.
 
-To our knowledge, new (see the collision search in `PROBLEM.md`; "we found nothing" does not mean "it does not exist"):
-- Theorem 1 for the other 37 cores in the table with at most 13 vertices, so for all triangle-free graphs F with at most 13 vertices, without a degree condition. In particular Corollary 2.
-- Theorem 1 for the Clebsch graph with arbitrary class sizes, and Corollary 3, given (NNŠ).
-- The certificates: a finite, exactly checked proof that the maximum over a simplex of dimension up to 15 of a non-convex min-type function is at most 1/50, including the neighbourhoods of the points where equality holds.
+Not found elsewhere ("we found nothing" does not mean "it does not exist"):
+- Of the 41 cores in the table, **26** (4 with 12 vertices and 22 with 13) are not homomorphic to an Andrásfai graph, the Petersen graph, the Clebsch graph or Υ₂, and are not the core of the previous list. `stageB/prior_coverage.py` computes this. It also gives, for each of the 26, exact weights for which no independent set reaches 2/5 of the total, so Lemma 4 alone does not cover them. If the announcement of `faddat` is correct, 22 remain.
+- The certificates of this repository. For the known cases they are independent proofs of known statements.
+
+Sources we could not open: the thesis of C. Bispo (USP), the LAWCG 2024 proceedings, and three GitHub repositories listed in `RESPUESTA_AUDITORIA.md`.
 
 ## 11. Limitations
 
