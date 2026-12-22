@@ -21,12 +21,26 @@ def need(cond, msg):
     if not cond: raise Reject(msg)
 def isint(*xs): return all(type(x) is int for x in xs)
 
+def check_types(lines):
+    """Only exact integers may enter the arithmetic: floats (1.0 == 1 in Python), booleans, null, NaN and Infinity
+    are refused everywhere, and every record must have exactly the expected shape."""
+    def ints(x): return type(x) is int or (type(x) is list and all(ints(y) for y in x))
+    need(type(lines) is list and len(lines) >= 2 and all(type(r) is dict for r in lines), "bad file structure")
+    need(set(lines[0]) == {"core", "root"} and type(lines[0]["core"]) is str, "bad header")
+    need(type(lines[0]["root"]) is list and all(type(g) is list and ints(g) for g in lines[0]["root"]), "non-integer data in a root form")
+    for r in lines[1:]:
+        need(set(r) in ({"p", "h"}, {"p", "D", "s", "c", "q"}) and type(r["p"]) is str, "bad record")
+        need(all(ints(v) for x, v in r.items() if x != "p"), "non-integer data in a record")
+        need(all(type(v) is list for x, v in r.items() if x not in ("p", "D")), "bad record")
+
 def graph6(s):
+    need(len(s) > 0 and all(63 <= ord(c) <= 126 for c in s), "bad graph6 string")
     n = ord(s[0]) - 63
     need(1 <= n <= 30, "bad order")
     stream = "".join(format(ord(c) - 63, "06b") for c in s[1:])
     pairs = [(i, j) for j in range(n) for i in range(j)]
     need(len(stream) >= len(pairs) and len(stream) - len(pairs) < 6, "bad graph6 length")
+    need("1" not in stream[len(pairs):], "bad graph6 padding")
     edges = {frozenset(p) for p, b in zip(pairs, stream) if b == "1"}
     return n, edges
 
@@ -44,6 +58,7 @@ def automorphisms(n, E):
 
 def check_root(n, E, root):
     """Every root form must hold for all admissible w, after replacing w by w o pi for some automorphism pi."""
+    need(len(root) >= n and all(isint(*g) for g in root), "bad root forms")
     for v in range(n):
         need(root[v] == [int(u == v) for u in range(n)], "form %d is not a coordinate" % v)
     sym = []
@@ -84,7 +99,8 @@ def check_leaf(n, E, G, L, K=50):
         T, p, m = item[:3]
         need(isint(T, p, m) and m >= 0, "bad strategy")
         tot += m                                     # weight of the strategy is 4 m / D
-        if T < 0:                                    # f = w/2
+        need(T >= -1, "bad strategy")
+        if T == -1:                                  # f = w/2
             F = [[int(i == j) for j in range(n)] for i in range(n)]
         else:                                        # f = w on T, s/2 - w(T) on p
             need(0 <= T < 1 << n and 0 <= p < n and not T >> p & 1, "bad (T,p)")
@@ -124,6 +140,7 @@ def check_leaf(n, E, G, L, K=50):
         for j in range(i): need(8 * D >= K * (M[i][j] + M[j][i]), "negative coefficient")
 
 def verify(lines, K=50):
+    check_types(lines)
     head = lines[0]; n, E = graph6(head["core"])
     need(not any(all(frozenset(p) in E for p in itertools.combinations(t, 2)) for t in itertools.combinations(range(n), 3)), "core has a triangle")
     root = head["root"]; check_root(n, E, root)
@@ -142,11 +159,14 @@ def verify(lines, K=50):
     need(visited == len(node), "unreachable cells")
     return head["core"], n, leaves
 
+def no_floats(x): raise Reject("floating-point number in the file: " + x[:20])
 def load(fn):
-    with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f: return [json.loads(l) for l in f]
+    with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f:
+        return [json.loads(l, parse_float=no_floats, parse_constant=no_floats) for l in f]
 def job(fn):
     try: c, n, l = verify(load(fn)); return (True, f"ACCEPT {c} k={n} leaves={l}")
     except Reject as e: return (False, f"REJECT {fn}: {e}")
+    except Exception as e: return (False, f"REJECT {fn}: malformed ({type(e).__name__}: {e})")
 
 def selftest(fn):
     good = load(fn); print(job(fn)[1])
@@ -163,12 +183,19 @@ def selftest(fn):
     def t_sym(L):
         n = len(L[0]["root"][0]); used = [g for g in L[0]["root"] if sorted(g)[0] == -1]
         L[0]["root"].append([1 if i == (0) else -1 if i == 1 else 0 for i in range(n)] if not used else [-x for x in used[0]])
+    def t_float(L): L[0]["root"][0] = [float(x) for x in L[0]["root"][0]]     # 1.0 == 1, but not exact arithmetic
+    def t_bool(L): L[0]["root"][0] = [x == 1 for x in L[0]["root"][0]]
+    def t_overflow(L):                                         # forgery found by the adversarial review: floats + huge multipliers
+        k = len(L[0]["root"][0]); L[0]["root"][0] = [float(x) for x in L[0]["root"][0]]
+        for r in leafs(L): r["c"].append([0, k, 10 ** 400 * r["D"]])
+        return 10 ** 6
     allok = True
     for name, t in list(locals().items()):
         if name.startswith("t_"):
             L = copy.deepcopy(good); K = t(L) or 50
             try: verify(L, K); print("  %-10s NOT rejected" % name); allok = False
             except Reject as e: print("  %-10s rejected (%s)" % (name, e))
+            except Exception as e: print("  %-10s crashed instead of a clean rejection: %r" % (name, e)); allok = False
     return allok
 
 if __name__ == "__main__":
