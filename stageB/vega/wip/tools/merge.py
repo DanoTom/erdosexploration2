@@ -5,7 +5,7 @@ def rd(f):
     global head
     L=(lzma.open(f,'rt') if f.endswith('.xz') else open(f)).read().split('\n'); i=1
     while L[i].startswith('g '): i+=1
-    head=head or L[:i]; b=None; pth=None
+    head=L[:i] if head is None or i>len(head) else head; b=None; pth=None
     for l in L[i:]:
         if b is not None:
             b.append(l)
