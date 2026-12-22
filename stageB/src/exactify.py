@@ -84,7 +84,7 @@ class Ex:
             if min(x)<0: continue
             return [(tag[j][0],)+tuple(tag[j][1:]) for j in S]+[('t',None,None,0.0)],x+[Fr(1,50)]
         raise ValueError("fallback: no exact vertex")
-    def leaf(s,G,rows,tight,fb=False):
+    def leaf(s,G,rows,tight,fb=False,D0=10**10):
         """rows: list of parsed basis columns"""
         k=s.k; N=s.N
         def attempt_exact():
@@ -108,7 +108,7 @@ class Ex:
             for v in vals: D=lcm(D,v.denominator)
             iv=[int(v*D) for v in vals]
         else:
-            D=10**10; iv=[max(0,round((r[3] if r[0]!='q' else r[2])*D)) if r[0]!='t' else 0 for r in rows]
+            D=D0; iv=[max(0,round((r[3] if r[0]!='q' else r[2])*D)) if r[0]!='t' else 0 for r in rows]
             for i,r in enumerate(rows):
                 if r[0]=='s': iv[i]=0
             js=[i for i,r in enumerate(rows) if r[0]=='s']
@@ -169,9 +169,15 @@ def main():
                 else: rows.append(('q',[int(x) for x in z[1].split(",")],float(z[2])))
             i+=1; nl+=1; nt+=tag=="T"
             try:
-                try: c=E.leaf(forms(p),rows,tag=="T")
-                except (ValueError,ZeroDivisionError) as e0:
-                    nfb+=1; c=E.leaf(forms(p),rows,True,fb=True)
+                c=None; G=forms(p)
+                if tag=="L":                     # coarsest rounding that passes the exact self-check
+                    for D0 in (4*10**3,4*10**4,4*10**5,4*10**6,10**8,10**10):
+                        try: c=E.leaf(G,rows,False,D0=D0); break
+                        except ValueError: pass
+                else:
+                    try: c=E.leaf(G,rows,True)
+                    except (ValueError,ZeroDivisionError): pass
+                if c is None: nfb+=1; c=E.leaf(G,rows,True,fb=True)
                 mxd=max(mxd,len(str(c["D"]))); c["p"]=p; o.write(json.dumps(c,separators=(",",":"))+"\n")
             except (ValueError,ZeroDivisionError) as e:
                 bad+=1; 

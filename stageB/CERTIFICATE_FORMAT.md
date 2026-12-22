@@ -1,6 +1,6 @@
 # Certificate format (cell certificates for β(F,w) ≤ 1/50)
 
-One gzip'd file per core graph F (triangle-free, vertices 0..k−1). Each line is one JSON object.
+One compressed file (.xz or .gz) per core graph F (triangle-free, vertices 0..k−1). Each line is one JSON object.
 All numbers are integers. `s` denotes w_0+…+w_{k−1}; a *form* is an integer vector g, read as the linear form g·w.
 
 1. **Header** `{"core": graph6, "root": [g_0, g_1, …]}`. The root cell is the cone {w : g·w ≥ 0 for every root form g}.

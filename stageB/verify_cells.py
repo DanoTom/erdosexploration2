@@ -9,11 +9,11 @@ Claim checked for a certificate of a core F (triangle-free, vertices 0..k-1):
   independent set I of F, there is f with 0 <= f <= w, sum f = s/2 and
      sum_{uv in E(F)} f_u f_v  <=  s^2 / 50.
 
-Certificate = gzip'd JSON lines (see CERTIFICATE_FORMAT.md).
+Certificate = compressed (.gz or .xz) JSON lines (see CERTIFICATE_FORMAT.md).
 usage: verify_cells.py cert.jsonl.gz [...]      verify certificates
        verify_cells.py --selftest cert.jsonl.gz  tampered copies must be rejected
 """
-import sys, gzip, json, copy, itertools
+import sys, gzip, lzma, json, copy, itertools
 from multiprocessing import Pool
 
 class Reject(Exception): pass
@@ -143,7 +143,7 @@ def verify(lines, K=50):
     return head["core"], n, leaves
 
 def load(fn):
-    with gzip.open(fn, "rt") as f: return [json.loads(l) for l in f]
+    with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f: return [json.loads(l) for l in f]
 def job(fn):
     try: c, n, l = verify(load(fn)); return (True, f"ACCEPT {c} k={n} leaves={l}")
     except Reject as e: return (False, f"REJECT {fn}: {e}")

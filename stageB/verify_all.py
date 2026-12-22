@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""verify_all.py -- checks Proposition 7 of DRAFT_PROOF.md: every core (twin-free maximal triangle-free graph)
+with 3..N vertices has a certificate file that verify_cells.py accepts. Standard library only.
+usage: verify_all.py [N]            (default N = 13, certificates in stageB/certificates/)"""
+import sys, os, glob, json, gzip, lzma, time
+from multiprocessing import Pool
+here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
+import enumerate_cores as EC, verify_cells as VC
+
+def header(fn):
+    with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f: return json.loads(f.readline())["core"]
+
+def missing(cores, files):
+    """cores that are isomorphic to no certificate core"""
+    C = EC.Classes()
+    for g in files.values(): C.add(EC.from_g6(g), g)
+    return [g for g in cores if C.find(EC.from_g6(g)) is None]
+
+def main():
+    N = int(sys.argv[1]) if len(sys.argv) > 1 else 13; t0 = time.time(); ok = True
+    print("[1] enumeration of the cores"); res = EC.cores(N, True); cores = [g for n in range(3, N + 1) for g in res[n]]
+    print(f"    {len(cores)} cores with 3..{N} vertices")
+    print("[2] coverage: every core has a certificate file")
+    files = {fn: header(fn) for fn in sorted(glob.glob(os.path.join(here, "certificates", "*.jsonl.*")))}
+    miss = missing(cores, files); print(f"    {len(files)} files; cores without a file: {miss or 'none'}"); ok &= not miss
+    fewer = dict(list(files.items())[1:]); ctl = bool(missing(cores, fewer))
+    print("    control (one file removed must be noticed):", "ok" if ctl else "FAIL"); ok &= ctl
+    print("[3] exact verification of all files")
+    order = sorted(files, key=os.path.getsize, reverse=True); leaves = 0
+    with Pool() as P:
+        for good, msg in P.imap_unordered(VC.job, order):
+            print("    " + msg, flush=True); ok &= good
+            if good: leaves += int(msg.rsplit("=", 1)[1])
+    print(f"    total leaves: {leaves}")
+    print(f"RESULT: {'ALL CORES CERTIFIED' if ok else 'FAILED'} (N={N}, {time.time()-t0:.0f}s)"); return 0 if ok else 1
+
+if __name__ == "__main__": sys.exit(main())

@@ -1,3 +1,4 @@
+#include <sstream>
 // cellsearch.cpp -- SEARCH program (floating point). Produces candidate certificates;
 // nothing here is trusted: every leaf is re-derived exactly by exactify.py and checked by verify_cells.py.
 //
@@ -100,7 +101,7 @@ static int tpos(const Cell&C){for(int i=0;i<R;i++)if(C.bas[i].type==0)return i;r
 struct YInfo{ double Y[20][20]; double y[20]; double tau; };
 static void getY(const Cell&C,int ti,YInfo&I){ const double*y=&C.Bi[ti*R]; for(int i=0;i<k;i++)for(int j=i;j<k;j++)I.Y[i][j]=I.Y[j][i]=y[idx[i][j]]; I.tau=y[N]; for(int i=0;i<k;i++){I.y[i]=0;for(int j=0;j<k;j++)I.y[i]+=I.Y[i][j];} }
 
-static double TARGET=0.02-2e-6;
+static double TARGET=0.02-2e-6, SLACKT=getenv("SLACKT")?atof(getenv("SLACKT")):0.0198;
 // simplex over products/strategies/squares ; returns status 0 optimal, 1 reached target, 2 unbounded, 3 iteration limit
 static int simplex(Cell&C,int maxit){
   int since=0; bool st=false; int m=C.G.size(); vector<double> GY(m*k); YInfo I; int ti=tpos(C);
@@ -219,12 +220,25 @@ int main(int argc,char**argv){
   pertb.assign(R,0.0); pertb[N]=1; uniform_real_distribution<double>U(0.5,1); for(int j=0;j<N;j++)pertb[j]=-1e-8*U(rng);
   r.strats.push_back({-1,-1}); initbasis(r);
   r.depth=0; r.path="";
-  // optional path prefix: argv[9]
+  size_t forms0=r.G.size();
+  // argv[9]: "bfs:N:file" = expand breadth-first until N open cells, then dump them; "sub:path:h;h;.." = start at that cell
+  long bfsN=0; string dumpf; vector<vector<long long>> hist;
+  if(argc>9){ string a=argv[9]; 
+    if(a.rfind("bfs:",0)==0){size_t q=a.find(':',4);bfsN=atol(a.substr(4,q-4).c_str());dumpf=a.substr(q+1);}
+    else if(a.rfind("sub:",0)==0){ size_t q=a.find(':',4); string path=a.substr(4,q-4), hs=a.substr(q+1); size_t p=0;
+      for(size_t d=0;d<path.size();d++){ size_t e=hs.find(';',p); string one=hs.substr(p,e==string::npos?string::npos:e-p); p=e==string::npos?hs.size():e+1;
+        vector<long long>h; stringstream ss(one); string tok; while(getline(ss,tok,','))h.push_back(atoll(tok.c_str()));
+        if((int)h.size()!=k){fprintf(stderr,"bad sub\n");return 2;}
+        r.G.push_back(mk(path[d]=='0'?h:neg(h))); }
+      r.path=path; r.depth=path.size(); initbasis(r); } }
   auto t0=chrono::steady_clock::now(); auto el=[&](){return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
   vector<Cell> st; st.push_back(r); long cells=0,leaves=0,tight=0,empty=0,nval=0,nspa=0; int maxd=0; bool done=true;
   vector<Cand> cd; double wb[20];
   while(!st.empty()){
-    Cell C=move(st.back()); st.pop_back(); cells++; maxd=max(maxd,C.depth);
+    if(bfsN&&(long)st.size()>=bfsN){ // dump the open cells (path and signed split history) and stop
+      FILE*df=fopen(dumpf.c_str(),"w"); size_t n0=forms0; for(auto&c:st){ fprintf(df,"%s:",c.path.c_str()); for(size_t j=n0;j<c.G.size();j++){ if(j>n0)fprintf(df,";"); auto hh=c.G[j]; bool pos=c.path[j-n0]=='0'; for(int i=0;i<k;i++)fprintf(df,"%s%lld",i?",":"",(long long)(pos?hh.z[i]:-hh.z[i])); } fprintf(df,"\n"); }
+      fclose(df); break; }
+    Cell C; if(bfsN){C=move(st.front());st.erase(st.begin());} else {C=move(st.back()); st.pop_back();} cells++; maxd=max(maxd,C.depth);
     if(cells>maxc||el()>tl){done=false;break;}
     if(maxform(C,vector<long long>(k,0))==-INFINITY){ empty++; leaves++; if(out){fprintf(out,"E %s\n",C.path.empty()?"-":C.path.c_str());} continue; }
     map<int,double> cT; map<int,double> cU;
@@ -249,7 +263,8 @@ int main(int argc,char**argv){
     }
     if(verb>1){printf("status %d t=%g ti=%d x0=%g tau=%g\n",status,tcur,tpos(C),C.x[0],I.tau);for(int i=0;i<k;i++){for(int j=0;j<k;j++)printf("%.3f ",I.Y[i][j]);printf("\n");}}
     if(status==3) fprintf(stderr,"simplex iteration limit\n");
-    if(status==1||status==2){leaves++;leaf(C,"L");continue;}
+    if(status==1||status==2){leaves++; // optimise a little further: more slack means shorter exact numbers
+      double sv=TARGET; TARGET=SLACKT; if(status==1){Cell K=C; int s2=simplex(K,400); if(K.Bi[tpos(K)*R+N]<=C.Bi[tpos(C)*R+N]&&s2!=2)C=move(K);} TARGET=sv; leaf(C,"L");continue;}
     if(status==4){leaves++;tight++;leaf(C,"T");continue;}
     // branch
     vector<long long> h; 
