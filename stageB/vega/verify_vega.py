@@ -280,8 +280,13 @@ def verify_dir(d, jobs=None):
     print("%s: %d parts, %d leaves, %d root forms" % ("ACCEPT" if ok else "REJECT", len(files), total, len(root))); return ok
 
 def selftest(d):
+    """genuine parts are accepted, altered copies are rejected"""
     root, top = read_top(d); files = sorted(glob.glob(os.path.join(d, "part-*.jsonl.xz")), key=os.path.getsize); allok = True
-    loaded = (load(f) for f in files); sample = next(r for r in loaded if all(any(k in x for x in r) for k in "sohced")); check_part(sample, root, top); print("  genuine part accepted")
+    def smallest(kinds):                                          # smallest part that contains all these kinds of data
+        for f in files:
+            L = load(f)
+            if len(L) >= 5 and all(any(k in r for r in L) for k in kinds): return L
+    sample = smallest("sohcqd"); check_part(sample, root, top); print("  genuine part accepted")
     def leafs(L): return [r for r in L if "D" in r]
     def one(L, k): return next(r for r in leafs(L) if k in r)
     def t_constant(L, R): return 51
@@ -289,22 +294,24 @@ def selftest(d):
     def t_weight(L, R): leafs(L)[0]["D"] *= 2
     def t_product(L, R): r = one(L, "c"); r["c"][0][2] += r["D"]
     def t_negative(L, R): r = one(L, "h"); r["h"][0][1] = -r["h"][0][1]
-    def t_condition(L, R): r = one(L, "o"); r["o"][0][3] = [1]
+    def t_half(L, R): r = next(r for r in leafs(L) if any(x[0] >= 0 for x in r.get("s", []))); x = next(x for x in r["s"] if x[0] >= 0); x[3] = [1]
+    def t_arc(L, R): r = one(L, "o"); r["o"][0][3] = [1]
     def t_derived(L, R): r = one(L, "d"); r["d"][0][1] = [1]
-    def t_order(L, R): r = one(L, "o"); o = r["o"][0][1]; o[0], o[1] = o[1], o[0]
+    def t_repeated(L, R): r = one(L, "o"); r["o"][0][1].append(r["o"][0][1][0])
+    def t_notfree(L, R): x = one(L, "o")["o"][0]; x[0] |= next(1 << i for i in range(n) if i not in x[1] and any(touch(i, j) for j in x[1]))
     def t_relation(L, R): r = one(L, "h"); r["h"][0][0] = (r["h"][0][0] + 1) % 20
-    def t_empty(L, R): r = next(r for r in L if "e" in r); r["e"] = r["e"][1:]
     def t_split(L, R): r = next(r for r in L if "h" in r and type(r["h"][0]) is int); r["h"] = [-x for x in r["h"]]
     def t_float(L, R): leafs(L)[0]["D"] = float(leafs(L)[0]["D"])
+    def t_extra(L, R): leafs(L)[0]["note"] = 1
     def t_root(L, R): g = next(g for g in R if -3 in g and not any(g[n:])); g[g.index(2)] = -3
     def t_mean(L, R): g = next(g for g in R[V:] if any(g[n:]) and 2 in g); g[g.index(2)] = 3
     def t_symmetry(L, R): g = [0] * V; g[8] = 1; g[6] = -1; R.append(g)
     for name, t in [(k, v) for k, v in locals().items() if k.startswith("t_")]:
         L = copy.deepcopy(sample); R = copy.deepcopy(root); K = t(L, R) or 50
-        try: check_root(R); check_part(L, R, top, K); print("  %-12s NOT rejected" % name); allok = False
+        try: check_root(R); check_part(L, R, top, K); print("  %-12s NOT rejected" % name[2:]); allok = False
         except Reject as e: print("  %-12s rejected (%s)" % (name[2:], e))
     starts = [min((r["p"] for r in load(f)), key=len) for f in files]
-    good = covers(starts, top); bad = covers(starts[1:], top) or covers(starts + starts[:1], top); print("  cover test:", good and not bad); return allok and good and not bad
+    good = covers(starts, top); bad = covers(starts[1:], top) or covers(starts + starts[:1], top); print("  all parts cover the root cell, and not if one is removed or repeated:", good and not bad); return allok and good and not bad
 
 if __name__ == "__main__":
     if sys.argv[1] == "--selftest": sys.exit(0 if selftest(sys.argv[2]) else 1)
