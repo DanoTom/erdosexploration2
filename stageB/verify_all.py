@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """verify_all.py -- checks Proposition 7 of DRAFT_PROOF.md: every core (twin-free maximal triangle-free graph)
-with 3..N vertices has a certificate file that verify_cells.py accepts. Standard library only.
+with 3..N vertices, and every graph listed in named_graphs.NAMED (for example the Clebsch graph), has a certificate
+file that verify_cells.py accepts. Standard library only.
 usage: verify_all.py [N]            (default N = 13, certificates in stageB/certificates/)"""
 import sys, os, glob, json, gzip, lzma, time
 from multiprocessing import Pool
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
-import enumerate_cores as EC, verify_cells as VC
+import enumerate_cores as EC, verify_cells as VC, named_graphs as NG
 
 def header(fn):
     with (lzma.open if fn.endswith(".xz") else gzip.open)(fn, "rt") as f: return json.loads(f.readline())["core"]
@@ -25,6 +26,11 @@ def main():
     miss = missing(cores, files); print(f"    {len(files)} files; cores without a file: {miss or 'none'}"); ok &= not miss
     fewer = dict(list(files.items())[1:]); ctl = bool(missing(cores, fewer))
     print("    control (one file removed must be noticed):", "ok" if ctl else "FAIL"); ok &= ctl
+    for name, A in NG.NAMED:
+        C = EC.Classes()
+        for fn, g in files.items(): C.add(EC.from_g6(g), os.path.basename(fn))
+        tag = C.find(A); good = tag is not None and NG.triangle_free(A); ok &= good
+        print(f"    {name} (built from its definition, {len(A)} vertices): {tag or 'NO FILE'}")
     print("[3] exact verification of all files")
     order = sorted(files, key=os.path.getsize, reverse=True); leaves = 0
     with Pool() as P:

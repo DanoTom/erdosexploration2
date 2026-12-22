@@ -1,104 +1,158 @@
-DUW k=5 forms0=15 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=30 repairfail=0 time=0.0s
-GCrb`o k=8 forms0=24 done=1 cells=21 leaves=11 tight=6 empty=0 splits(valid=10 spatial=0) maxdepth=7 open=0 pivots=2883 repairfail=0 time=0.0s
-H?q`qjo k=9 forms0=26 done=1 cells=55 leaves=28 tight=13 empty=0 splits(valid=27 spatial=0) maxdepth=7 open=0 pivots=10549 repairfail=0 time=0.1s
-GCrb`o leaves=11 tight=6 failures=0 max_digits_D=11
+DUW k=5 forms0=15 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=30 repairfail=0 resolves=0 time=0.0s
+GCrb`o k=8 forms0=24 done=1 cells=21 leaves=11 tight=6 empty=0 splits(valid=10 spatial=0) maxdepth=7 open=0 pivots=2883 repairfail=0 resolves=0 time=0.0s
 DUW leaves=1 tight=1 failures=0 max_digits_D=5
-H?q`qjo leaves=28 tight=13 failures=0 max_digits_D=16
-ACCEPT GCrb`o k=8 leaves=11
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
 ACCEPT DUW k=5 leaves=1
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-ICOf@pSb? k=10 forms0=40 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=373 repairfail=0 time=0.0s
-ACCEPT H?q`qjo k=9 leaves=28
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+GCrb`o leaves=11 tight=6 failures=0 max_digits_D=11
+ALL ACCEPTED
+H?q`qjo k=9 forms0=26 done=1 cells=55 leaves=28 tight=13 empty=0 splits(valid=27 spatial=0) maxdepth=7 open=0 pivots=10549 repairfail=0 resolves=0 time=0.1s
+ICOf@pSb? k=10 forms0=40 done=1 cells=1 leaves=1 tight=1 empty=0 splits(valid=0 spatial=0) maxdepth=0 open=0 pivots=373 repairfail=0 resolves=0 time=0.0s
+ACCEPT GCrb`o k=8 leaves=11
+H?q`qjo leaves=28 tight=13 failures=0 max_digits_D=16
+ALL ACCEPTED
 ICOf@pSb? leaves=1 tight=1 failures=0 max_digits_D=11
+ACCEPT H?q`qjo k=9 leaves=28
+ALL ACCEPTED
 ACCEPT ICOf@pSb? k=10 leaves=1
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-I?`FBqsF_ k=10 forms0=27 done=1 cells=207 leaves=104 tight=44 empty=0 splits(valid=103 spatial=0) maxdepth=16 open=0 pivots=61443 repairfail=0 time=0.8s
+ALL ACCEPTED
+I?`FBqsF_ k=10 forms0=27 done=1 cells=207 leaves=104 tight=44 empty=0 splits(valid=103 spatial=0) maxdepth=16 open=0 pivots=61443 repairfail=0 resolves=0 time=0.9s
 I?`FBqsF_ leaves=104 tight=44 failures=0 max_digits_D=55
 ACCEPT I?`FBqsF_ k=10 leaves=104
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-J?bFF`wN?{? k=11 forms0=33 done=1 cells=265 leaves=133 tight=82 empty=0 splits(valid=132 spatial=0) maxdepth=15 open=0 pivots=134828 repairfail=0 time=2.3s
+ALL ACCEPTED
+J?bFF`wN?{? k=11 forms0=33 done=1 cells=265 leaves=133 tight=82 empty=0 splits(valid=132 spatial=0) maxdepth=15 open=0 pivots=134828 repairfail=0 resolves=0 time=2.5s
 J?bFF`wN?{? leaves=133 tight=82 failures=0 max_digits_D=37
-JCOf@pSb?{? k=11 forms0=38 done=1 cells=241 leaves=121 tight=64 empty=0 splits(valid=120 spatial=0) maxdepth=14 open=0 pivots=103968 repairfail=0 time=2.1s
 ACCEPT J?bFF`wN?{? k=11 leaves=133
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+ALL ACCEPTED
+JCOf@pSb?{? k=11 forms0=38 done=1 cells=241 leaves=121 tight=64 empty=0 splits(valid=120 spatial=0) maxdepth=14 open=0 pivots=103968 repairfail=0 resolves=0 time=2.2s
 JCOf@pSb?{? leaves=121 tight=64 failures=0 max_digits_D=37
 ACCEPT JCOf@pSb?{? k=11 leaves=121
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-J?BD@g]Qvo? k=11 forms0=32 done=1 cells=1015 leaves=508 tight=164 empty=0 splits(valid=507 spatial=0) maxdepth=24 open=0 pivots=451516 repairfail=0 time=9.5s
-J?`F?|wlF_? k=11 forms0=29 done=1 cells=1201 leaves=601 tight=243 empty=0 splits(valid=600 spatial=0) maxdepth=28 open=0 pivots=561727 repairfail=0 time=10.0s
+ALL ACCEPTED
+J?BD@g]Qvo? k=11 forms0=32 done=1 cells=1015 leaves=508 tight=164 empty=0 splits(valid=507 spatial=0) maxdepth=24 open=0 pivots=451516 repairfail=0 resolves=0 time=11.0s
 J?BD@g]Qvo? leaves=508 tight=164 failures=0 max_digits_D=75
 ACCEPT J?BD@g]Qvo? k=11 leaves=508
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+ALL ACCEPTED
+J?`F?|wlF_? k=11 forms0=29 done=1 cells=1201 leaves=601 tight=243 empty=0 splits(valid=600 spatial=0) maxdepth=28 open=0 pivots=561727 repairfail=0 resolves=0 time=13.5s
 J?`F?|wlF_? leaves=601 tight=243 failures=0 max_digits_D=75
 ACCEPT J?`F?|wlF_? k=11 leaves=601
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-K?AFE_]JVoN_ k=12 forms0=31 done=1 cells=2899 leaves=1450 tight=488 empty=0 splits(valid=1449 spatial=0) maxdepth=27 open=0 pivots=1845922 repairfail=0 time=44.8s
-K?`@F@wlEcBw k=12 forms0=41 done=1 cells=2203 leaves=1102 tight=399 empty=0 splits(valid=1101 spatial=0) maxdepth=24 open=0 pivots=1342472 repairfail=0 time=38.3s
+ALL ACCEPTED
+K?AFE_]JVoN_ k=12 forms0=31 done=1 cells=2899 leaves=1450 tight=488 empty=0 splits(valid=1449 spatial=0) maxdepth=27 open=0 pivots=1845922 repairfail=0 resolves=0 time=47.6s
 K?AFE_]JVoN_ leaves=1450 tight=488 failures=0 max_digits_D=92
+K?`@F@wlEcBw k=12 forms0=41 done=1 cells=2203 leaves=1102 tight=399 empty=0 splits(valid=1101 spatial=0) maxdepth=24 open=0 pivots=1342472 repairfail=0 resolves=0 time=40.5s
 ACCEPT K?AFE_]JVoN_ k=12 leaves=1450
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+ALL ACCEPTED
 K?`@F@wlEcBw leaves=1102 tight=399 failures=0 max_digits_D=70
 ACCEPT K?`@F@wlEcBw k=12 leaves=1102
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-K?BD@j_QvoBs k=12 forms0=33 done=1 cells=3445 leaves=1723 tight=655 empty=0 splits(valid=1721 spatial=1) maxdepth=26 open=0 pivots=2116641 repairfail=1 time=55.5s
+ALL ACCEPTED
+K?BD@j_QvoBs k=12 forms0=33 done=1 cells=3445 leaves=1723 tight=655 empty=0 splits(valid=1721 spatial=1) maxdepth=26 open=0 pivots=2117450 repairfail=0 resolves=1 time=59.6s
 K?BD@j_QvoBs leaves=1723 tight=655 failures=0 max_digits_D=94
 ACCEPT K?BD@j_QvoBs k=12 leaves=1723
-Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-K?BD@g]UeQ^? k=12 forms0=32 done=1 cells=4671 leaves=2336 tight=971 empty=0 splits(valid=2332 spatial=3) maxdepth=34 open=0 pivots=2903502 repairfail=0 time=70.6s
+ALL ACCEPTED
+K?BD@g]UeQ^? k=12 forms0=32 done=1 cells=4671 leaves=2336 tight=971 empty=0 splits(valid=2332 spatial=3) maxdepth=34 open=0 pivots=2903502 repairfail=0 resolves=0 time=71.1s
+K?`@F?{UckBw k=12 forms0=38 done=1 cells=1751 leaves=876 tight=314 empty=0 splits(valid=875 spatial=0) maxdepth=26 open=0 pivots=997461 repairfail=0 resolves=1 time=28.6s
+  FAIL T 111001 singular matrix in solve()
+K?`@F?{UckBw leaves=876 tight=314 failures=1 max_digits_D=74
 K?BD@g]UeQ^? leaves=2336 tight=971 failures=0 max_digits_D=95
 ACCEPT K?BD@g]UeQ^? k=12 leaves=2336
+ALL ACCEPTED
+K?`FE`wl?{Dg k=12 forms0=48 done=1 cells=1663 leaves=832 tight=291 empty=0 splits(valid=831 spatial=0) maxdepth=25 open=0 pivots=1100681 repairfail=0 resolves=0 time=36.1s
+K?`FE`wl?{Dg leaves=832 tight=291 failures=0 max_digits_D=91
+ACCEPT K?`FE`wl?{Dg k=12 leaves=832
+ALL ACCEPTED
+K?`DFAsNAsBw k=12 forms0=32 done=1 cells=3115 leaves=1558 tight=478 empty=0 splits(valid=1553 spatial=4) maxdepth=36 open=0 pivots=1965280 repairfail=0 resolves=1 time=51.9s
+K?`DFAsNAsBw leaves=1558 tight=478 failures=0 max_digits_D=88
+ACCEPT K?`DFAsNAsBw k=12 leaves=1558
+ALL ACCEPTED
+K?`FAo]]DgSg k=12 forms0=39 done=1 cells=3519 leaves=1760 tight=540 empty=0 splits(valid=1759 spatial=0) maxdepth=39 open=0 pivots=2254425 repairfail=0 resolves=0 time=65.4s
+K?`FAo]]DgSg leaves=1760 tight=540 failures=0 max_digits_D=84
+ACCEPT K?`FAo]]DgSg k=12 leaves=1760
+ALL ACCEPTED
+L?AAFBO^?}VOJg k=13 forms0=39 done=1 cells=6509 leaves=3255 tight=609 empty=0 splits(valid=3254 spatial=0) maxdepth=37 open=0 pivots=5456243 repairfail=0 resolves=0 time=211.8s
+L?AAFBO^?}VOJg leaves=3255 tight=609 fallbacks=1 failures=0 max_digits_D=104
+ACCEPT L?AAFBO^?}VOJg k=13 leaves=3255
+ALL ACCEPTED
+L?AEBAX{BwFoBs k=13 forms0=34 done=1 cells=13503 leaves=6752 tight=2126 empty=0 splits(valid=6746 spatial=5) maxdepth=38 open=0 pivots=11479998 repairfail=0 resolves=2 time=444.6s
+L?AEBAX{BwFoBs leaves=6752 tight=2126 fallbacks=0 failures=0 max_digits_D=113
+ACCEPT L?AEBAX{BwFoBs k=13 leaves=6752
+ALL ACCEPTED
+L?ABEaYF`Y^?^? k=13 forms0=39 done=1 cells=11497 leaves=5749 tight=2081 empty=0 splits(valid=5748 spatial=0) maxdepth=32 open=0 pivots=9509830 repairfail=0 resolves=3 time=395.7s
+L?ABEaYF`Y^?^? leaves=5749 tight=2081 fallbacks=0 failures=0 max_digits_D=103
+ACCEPT L?ABEaYF`Y^?^? k=13 leaves=5749
+ALL ACCEPTED
+L?ABE`cJO{^?eg k=13 forms0=39 done=1 cells=18959 leaves=9480 tight=2529 empty=0 splits(valid=9474 spatial=5) maxdepth=61 open=0 pivots=15309646 repairfail=0 resolves=3 time=643.7s
+L?ABE`cJO{^?eg leaves=9480 tight=2529 fallbacks=1 failures=0 max_digits_D=102
+ACCEPT L?ABE`cJO{^?eg k=13 leaves=9480
+ALL ACCEPTED
+L?AAF@S}?}TSN_ k=13 forms0=34 done=1 cells=39629 leaves=19815 tight=5805 empty=0 splits(valid=19769 spatial=45) maxdepth=45 open=0 pivots=32283158 repairfail=0 resolves=4 time=1592.7s
+L?`@F?k]CkBwsg k=13 forms0=45 done=1 cells=15659 leaves=7830 tight=2083 empty=0 splits(valid=7826 spatial=3) maxdepth=40 open=0 pivots=12796984 repairfail=0 resolves=2 time=879.1s
+L?ABE_lef_N_Bq k=13 forms0=34 done=1 cells=28673 leaves=14337 tight=5081 empty=0 splits(valid=14316 spatial=20) maxdepth=48 open=0 pivots=23536852 repairfail=0 resolves=7 time=1291.3s
+L?`@F?k]CkBwsg leaves=7830 tight=2083 fallbacks=1 failures=0 max_digits_D=119
+ACCEPT L?`@F?k]CkBwsg k=13 leaves=7830
+ALL ACCEPTED
+L?ABCfGF`h^?ZO k=13 forms0=42 done=1 cells=25511 leaves=12756 tight=2920 empty=0 splits(valid=12747 spatial=8) maxdepth=53 open=0 pivots=21209325 repairfail=0 resolves=3 time=1420.6s
+L?AAF@S}?}TSN_ leaves=19815 tight=5805 fallbacks=1 failures=0 max_digits_D=117
+L?ABE_lef_N_Bq leaves=14337 tight=5081 fallbacks=2 failures=0 max_digits_D=123
+ACCEPT L?ABE_lef_N_Bq k=13 leaves=14337
+ALL ACCEPTED
+ACCEPT L?AAF@S}?}TSN_ k=13 leaves=19815
+ALL ACCEPTED
+L?ABCfGF`h^?ZO leaves=12756 tight=2920 fallbacks=0 failures=0 max_digits_D=110
+ACCEPT L?ABCfGF`h^?ZO k=13 leaves=12756
+ALL ACCEPTED
+Terminated
+Terminated
 Traceback (most recent call last):
-  File "/home/user/erdosexploration2/stageB/verify_cells.py", line 179, in <module>
-    print("ALL ACCEPTED" if ok else "SOME REJECTED"); sys.exit(0 if ok else 1)
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 193, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 160, in main
+    _,p,h=l.split(); p="" if p=="-" else p; splits[p]=[int(x) for x in h.split(",")]
+    ^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 193, in <module>
+    return 1 if bad else 0
+         ^^^^^^
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 167, in main
+    elif z[0]=='c': rows.append(('c',int(z[1]),int(z[2]),float(z[3])))
+                                                               ~^^^
+IndexError: list index out of range
+L?`@?boNAsOwYO k=13 forms0=54 done=1 cells=111 leaves=56 tight=31 empty=0 splits(valid=55 spatial=0) maxdepth=16 open=0 pivots=293638 repairfail=0 resolves=0 time=57.1s
+L?`@?boNAsOwYO leaves=56 tight=31 fallbacks=0 failures=0 max_digits_D=40
+ACCEPT L?`@?boNAsOwYO k=13 leaves=56
+ALL ACCEPTED
+L?`@F?kQ_}YSlC k=13 forms0=47 done=1 cells=3823 leaves=1912 tight=503 empty=0 splits(valid=1911 spatial=0) maxdepth=35 open=0 pivots=11228983 repairfail=0 resolves=0 time=1412.9s
+Terminated
+Traceback (most recent call last):
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 194, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/erdosexploration2/stageB/src/exactify.py", line 160, in main
+    _,p,h=l.split(); p="" if p=="-" else p; splits[p]=[int(x) for x in h.split(",")]
+    ^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+L?`@F?kQ_}YSlC leaves=1912 tight=503 fallbacks=0 failures=0 max_digits_D=108
+ACCEPT L?`@F?kQ_}YSlC k=13 leaves=1912
+ALL ACCEPTED
+L??E@egTH{Xg~? k=13 forms0=37 done=1 cells=4105 leaves=2053 tight=523 empty=0 splits(valid=2052 spatial=0) maxdepth=25 open=0 pivots=12293071 repairfail=0 resolves=0 time=2008.1s
+L??E@egTH{Xg~? leaves=2053 tight=523 fallbacks=0 failures=0 max_digits_D=96
+ACCEPT L??E@egTH{Xg~? k=13 leaves=2053
+ALL ACCEPTED
+L?`DE`gl@YJODg k=13 forms0=67 done=1 cells=2841 leaves=1421 tight=198 empty=0 splits(valid=1420 spatial=0) maxdepth=73 open=0 pivots=8521913 repairfail=0 resolves=0 time=2148.7s
+L?`DE`gl@YJODg leaves=1421 tight=198 fallbacks=0 failures=0 max_digits_D=129
+ACCEPT L?`DE`gl@YJODg k=13 leaves=1421
+ALL ACCEPTED
+L?AEB@sLfoBwa[ k=13 forms0=34 done=1 cells=12147 leaves=6074 tight=1816 empty=0 splits(valid=6063 spatial=10) maxdepth=42 open=0 pivots=17524251 repairfail=1 resolves=10 time=2515.8s
+L?AEB@sLfoBwa[ leaves=6074 tight=1816 fallbacks=0 failures=0 max_digits_D=121
+ACCEPT L?AEB@sLfoBwa[ k=13 leaves=6074
+ALL ACCEPTED
+L?`@Cbod`wHWJO k=13 forms0=41 done=1 cells=1639 leaves=820 tight=411 empty=0 splits(valid=819 spatial=0) maxdepth=42 open=0 pivots=2147210 repairfail=0 resolves=0 restarts=0 time=219.9s
+L?`@Cbod`wHWJO leaves=820 tight=411 fallbacks=0 failures=0 max_digits_D=56
+ACCEPT L?`@Cbod`wHWJO k=13 leaves=820
+ALL ACCEPTED
+L?AADBoVTsFoBw k=13 forms0=33 done=1 cells=16483 leaves=8242 tight=1918 empty=0 splits(valid=8224 spatial=17) maxdepth=51 open=0 pivots=23517495 repairfail=0 resolves=2 time=3055.6s
+L?AADBoVTsFoBw leaves=8242 tight=1918 fallbacks=0 failures=0 max_digits_D=120
+ACCEPT L?AADBoVTsFoBw k=13 leaves=8242
+ALL ACCEPTED
+L??FEagF`YIc~? k=13 forms0=46 done=1 cells=3287 leaves=1644 tight=311 empty=0 splits(valid=1643 spatial=0) maxdepth=39 open=0 pivots=4474069 repairfail=0 resolves=0 restarts=0 time=413.5s
+L??FEagF`YIc~? leaves=1644 tight=311 fallbacks=0 failures=0 max_digits_D=99
+ACCEPT L??FEagF`YIc~? k=13 leaves=1644
+ALL ACCEPTED
