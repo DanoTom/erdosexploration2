@@ -187,14 +187,6 @@ def check_leaf(G, L, K=50):
     # (s^2/50) - (weighted costs) - (nonnegative terms) must have nonnegative coefficients
     need(all(50 * L["D"] * x >= K * a for x, a in zip(SQUARE, acc)), "negative coefficient")
 
-def check_empty(G, L):
-    """a nonnegative combination of the forms of the cell is negative in every coordinate of w: no point with s > 0"""
-    need(set(L) == {"p", "e"} and ints(L["e"]) and type(L["e"]) is list, "bad empty leaf"); r = [0] * V
-    for t in L["e"]:
-        need(type(t) is list and len(t) == 2 and 0 <= t[0] < len(G) and t[1] >= 0, "bad empty leaf")
-        for i, x in enumerate(G[t[0]]): r[i] += t[1] * x
-    need(max(r) <= 0 and max(r[:n]) < 0, "the cell is not proved to be empty")
-
 def group():
     """type permutations (the odd ones reverse the levels) and the exchange of the sides abc|x and uvw|y, as maps of the blocks"""
     res = []
@@ -247,7 +239,6 @@ def check_part(recs, root, top, K=50):
         if "h" in r and set(r) == {"p", "h"}:
             h = r["h"]; need(type(h) is list and len(h) == V and all(type(x) is int for x in h), "bad split")
             stack.append((p + "0", G + [h])); stack.append((p + "1", G + [[-x for x in h]]))
-        elif "e" in r: check_empty(G, r); leaves += 1
         else: check_leaf(G, r, K); leaves += 1
     need(seen == len(node), "unreachable cells"); return start, leaves
 def read_top(d):

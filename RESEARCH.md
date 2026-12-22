@@ -178,7 +178,7 @@ Qué comprobó con programas propios y aritmética exacta, sin encontrar violaci
 | # | Objeción | Gravedad | Respuesta |
 |---|---|---|---|
 | 1 | Faltaban 10 partes, y hay palabras reales con pesos que caen en esas zonas | **BRECHA**, esperada en ese momento | Ver el estado en §9 |
-| 2 | El formato no describía las hojas vacías | **BRECHA de documentación** | Ver §9 y `stageB/vega/README.md` |
+| 2 | El formato no describía las hojas vacías (W3), y nada las probaba | **BRECHA de documentación** | Se quitó ese caso del texto y del programa: ninguna hoja lo usa. Un archivo que lo use ahora se rechaza |
 | 3 | Los cuadrados admitían listas vacías en lugar de ceros. No encontró cómo aprovecharlo | cosmética | Corregido: todo coeficiente debe ser entero. Prueba nueva `square` en el autotest |
 | 4 | Si el sistema mata un proceso, el programa quedaba esperando | cosmética | Corregido: responde REJECT |
 | 5 a 8 | Mensajes de error, nombres de archivo sin controlar, `--jobs` | cosméticas | Corregidos |
