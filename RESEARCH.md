@@ -2,9 +2,9 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos (2026-12-22, tarde):** Etapa B autorizada y en curso. Resultado principal: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices tiene una mitad rala** (parcial del #128; contiene los grafos de Vega de índice 2). La demostración está en `DRAFT_PROOF.md`; la parte computada son certificados exactos en `stageB/certificates/`, uno por "núcleo".
-- **Avance de los certificados:** ver §6. El comando `bash verify.sh` dice si falta alguno.
-- **Próximo paso:** ver §7.
+- **Dónde estamos (2026-12-22, noche):** Etapa B en cierre. Resultado: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch (16 vértices), tiene una mitad rala.** Es un parcial del #128. Contiene los grafos de Vega de índice 2 sin condición de grado. Corolario [CONDICIONAL] a un teorema publicado: vale para todo grafo homomorfo a un grafo sin triángulos y sin menor K₅, en particular plano.
+- **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en unos 3 a 5 minutos en 4 núcleos.
+- **En curso, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices). Ver §7.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 
 ## 1. Marco común (definiciones y lemas base)
@@ -53,6 +53,8 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 
 - *(Etapa B)* **Prototipo en Python (`stageB/src/bb_proto.py`).** Resolver cada celda con un solucionador cónico de punto interior y pasarlo a exacto no sirve: las soluciones quedan en el interior de la cara óptima y no se pueden redondear en las celdas ajustadas. Se reemplazó por un símplex propio en C++, cuyas soluciones son básicas y se reconstruyen exactas.
 - *(Etapa B)* **Dual símplex para quitar la perturbación.** En celdas muy degeneradas cicla, y la búsqueda dividía la misma celda para siempre (profundidad ~600). Solución: volver a resolver con otra perturbación (`tighten` en `cellsearch.cpp`) y, si falla el paso a exacto, resolver el LP con HiGHS y reconstruir desde el soporte (`fallback` en `exactify.py`).
+- *(Etapa B)* **Elegir el corte por "strong branching" sin control.** Baja mucho la cantidad de hojas (de 601 a 183 en un caso), pero tres veces la búsqueda entró en un descenso infinito: repetía el mismo corte geométrico en la misma celda (profundidad > 5000), incluida Υ₂. Causas: aceptaba cortes que ya estaban en la celda, y la base numérica heredada se degradaba (la misma celda, desde una base limpia, cerraba en 0,2 s). Solución: rechazar cortes ya presentes, exigir que el corte geométrico parta de verdad la celda y reiniciar desde una base limpia antes de cortar.
+- *(Etapa B)* **Límite de 2 horas por tarea del entorno.** La corrida principal se cortó a mitad de camino. `stageB/src/resume.py` reconstruye las celdas abiertas desde la salida parcial y `split_run.sh` sigue desde ahí.
 - *(Etapa B)* **Reducir el índice i de un grafo de Vega "colapsando" clases consecutivas del borde.** La idea era fundir r_j con r_{j+1} sin bajar β. [NUMÉRICO] En grafos de Andrásfai con α ≤ 2/5, falla en el 84 % de los pesos al azar con índice 3, en el 9 % con índice 4 y en 0 de 60 con índice 5. Con índice 3 y 4 es falso; para índice grande no hay prueba. Aunque valiera desde i = 5, el caso base sería Υ₄ (19 vértices), fuera de alcance.
 - *(Etapa B)* **Acotar el índice con las condiciones de primer orden (KKT) en un maximizador.** El argumento pide una masa media ā > 0.2533, y en C5 ā = 0.2. No alcanza.
 - *(Etapa B)* **Extender el promedio de intervalos de BMRS (arXiv:1609.05712, §3) a Vega.** Para un borde de masa ρ y grado medio d̄ el promedio da mitades de intervalo de costo ≤ ½(h − (ρ−d̄)/2)², ajustado solo si las 8 clases externas pesan 0. Con masa externa ε la cota pasa a ser del orden de 1/50 + ε/10, y hay que recuperar esa pérdida metiendo clases externas en la mitad. No encontré una combinación que lo haga para todos los pesos. Queda abierto.
@@ -75,14 +77,32 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 | Si un conjunto independiente pesa ≥ 2/5, hay mitad rala (Lema 4; argumento de Razborov, reescrito completo) | [DEMOSTRADO] | `DRAFT_PROOF.md` §6 |
 | Hay exactamente 41 núcleos con 3 a 13 vértices (1, 0, 0, 1, 1, 2, 4, 8, 24 para k = 5..13) | [CERTIFICADO] | `stageB/enumerate_cores.py`; dos generadores independientes (geng y el nuestro) dan el mismo conjunto |
 | β ≤ 1/50 en todos los núcleos con ≤ 12 vértices (17) | [CERTIFICADO] | `stageB/verify_all.py 12` |
-| β ≤ 1/50 en los 24 núcleos con 13 vértices | @@K13@@ | `stageB/verify_all.py 13` |
+| β ≤ 1/50 en los 24 núcleos con 13 vértices, incluido Υ₂ | [CERTIFICADO] | `stageB/verify_all.py 13` |
+| β ≤ 1/50 en el grafo de Clebsch, con pesos arbitrarios | [CERTIFICADO] | `stageB/verify_all.py 13`, archivo `k16_clebsch.jsonl.xz` |
+| Teorema 1 y Corolario 2 (Vega de índice 2) | [DEMOSTRADO], dadas las filas certificadas | `DRAFT_PROOF.md` §§1, 9 |
+| Corolario 3 (homomorfos a grafos sin triángulos y sin menor K₅) | [CONDICIONAL] a Naserasr–Nigussie–Škrekovski 2009, Teorema 16 | `DRAFT_PROOF.md` §1 |
 | En los 36 núcleos de 11 a 13 vértices el máximo hallado es 0.0200000, en C5, en Petersen o en combinaciones de C5 | [NUMÉRICO] | `stageB/results/explore_n*.txt` |
 
 **Qué es conocido y qué no:** C5, Γ₃, Γ₄ (Bedenknecht–Mota–Reiher–Schacht) y Petersen (Razborov, corolario 3.7; Italiano, 21 dic 2026) ya se conocían. Los otros 37 núcleos no los encontramos en ninguna fuente (`PROBLEM.md` §6 bis).
 
 ## 7. Qué sigue
 
-1. Terminar los certificados de 13 vértices y correr `bash verify.sh` desde un clon limpio.
-2. Responder las objeciones de la revisión adversarial (§8).
-3. Más allá: Υ₃ (16 vértices). El mismo método debería alcanzar, con la búsqueda dividida en subárboles; estimación: de varias horas a un día de CPU en 4 núcleos y certificados de cientos de MB.
-4. Para todo índice i hace falta una idea nueva (ver Cementerio).
+1. **Υ₃** (Vega de índice 3, 16 vértices, `named_graphs.vega(3)`). Cubriría todo el índice 3, porque las otras tres variantes son subgrafos. La búsqueda está dividida en 400 subárboles. Para seguir: compilar `cellsearch.cpp` (§5) y correr `stageB/src/split_run.sh <cellsearch> 'OhdL?m`gQTAc?G?FhQogs' <carpeta> 400 4 <salida.xz>`; es reanudable. Si termina: copiar el archivo a `stageB/certificates/`, agregar `("Vega 3", vega(3))` a `NAMED` en `stageB/named_graphs.py` y ampliar el Teorema 1.
+2. Los 91 núcleos de 14 vértices: mismo método; costo sin medir, seguramente bastante mayor que el de los 24 de 13.
+3. Para todo índice i hace falta una idea nueva (ver Cementerio).
+4. Formalizar en Lean los Lemas 1 a 6 y el verificador. Hoy no hay nada en Lean.
+
+## 8. Revisión adversarial y respuestas
+
+### Primera ronda (subagente independiente, con el enunciado, la demostración y muestras de certificados)
+
+No encontró errores en los Lemas 1 a 6. Objeciones:
+
+| # | Objeción | Gravedad | Respuesta |
+|---|---|---|---|
+| 1 | `verify_cells.py` comparaba las formas raíz con `==`. En Python 1.0 == 1, así que entraban números de punto flotante, y con multiplicadores enormes el redondeo permitía certificados falsos. El revisor fabricó 17 que se aceptaban | **AGUJERO REAL** | Corregido (commit `431936b`): el programa rechaza todo lo que no sea entero, texto, lista o registro con la forma esperada. Un certificado falso quedó en `stageB/forged/` como prueba permanente. Todos los certificados se verificaron de nuevo con la versión corregida: 42 de 42 aceptados. Ninguno contenía flotantes |
+| 2 | Datos con formas raras (booleanos, listas en lugar de texto, relleno de graph6, conjuntos T negativos) podían pasar o hacer caer el programa sin decir REJECT | cosmética | Corregido: control estricto de tipos, y cualquier excepción es REJECT |
+| 3 | El texto pedía c_ab con a ≤ b y el programa acepta cualquier orden y repetidos; el texto decía que la concordancia con OEIS "no se usa", pero el programa la exige | cosmética | Texto corregido. Los productos son no negativos en cualquier orden, y la exigencia de OEIS solo puede detener el programa |
+| 4 | Rechazar el certificado con 1/51 solo muestra que ese archivo no prueba 1/51 | cosmética | De acuerdo. Es una prueba del verificador, no una afirmación matemática |
+
+El revisor escribió su propio verificador, con otro método. Quedó en el repo como `stageB/second_verifier.py` (opcional, necesita `networkx`).

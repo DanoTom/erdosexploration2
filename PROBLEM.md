@@ -92,7 +92,17 @@ Resultado buscado: *todo grafo homomorfo a un grafo sin triángulos con a lo sum
 | Zenodo | 5 consultas | nada pertinente |
 | Palomar | su buscador no respondió (404) en esta ronda | **no revisado** hoy; en la Etapa A solo tenía cotas |
 
-**Consecuencias para lo que reclamamos.** No es nuestro: C5 y los grafos de Andrásfai (Bedenknecht–Mota–Reiher–Schacht), y Petersen (sale directo del corolario 3.7 de Razborov; Italiano lo escribió el 21 dic). Lo que no encontramos en ningún lado: los otros 37 núcleos de hasta 13 vértices, incluidos los tres grafos de Vega de índice 2, sin condición de grado.
+**Tercera ronda, por el agregado de Clebsch y del corolario sobre grafos sin menor K₅** (misma fecha):
+
+| Fuente | Qué miré | Resultado |
+|---|---|---|
+| Búsqueda web | "sparse half" con Clebsch, homomorfismos y blow-ups; con grafos planos | Clebsch aparece solo con pesos **uniformes** (valor 1/64 en `cormundus` y `lluiseriksson`; Razborov prueba la conjetura para los fuertemente regulares, sin pesos). Nada con pesos arbitrarios, ni sobre blow-ups de grafos planos |
+| Descargas anteriores (12 repositorios y fichas) | búsqueda de "Clebsch" | igual: pesos uniformes, o algunos pesos sueltos como prueba de programas |
+| GitHub `chy4pro/erdos-128-sparse-halves` | apareció recién en esta búsqueda | **NO REVISADO**: el entorno no me permitió abrirlo |
+| Tesis de C. Bispo (USP, 2024), "Metades esparsas em grafos livres de triângulos" | búsqueda web | **NO REVISADA**: no la encontré. Sus autores dejan abierta la pregunta de Vega en el artículo de diciembre de 2026, que es posterior |
+| Guenin, "Packing T-joins and edge colouring in planar graphs" | página del autor | **NO REVISADO**: no se pudo descargar. Por eso el Corolario 3 va como [CONDICIONAL] |
+
+**Consecuencias para lo que reclamamos.** No es nuestro: C5 y los grafos de Andrásfai (Bedenknecht–Mota–Reiher–Schacht), y Petersen (sale directo del corolario 3.7 de Razborov; Italiano lo escribió el 21 dic). Lo que no encontramos en ningún lado: los otros 37 núcleos de hasta 13 vértices, incluidos los grafos de Vega de índice 2, sin condición de grado; y Clebsch con pesos arbitrarios.
 
 ## 7. Comparación con los otros candidatos (A2)
 

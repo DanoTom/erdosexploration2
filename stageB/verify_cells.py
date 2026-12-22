@@ -194,7 +194,7 @@ def selftest(fn):
             except Exception as e: print("  %-10s crashed instead of a clean rejection: %r" % (name, e)); allok = False
     # a forged file made by the adversarial review; an earlier version of this program accepted it (floats in the root forms)
     fake = os.path.join(os.path.dirname(os.path.abspath(__file__)), "forged", "forged_c5_floats.jsonl.xz")
-    good_, msg = job(fake); print("  forged C5 file:", msg.replace(fake, "").strip()); allok &= not good_
+    good_, msg = job(fake); print("  forged C5 file:", msg.replace(fake, "").strip()); allok &= not good_ and "floating-point" in msg   # a missing or unreadable file does not count
     return allok
 
 if __name__ == "__main__":

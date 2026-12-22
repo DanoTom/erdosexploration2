@@ -9,10 +9,11 @@ The working notes (`PROBLEM.md`, `RESEARCH.md`) are in Spanish.
 
 **Status (2026-12-22):** partial result, waiting for an independent audit. The open problem itself is **not** solved.
 
-> **Theorem.** Let F be a triangle-free graph with at most 13 vertices. Every graph on n vertices that is homomorphic to F
-> has ⌊n/2⌋ vertices spanning at most n²/50 edges.
+> **Theorem.** Let F be a triangle-free graph with at most 13 vertices, or the Clebsch graph (16 vertices). Every graph on n ≥ 1
+> vertices that is homomorphic to F has ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
-This includes the Vega graphs of index 2, without any degree condition. The statement, its relation to the problem, the proof and
+This includes the Vega graphs of index 2, without any degree condition. A corollary, conditional on a published theorem, covers
+every graph homomorphic to a triangle-free graph without a K₅-minor. The statement, its relation to the problem, the proof and
 the table of claims are in [`DRAFT_PROOF.md`](DRAFT_PROOF.md). The proof is computer-assisted.
 
 ## Verify everything
@@ -24,8 +25,8 @@ bash verify.sh
 ```
 
 It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, ten tampered copies and a forged file, enumerates all
-cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them. The last line must be
-`EVERYTHING VERIFIED`.
+cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them and for the Clebsch graph. The last
+line must be `EVERYTHING VERIFIED`. It takes about 3 minutes on 4 idle cores. The clone is about 140 MB.
 
 ## The problem
 
@@ -47,7 +48,9 @@ See `PROBLEM.md` for the exact statements, the state of the art, the collision s
 | `selection/scan_activity.py`, `selection/activity_snapshot_2026-12-22.tsv` | Activity snapshot of the 533 problems (forum claims, tracker submissions, LLM-attempt tracker) |
 | `DRAFT_PROOF.md` | The result, its complete proof, table of claims, limitations |
 | `verify.sh` | Single command that re-checks everything the proof relies on |
-| `stageB/verify_cells.py`, `verify_all.py`, `enumerate_cores.py`, `check_razborov_algebra.py` | Independent checkers (standard library, exact arithmetic) |
+| `stageB/verify_cells.py`, `verify_all.py`, `enumerate_cores.py`, `named_graphs.py`, `check_razborov_algebra.py` | Independent checkers (standard library, exact arithmetic) |
+| `stageB/second_verifier.py` | Optional second verifier, written from scratch by a separate reviewer (needs `networkx`) |
+| `stageB/forged/` | A false certificate that must be rejected |
 | `stageB/certificates/`, `stageB/CERTIFICATE_FORMAT.md` | One exact certificate per core, and the file format |
 | `stageB/src/`, `stageB/count_mtf.py`, `stageB/results/` | Untrusted search programs, an extra cross-check of the core lists, logs |
 | `pilot/` | Pilot reproducing known results: exhaustive check n ≤ 13 and exact weighted values |
