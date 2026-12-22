@@ -58,7 +58,7 @@ struct SmallLP{ // returns max; +inf never (w>=0 included); infeasible -> -inf
 };
 
 struct Col{ int type; int a,b; vector<int> l; }; // type 0: t ; 1: product g_a g_b ; 2: strategy (a=T,b=p) ; 3: square l
-struct Cell{ vector<Form> G; vector<Col> bas; vector<double> Bi; V x; int depth; vector<pair<int,int>> strats; vector<vector<int>> sq; string path; };
+struct Cell{ bool fresh=false; vector<Form> G; vector<Col> bas; vector<double> Bi; V x; int depth; vector<pair<int,int>> strats; vector<vector<int>> sq; string path; };
 
 static void colvec(const Cell&C,const Col&c,V&v){
   v.assign(R,0.0);
@@ -176,7 +176,7 @@ static void initbasis(Cell&C){ // t, uniform half, monomial slacks except one ed
   for(int i=0;i<k;i++)for(int j=i;j<k;j++)if(!(i==eu&&j==ev)){Col c;c.type=1;c.a=i;c.b=j;C.bas.push_back(c);} refactor(C);
 }
 // Try to get a basis that is feasible for the unperturbed right-hand side and has t<=1/50.
-static long nresolve=0;
+static long nresolve=0,nfresh=0;
 static bool tighten(const Cell&C,Cell&K){
   K=C; if(repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12) return true;
   V save=pertb; double saveT=TARGET; TARGET=-1; bool ok=false; uniform_real_distribution<double>U(0.1,1);
@@ -285,6 +285,7 @@ int main(int argc,char**argv){
       double gap=tcur-TARGET;
       int stale=0;
       for(auto&x:hc){ if(++stale>SBLOOK)break; double d0=(tcur-child(x.z))/gap; if(max(d0,1e-4)<=bestsc)continue; double d1=(tcur-child(neg(x.z)))/gap; double sc=max(d0,1e-4)*max(d1,1e-4); if(sc>bestsc){bestsc=sc;h=x.z;stale=0;} if(bestsc>0.9999)break; } }
+    if(h.empty()&&!C.fresh){ C.fresh=true; initbasis(C); nfresh++; cells--; st.push_back(move(C)); continue; } // first retry from a clean basis: the inherited one may be numerically bad
     if(h.empty()){ // spatial split through the pseudo-mean
       double A[20][20],ev[20],U_[20][20]; for(int i=0;i<k;i++)for(int j=0;j<k;j++)A[i][j]=I.Y[i][j]-I.y[i]*I.y[j]; jacobi(A,ev,U_); vector<int> od(k); for(int i=0;i<k;i++)od[i]=i; sort(od.begin(),od.end(),[&](int a,int b){return ev[a]>ev[b];});
       for(int att=0;att<2*k&&h.empty();att++){ int q=od[att/2]; double sc=0; for(int i=0;i<k;i++)sc=max(sc,fabs(U_[i][q])); vector<long long> u(k); for(int i=0;i<k;i++)u[i]=llround(U_[i][q]/sc*64);
@@ -298,10 +299,10 @@ int main(int argc,char**argv){
     if(out){fprintf(out,"S %s ",C.path.empty()?"-":C.path.c_str());for(int i=0;i<k;i++)fprintf(out,"%s%lld",i?",":"",h[i]);fprintf(out,"\n");}
     // keep only squares in basis
     { vector<vector<int>> keep; for(auto&c:C.bas)if(c.type==3)keep.push_back(c.l); C.sq=keep; }
-    Cell D=C; C.depth++;D.depth++; C.path+="0"; D.path+="1"; C.G.push_back(mk(h)); D.G.push_back(mk(neg(h)));
+    C.fresh=false; Cell D=C; C.depth++;D.depth++; C.path+="0"; D.path+="1"; C.G.push_back(mk(h)); D.G.push_back(mk(neg(h)));
     st.push_back(move(C)); st.push_back(move(D));
   }
   if(out){fprintf(out,"END done=%d cells=%ld leaves=%ld\n",done,cells,leaves);fclose(out);}
-  printf("%s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d open=%zu pivots=%lld repairfail=%ld resolves=%ld time=%.1fs\n",g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,st.size(),pivots,nrep,nresolve,el());
+  printf("%s k=%d forms0=%zu done=%d cells=%ld leaves=%ld tight=%ld empty=%ld splits(valid=%ld spatial=%ld) maxdepth=%d open=%zu pivots=%lld repairfail=%ld resolves=%ld restarts=%ld time=%.1fs\n",g.c_str(),k,r.G.size(),done,cells,leaves,tight,empty,nval,nspa,maxd,st.size(),pivots,nrep,nresolve,nfresh,el());
   return done?0:3;
 }
