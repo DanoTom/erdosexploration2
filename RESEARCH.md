@@ -2,8 +2,8 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos (2026-12-22, noche):** Etapa B en cierre. Resultado: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch (16 vértices), tiene una mitad rala.** Es un parcial del #128. Contiene los grafos de Vega de índice 2 sin condición de grado. Corolario [CONDICIONAL] a un teorema publicado: vale para todo grafo homomorfo a un grafo sin triángulos y sin menor K₅, en particular plano.
-- **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en unos 3 a 5 minutos en 4 núcleos.
+- **Dónde estamos (2026-12-22):** Etapa B terminada, estado `PARCIAL`, a la espera de la auditoría independiente. Resultado: **todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch (16 vértices), tiene una mitad rala.** Es un parcial del #128. Contiene los grafos de Vega de índice 2 sin condición de grado. Corolario [CONDICIONAL] a un teorema publicado: vale para todo grafo homomorfo a un grafo sin triángulos y sin menor K₅, en particular plano.
+- **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en 1,5 a 4 minutos en 4 núcleos. Corrido desde un clon limpio: `EVERYTHING VERIFIED`.
 - **Sin terminar, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices), 137 de 400 subárboles. Ver §7.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 

@@ -26,7 +26,7 @@ bash verify.sh
 
 It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, eleven tampered copies and a forged file, enumerates all
 cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them and for the Clebsch graph. The last
-line must be `EVERYTHING VERIFIED`. It takes about 3 minutes on 4 idle cores. The clone is about 140 MB.
+line must be `EVERYTHING VERIFIED`. It takes about 1.5 minutes on 4 idle cores. The clone downloads about 170 MB.
 
 ## The problem
 

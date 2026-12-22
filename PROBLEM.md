@@ -1,6 +1,6 @@
 # PROBLEM.md — Problema de Erdős #128 (mitades ralas en grafos sin triángulos)
 
-Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. Etapa B en curso (ver `RESEARCH.md`). La búsqueda de colisiones se repitió para el resultado exacto de la Etapa B: ver §6 bis.
+Fecha de esta ficha: 2026-12-22. Etapa A (selección) terminada. Etapa B terminada con resultado PARCIAL, a la espera de auditoría (ver `RESEARCH.md`). La búsqueda de colisiones se repitió para el resultado exacto de la Etapa B: ver §6 bis.
 
 ## 1. Identificación y enlaces
 
