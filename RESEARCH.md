@@ -60,6 +60,9 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 - *(Etapa B)* **Acotar el índice con las condiciones de primer orden (KKT) en un maximizador.** El argumento pide una masa media ā > 0.2533, y en C5 ā = 0.2. No alcanza.
 - *(Etapa B)* **Extender el promedio de intervalos de BMRS (arXiv:1609.05712, §3) a Vega.** Para un borde de masa ρ y grado medio d̄ el promedio da mitades de intervalo de costo ≤ ½(h − (ρ−d̄)/2)², ajustado solo si las 8 clases externas pesan 0. Con masa externa ε la cota pasa a ser del orden de 1/50 + ε/10, y hay que recuperar esa pérdida metiendo clases externas en la mitad. No encontré una combinación que lo haga para todos los pesos. Queda abierto.
 
+- *(Etapa B, Vega general)* **El problema finito con pesos de aristas e y cocientes fijos (primera formulación de la §9).** Guardaba, por cada par de bloques con adyacencia parcial, el peso total e de sus aristas. El costo de tomar un bloque a medias se acotaba con cuatro cuentas posibles, y la desigualdad de ternas llevaba cocientes elegidos de una grilla. Cerró 257 de 263 subproblemas y se trabó en los otros 6, todos pegados al pentágono parejo. Por qué: ahí el margen real es de segundo orden en la distancia, y esas cotas pierden justo términos de segundo orden. El problema finito así planteado es **falso** por unos 10⁻⁶ cerca de ese punto. Grillas más finas y cortes por el vértice lo achican, pero no lo arreglan. Qué lo arregló: usar como variables los **grados promedio** z (en las dos direcciones). Los costos pasan a ser exactos, las 54 desigualdades pasan a ser lineales y la de ternas ya no lleva cocientes. Una zona que quedaba partida en 261 pedazos sin cerrar se cerró con 2 hojas.
+- *(Etapa B, Vega general)* **Volver a resolver desde cero cada celda sin corte directo.** Con 352 filas tarda minutos por celda y casi nunca cambia el resultado. Ahora solo se hace si tampoco hay corte geométrico.
+
 - *(2026-12-22, piloto)* **La búsqueda local al azar no sirve para estimar el máximo de β.** En C5 llegó a 0.019875 (el máximo es 1/50), y en Υ₂ dio 0.0168, cuando sabemos que el máximo es ≥ 1/50 porque Υ₂ contiene un C5 inducido. Por qué falla: el máximo está en una cara del símplex (peso 0 en 8 de los 13 vértices), y una búsqueda que arranca adentro no llega. Qué cambiar: sembrar en las caras, a partir de subestructuras.
 
 ## 5. Datos y reproducibilidad
@@ -111,20 +114,21 @@ Si h ≤ ḡ, algún p tiene g(p) ≥ h y el arco que empieza ahí cuesta 0. Si 
 
 *Uso.* Sea O un conjunto independiente sin vecinos en S, y s la masa total del grafo. Se toma O completo más un arco de S de longitud h = s/2 − w(O), y el costo no cambia. Si 0 ≤ h ≤ m y m(3s/10 − w(O)) ≤ ∫g, entonces h − ḡ ≤ s/5 y el costo es a lo sumo s²/50. Esta condición es cuadrática en los pesos. Generaliza el promedio de intervalos de BMRS (arXiv:1609.05712, §3). No busqué todavía antecedentes del lema en esta forma.
 
-### 9.3 Reducción a un problema finito [DEMOSTRADO, falta redactarla en el borrador]
+### 9.3 Reducción a un problema finito [DEMOSTRADO]
+Está completa en `DRAFT_PROOF.md` §10 (Lemas 8 a 16). En pocas líneas:
 1. Se corta la palabra donde el interior acumula la mitad de su masa (si hace falta se parte un vértice en dos gemelos, lo que no cambia β). Quedan 14 bloques: 8 exteriores y, para cada tipo, la parte temprana (0) y la tardía (1).
-2. Entre bloques de partes distintas la adyacencia es completa o nula. Dentro de cada parte, entre los tipos k y k+1, es parcial: se mide con e = Σ w_x w_y sobre las aristas. Son 6 números e.
-3. Si algún conjunto independiente pesa más de 2s/5 ya está (Lema 4 del borrador). Si no, promediando esa cota sobre los puntos de cada bloque salen 54 desigualdades cuadráticas. Se suman e ≤ producto de masas, Mantel en cada parte y la desigualdad de ternas: de tres puntos de tipos distintos, algún par no es adyacente.
-4. Falta ver que, para todas las masas y todos los e que cumplen eso, alguna de estas mitades cuesta a lo sumo s²/50: bloques completos más una fracción de otro bloque, o un arco del lema 9.2.
+2. Entre bloques de partes distintas la adyacencia es completa o nula. Dentro de cada parte, entre los tipos k y k+1, es parcial: se mide con dos **grados promedio**, uno en cada dirección. Son 12 números. Con las 14 masas, 26.
+3. Si algún conjunto independiente pesa al menos 2s/5 ya está (Lema 4 del borrador). Si no, promediando esa cota sobre los puntos de cada bloque salen 54 desigualdades lineales. Se suman z ≤ masa, Mantel en cada parte, la igualdad masa × grado promedio en las dos direcciones y la relación de ternas 2AB − e(A,B) − A·z(D→B) − B·z(D→A) ≥ 0.
+4. Para todos los valores de los 26 números que cumplen eso, alguna de estas mitades cuesta a lo sumo s²/50: bloques completos más una fracción de otro bloque, o un arco del lema 9.2. Esto es lo que certifica la computadora.
 
 ### 9.4 Evidencia y camino recorrido
-- [NUMÉRICO] Con R, T, U sin partir, las estrategias no alcanzan (exceso 0,0052 con pesos reales). Con un corte por nivel el adversario no pasa de 0 en unas 600 corridas (`stageB/vega/src/explore/`).
+- [NUMÉRICO] Con los tres tipos sin partir, las estrategias no alcanzan (exceso 0,0052 con pesos reales). Con un corte por nivel el adversario no pasa de 0 en unas 600 corridas (`stageB/vega/src/explore/`).
 - [NUMÉRICO] Cortar en la mitad de la masa o en el nivel del arco independiente más pesado funcionan igual; sin regla para el corte, no.
-- Sin la desigualdad de ternas el problema finito es falso por muy poco (exceso 3·10⁻⁵). Con ella hay margen 0,0005 en el mismo punto.
-- `python3 stageB/vega/semantic_test.py` compara las fórmulas del verificador con configuraciones reales, en racionales exactos.
+- La primera formulación, con pesos de aristas, no alcanza cerca del pentágono parejo: ver el Cementerio (§4).
+- `python3 stageB/vega/semantic_test.py` compara las fórmulas del verificador con palabras reales con pesos, en racionales exactos.
 
-### 9.5 Cómo seguir
-Compilar `stageB/vega/src/vegasearch.cpp`; generar el modelo con `python3 stageB/vega/src/model.py 2 half 2`; partir el árbol con el argumento 9 (`bfs:128:celdas.txt`) y correr cada celda con `sample2.sh`. Después, `exactify_vega.py` por celda, `mktop.py` y `verify_vega.py`.
+### 9.5 Cómo se encontró el certificado y cómo rehacerlo
+`stageB/vega/README.md` tiene el formato y los pasos. Hay dos motores: `src/vegasearch.cpp` (formulación con pesos de aristas, rápido, cerró casi todo) y `src/vegalift.cpp` (grados promedio, más lento, necesario cerca del pentágono parejo). `src/translate.py` pasa los certificados del primero al formato del segundo de manera exacta. Nada de `src/` es confiable ni hace falta que lo sea: decide `verify_vega.py`.
 
 ## 8. Revisión adversarial y respuestas
 

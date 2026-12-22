@@ -84,10 +84,13 @@ class Ex:
         seen=set()
         for r in rows:
             if r[0] in 'soq' and repr(r[:3]) not in seen: seen.add(repr(r[:3])); tag.append(r)
-        cols=[s.col(G,r) for r in tag]; A=np.array(cols,float).T; nrm=np.abs(A).max(0); nrm[nrm==0]=1; A=A/nrm
-        e=np.array([4/n if t[0] in 'so' else 0. for t,n in zip(tag,nrm)]); rng=np.random.default_rng(1); rhs=np.array(s.sq,float)
-        for att in range(6):
-            r=linprog(rng.random(len(cols)),A_ub=A,b_ub=rhs,A_eq=e[None,:],b_eq=[1.0],bounds=[(0,None)]*len(cols),method="highs-ds",options=dict(primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10))
+        cols=[s.col(G,r) for r in tag]; fn=[sum(v*v for v in g)**.5 for g in G]    # scale every form to norm 1
+        nrm=np.array([50*fn[r[1]]*fn[r[2]] if r[0]=='c' else 51200. if r[0]=='q' else 50. if r[0]=='h' else 200. for r in tag]); A=np.array(cols,float).T/nrm
+        e=np.array([1. if t[0] in 'so' else 0. for t in tag]); rhs=np.array(s.sq,float)/50
+        for att in range(8):
+            rng=np.random.default_rng(att//2)
+            r=linprog(rng.random(len(cols)),A_ub=A,b_ub=rhs,A_eq=e[None,:],b_eq=[1.0],bounds=(0,None),method="highs-ds",options=dict(primal_feasibility_tolerance=[1e-10,1e-9][att%2],dual_feasibility_tolerance=1e-9,time_limit=60))
+            if r.status==4 or r.status==1: continue
             if r.status!=0: raise ValueError("fallback LP status %d"%r.status)
             S=[j for j,v in enumerate(r.x) if v>1e-9]; T=[i for i in range(s.N) if r.slack[i]<1e-10]
             M=[[cols[j][i] for j in S]+[s.sq[i]] for i in T]+[[4 if tag[j][0] in 'so' else 0 for j in S]+[1]]
@@ -170,7 +173,7 @@ def main():
             try: dump({"p":p,"e":E.empty(forms(p))})
             except ValueError as e: bad+=1; print("FAIL empty",p,e)
             continue
-        if l[0] not in "LT": raise SystemExit("unparsed "+l[:80])
+        if l[0] not in "LTX": raise SystemExit("unparsed "+l[:80])
         tag,p=l.split()[:2]; rows=[]
         while lines[i]!="e":
             z=lines[i].split(); i+=1
@@ -186,7 +189,7 @@ def main():
             for D0 in (4*10**3,4*10**4,4*10**5,4*10**6,4*10**8,4*10**10):
                 try: c=E.leaf(G,rows,'round',D0); break
                 except (ValueError,ZeroDivisionError) as e: err.append(str(e))
-        if c is None:
+        if c is None and tag!="X":
             try: c=E.leaf(G,rows,'exact')
             except (ValueError,ZeroDivisionError) as e: err.append(str(e))
         if c is None:
