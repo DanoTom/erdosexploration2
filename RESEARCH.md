@@ -93,6 +93,39 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 3. Para todo índice i: en curso, §9.
 4. Formalizar en Lean los Lemas 1 a 6 y el verificador. Hoy no hay nada en Lean.
 
+## 9. Vega para todo índice (en curso)
+
+**Meta.** Todo grafo homomorfo a un grafo de Vega Υ_i, para cualquier i, tiene una mitad rala. Es la pregunta de BMM §6, sin condición de grado. Al 22 de diciembre Left to Solve la tiene abierta para i ≥ 3.
+
+**Estado.** La reducción a un problema finito está probada abajo. El problema finito se está certificando por computadora. **Hasta que `stageB/vega/verify_vega.py` acepte un certificado completo, no hay teorema.**
+
+### 9.1 Los grafos de Vega como palabras
+Los vértices interiores de Υ_i forman una palabra r t u r t u … Con los tipos r, t, u numerados 0, 1, 2 (módulo 3), dos letras x antes que y son adyacentes si y solo si tipo(y) = tipo(x) + 1. Hay ocho vértices exteriores: a, b, c, u, v, w, x, y. Los tipos 0, 1, 2 se unen a {a,u}, {b,v}, {c,w}. Entre exteriores: x–y; x con a, b, c; y con u, v, w; y a–v, a–w, b–u, b–w, c–u, c–v. Trabajamos con **cualquier palabra finita** con pesos: así el índice desaparece.
+
+### 9.2 Lema del orden circular [DEMOSTRADO]
+Sea S un conjunto de vértices de masa total m > 0, puesto en un orden circular: cada vértice v ocupa un arco de longitud w_v en un círculo de longitud m. Para un punto p, sea g(p) ≤ m la mayor longitud tal que los vértices tocados por [p, p+g(p)) son dos a dos no adyacentes. Sea ḡ el promedio de g. Entonces, para 0 ≤ h ≤ m, hay un arco de longitud h cuyo costo es a lo sumo ½·max(0, h − ḡ)².
+
+*Prueba.* Sea G(p) = p + g(p); es no decreciente, porque un tramo final de un arco independiente es independiente. Un arco [x, x+h] define f_v = longitud de su intersección con el arco de v, y f es factible porque h ≤ m. Si y < z están en el arco y sus vértices son adyacentes, entonces z ≥ G(y). Por eso el costo c(x) es a lo sumo ∫ max(0, x+h−G(y)) dy sobre [x, x+h].
+Como G es no decreciente, el integrando es positivo solo en un tramo inicial [x, x+V], con 0 ≤ V ≤ h. Queda c(x) ≤ hV − V²/2 − ∫_x^{x+V} g.
+Si h ≤ ḡ, algún p tiene g(p) ≥ h y el arco que empieza ahí cuesta 0. Si h > ḡ, definimos x_{j+1} = x_j + V(x_j) y sumamos N pasos. Con L = ΣV_j valen ΣV_j² ≥ L²/N y ∫ g ≥ (L/m − 1)·m·ḡ = (L − m)ḡ sobre el tramo recorrido. Entonces Σ c(x_j) ≤ (h − ḡ)L − L²/(2N) + mḡ ≤ N(h − ḡ)²/2 + mḡ. Algún arco cuesta a lo sumo ½(h − ḡ)² + mḡ/N. Como c es continua en un círculo compacto, su mínimo es a lo sumo ½(h − ḡ)². ∎
+
+*Uso.* Sea O un conjunto independiente sin vecinos en S, y s la masa total del grafo. Se toma O completo más un arco de S de longitud h = s/2 − w(O), y el costo no cambia. Si 0 ≤ h ≤ m y m(3s/10 − w(O)) ≤ ∫g, entonces h − ḡ ≤ s/5 y el costo es a lo sumo s²/50. Esta condición es cuadrática en los pesos. Generaliza el promedio de intervalos de BMRS (arXiv:1609.05712, §3). No busqué todavía antecedentes del lema en esta forma.
+
+### 9.3 Reducción a un problema finito [DEMOSTRADO, falta redactarla en el borrador]
+1. Se corta la palabra donde el interior acumula la mitad de su masa (si hace falta se parte un vértice en dos gemelos, lo que no cambia β). Quedan 14 bloques: 8 exteriores y, para cada tipo, la parte temprana (0) y la tardía (1).
+2. Entre bloques de partes distintas la adyacencia es completa o nula. Dentro de cada parte, entre los tipos k y k+1, es parcial: se mide con e = Σ w_x w_y sobre las aristas. Son 6 números e.
+3. Si algún conjunto independiente pesa más de 2s/5 ya está (Lema 4 del borrador). Si no, promediando esa cota sobre los puntos de cada bloque salen 54 desigualdades cuadráticas. Se suman e ≤ producto de masas, Mantel en cada parte y la desigualdad de ternas: de tres puntos de tipos distintos, algún par no es adyacente.
+4. Falta ver que, para todas las masas y todos los e que cumplen eso, alguna de estas mitades cuesta a lo sumo s²/50: bloques completos más una fracción de otro bloque, o un arco del lema 9.2.
+
+### 9.4 Evidencia y camino recorrido
+- [NUMÉRICO] Con R, T, U sin partir, las estrategias no alcanzan (exceso 0,0052 con pesos reales). Con un corte por nivel el adversario no pasa de 0 en unas 600 corridas (`stageB/vega/src/explore/`).
+- [NUMÉRICO] Cortar en la mitad de la masa o en el nivel del arco independiente más pesado funcionan igual; sin regla para el corte, no.
+- Sin la desigualdad de ternas el problema finito es falso por muy poco (exceso 3·10⁻⁵). Con ella hay margen 0,0005 en el mismo punto.
+- `python3 stageB/vega/semantic_test.py` compara las fórmulas del verificador con configuraciones reales, en racionales exactos.
+
+### 9.5 Cómo seguir
+Compilar `stageB/vega/src/vegasearch.cpp`; generar el modelo con `python3 stageB/vega/src/model.py 2 half 2`; partir el árbol con el argumento 9 (`bfs:128:celdas.txt`) y correr cada celda con `sample2.sh`. Después, `exactify_vega.py` por celda, `mktop.py` y `verify_vega.py`.
+
 ## 8. Revisión adversarial y respuestas
 
 ### Primera ronda (subagente independiente, con el enunciado, la demostración y muestras de certificados)
