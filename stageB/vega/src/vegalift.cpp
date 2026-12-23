@@ -328,14 +328,14 @@ int main(int argc,char**argv){
     map<int,double> cT; map<int,double> cU;
     auto over=[&](int T){auto it=cT.find(T);if(it!=cT.end())return it->second;return cT[T]=maxform(C,hT(T));};
     auto under=[&](int U_){auto it=cU.find(U_);if(it!=cU.end())return it->second;return cU[U_]=maxform(C,neg(hT(U_)));};
-    refactor(C); int status=0; YInfo I; int firstT=-1,firstp=-1; vector<Cand> bad; int sqdone=0,nh=0; bool force=false; double tcur=1;
+    refactor(C); int status=0; YInfo I; int firstT=-1,firstp=-1; vector<Cand> bad; int sqdone=0,nh=0,nhs=0; bool force=false; double tcur=1;
     for(int round=0;round<400;round++){
       status=simplex(C,RL); int ti=tpos(C); tcur=C.x[ti];
       if(status==1||status==2) break;
       double t0x=C.Bi[ti*R+N]; if(verb>1&&t0x<B0+1e-7) printf("near-tight t0-1/50=%.3g tpert=%.3g round=%d status=%d\n",t0x-B0,tcur-B0,round,status);
-      bool hiY=false; V yh;
+      bool hiY=false; V yh; static double EXT=getenv("EXT")?atof(getenv("EXT")):1e-12;
       if(t0x<=B0+1e-11||force){ force=false; Cell K=C; if(t0x<=B0+1e-11&&repair(K)&&K.Bi[tpos(K)*R+N]<=B0+1e-12){C=move(K);status=4;break;} nrep++; double th=1;
-        if(hisolve(C,th,yh)){ if(verb>1)printf("  highs t-1/50=%.3g\n",th-B0); if(th<=B0+2e-14){status=5;break;} hiY=true; } }
+        if(hisolve(C,th,yh)){ if(verb>1)printf("  highs t-1/50=%.3g\n",th-B0); if(th<=B0+EXT){status=5;break;} hiY=true; if(++nhs>=4){ getYv(yh.data(),I); status=0; break; } } }   // no exact solution after 4 attempts: split
       if(hiY)getYv(yh.data(),I); else getY(C,ti,I); double teps=fabs(tcur-B0)<1e-6?1e-10:1e-7; rankS(I,tcur-teps,cd,wb); int add=0,chk=0; bad.clear();
       for(auto&c:cd){ if(++chk>3000)break; bool have=false;for(auto&q:C.strats)if(q.first==c.T&&q.second==c.p)have=true; if(have)continue;
         if(over(c.T)<=1e-9&&under(c.T|1<<c.p)<=1e-9){C.strats.push_back({c.T,c.p});if(++add>=8)break;}

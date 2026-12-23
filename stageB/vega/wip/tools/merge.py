@@ -31,5 +31,9 @@ def go(q):
     elif q in K: R.extend(K[q])
     else: miss.append(q)
 go(p)
+if o=='LIST':     # the open nodes with their split history, largest first
+    base=next(l.strip().split(':')[1] for l in open('cells_final.txt') if l.startswith(p+':'))
+    for q in sorted(miss,key=len): print(q+':'+';'.join([base]+[S[q[:j]].split()[2] for j in range(len(p),len(q))]))
+    sys.exit(0)
 if miss: print(p,'missing',len(miss),miss[:5]); sys.exit(1)
 lzma.open(o,'wt').write('\n'.join(head+R+['END done=1'])+'\n'); print(p,'complete',sum(l[:2] in('L ','T ','E ','X ') for l in R),'leaves',sum(l[:2]=='E ' for l in R),'empty')

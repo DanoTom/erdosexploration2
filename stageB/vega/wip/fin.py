@@ -49,6 +49,8 @@ ed('RESEARCH.md',[('## 9. Vega para todo índice (en curso)','## 9. Vega para to
  ('**Estado.** La reducción a un problema finito está probada abajo. El problema finito se está certificando por computadora. **Hasta que `stageB/vega/verify_vega.py` acepte un certificado completo, no hay teorema.**',
   f'**Estado.** Cerrado. La reducción a un problema finito está probada abajo y en el borrador, y `stageB/vega/verify_vega.py` acepta el certificado completo: {L} hojas en {PA} partes.'),
  ('`src/vegasearch.cpp` (formulación con pesos de aristas, rápido, cerró casi todo) y `src/vegalift.cpp` (grados promedio, más lento, necesario cerca del pentágono parejo).',f'`src/vegasearch.cpp` (formulación con pesos de aristas, rápido, cerró {OE} de las {PA} partes) y `src/vegalift.cpp` (grados promedio, más lento, necesario cerca del pentágono parejo; cerró las otras {NE}). Donde el máximo es exactamente 1/50 el paso final lo resuelve HiGHS (`src/hi3.py`), porque el método propio daba vueltas entre soluciones empatadas.')])
+ed('RESEARCH.md',[('No busqué todavía antecedentes del lema en esta forma.','Busqué antecedentes del lema en esta forma y no encontré (`PROBLEM.md` §6 quater).'),
+ ('| **BRECHA**, esperada en ese momento | Ver el estado en §9 |',f'| **BRECHA**, esperada en ese momento | Cerrada: el certificado tiene las {PA} partes y los dos verificadores lo aceptan completo. El revisor no vio esas 10 |')])
 ed('stageB/vega/README.md',[('proof in its Section 10','proof in its Section 10'),
  ('`src/start_cells.txt` has the 263 starting cells.',f'`src/start_cells.txt` has the {PA} starting cells.'),
  ('closed 257 of them.',f'closed {OE} of them.'),

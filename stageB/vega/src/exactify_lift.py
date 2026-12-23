@@ -138,7 +138,35 @@ class Ex:
                 xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in T]).solve(fmpz_mat([[0]]*(len(T)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(J))]; Tset=set(T)
                 if xx[0]<=1 and min(xx[1:])>=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in Tset): s.note="LP1 basis exact %.1fs"%(time.time()-t0); return [tag[pos[j-1]] for j in J[1:]],xx[1:]
                 direct="basis t-1 %.1g min %.1g; "%(float(xx[0]-1),float(min(xx[1:])))
-            except ZeroDivisionError: direct="singular; "
+            except ZeroDivisionError: direct="singular; "; xx=None
+            # iterative refinement: the correction z = S*(x - x*) solves an LP whose costs are the scaled reduced costs
+            JJ=[-1 if j==0 else pos[j-1] for j in J]; TT=list(T); SC=1e6
+            for rf in range(3):
+                if xx is None: break
+                col=lambda j: np.append(-np.array(s.sq,float),0.) if j<0 else np.append(C[:,j],e[j])
+                rc=-(d[:s.N]@C)-d[s.N]*e; rc0=1.+float(d[:s.N]@np.array(s.sq,float)); use=[-1]+sorted(set(j for j in JJ if j>=0)|set(int(j) for j in np.nonzero(rc<1e-4)[0])); iu={j:q for q,j in enumerate(use)}
+                xs=np.zeros(len(use)); 
+                for j,v in zip(JJ,xx): xs[iu[j]]=float(v)/50 if j<0 else float(v*Fr(1,50))*nr[j]
+                XC=[(v,[-q for q in s.sq] if j<0 else s.col(G,tag[j])) for j,v in zip(JJ,xx) if v]; TS=set(TT); sl=np.array([0. if i in TS else float(-sum(v*cv[i] for v,cv in XC if cv[i]))/50 for i in range(s.N)])
+                M=csc_matrix(np.hstack([np.array([col(j) for j in use]).T,np.vstack([np.eye(s.N),np.zeros(s.N)])])); nu=len(use); n2=nu+s.N
+                p=highspy.HighsLp(); p.num_col_=n2; p.num_row_=s.N+1; p.col_cost_=np.concatenate([[SC*rc0],SC*rc[use[1:]],-SC*d[:s.N]]); lo=np.concatenate([-SC*xs,np.zeros(s.N)]); lo[0]=-inf; p.col_lower_=lo; p.col_upper_=np.full(n2,inf); rhs=np.append(SC*sl,0.); p.row_lower_=rhs; p.row_upper_=rhs
+                p.a_matrix_.format_=highspy.MatrixFormat.kColwise; p.a_matrix_.start_=M.indptr; p.a_matrix_.index_=M.indices; p.a_matrix_.value_=M.data
+                h2=highspy.Highs()
+                for o_,v_ in dict(output_flag=False,threads=1,presolve="off",solver="simplex",simplex_strategy=4,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=30.).items(): h2.setOptionValue(o_,v_)
+                h2.passModel(p); B=highspy.HighsBasis(); cs=[S.kLower]*n2; cs[0]=S.kZero
+                for j in JJ: cs[iu[j]]=S.kBasic
+                for i in range(s.N):
+                    if i not in TS: cs[nu+i]=S.kBasic
+                B.col_status=cs; B.row_status=[S.kLower]*(s.N+1); B.valid=True; h2.setBasis(B); h2.run()
+                if h2.getModelStatus()!=highspy.HighsModelStatus.kOptimal: direct+="refine: "+str(h2.getModelStatus()).split('.')[-1]+"; "; break
+                b2=h2.getBasis().col_status; JJ=[use[q] for q in range(nu) if b2[q]==S.kBasic]; TT=[i for i in range(s.N) if b2[nu+i]!=S.kBasic]+[s.N]; it2=h2.getInfo().simplex_iteration_count
+                if len(JJ)!=len(TT) or JJ[0]!=-1: direct+="refine: shape; "; break
+                cj=[[-v for v in s.sq]]+[s.col(G,tag[j]) for j in JJ[1:]]; ej=[0]+[4 if tag[j][0] in 'so' else 0 for j in JJ[1:]]
+                try: xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in TT]).solve(fmpz_mat([[0]]*(len(TT)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(JJ))]
+                except ZeroDivisionError: direct+="refine: singular; "; break
+                TS=set(TT); wr=max(float(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])) for i in range(s.N) if i not in TS)
+                if xx[0]<=1 and min(xx[1:])>=0 and wr<=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in TS): s.note="refined %d exact %.1fs"%(rf+1,time.time()-t0); return [tag[j] for j in JJ[1:]],xx[1:]
+                direct+="refine it %d t-1 %.1g min %.1g slack %.1g; "%(it2,float(xx[0]-1),float(min(xx[1:])),wr); d=d+np.array(h2.getSolution().row_dual)/SC
         y=-d[:s.N]; Y=np.zeros((k,k)); c=0
         for i in range(k):
             for j in range(i,k): Y[i,j]=Y[j,i]=y[c]; c+=1

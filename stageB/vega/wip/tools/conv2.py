@@ -21,7 +21,7 @@ while todo and rounds<6:
     for q,c,pp,m in todo:
         s=subprocess.run(['python3','sub_of.py',c,pp,m,q],capture_output=True,text=True).stdout.strip(); cf=f'{W}/s-{q}.sub'; open(cf,'w').write(s+'\n'); o=f'{W}/s-{q}.out'
         if os.path.exists(o): os.remove(o)
-        r=subprocess.run(['./vl12','lift2.txt','1000000','3000',o,'25','0.004','0','1','sub:'+s],env=dict(os.environ,SPLIT0='1',SB='16',SBLOOK='6',SBPIV='150'),capture_output=True,text=True)
+        r=subprocess.run(['./vl14','lift2.txt','1000000','3000',o,'25','0.004','0','1','sub:'+s],env=dict(os.environ,SPLIT0='1',EXT='2e-14',SB='16',SBLOOK='6',SBPIV='150'),capture_output=True,text=True)
         T=open(o).read(); assert 'done=1' in T.split('END')[-1],'open '+q
         with lzma.open(o+'.xz','wt') as f: f.write(T)
         rr,b2=conv(cf,q,o+'.xz',f's-{q}',1); rec+=rr; new+=[(x,cf,q,o) for x in b2]; print('  again',q[len(p):],'records',len(rr),'failed',len(b2),'%.0fs'%(time.time()-t0),flush=True)
