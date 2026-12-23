@@ -14,6 +14,8 @@ Después de aceptar los hallazgos, el usuario eligió atacar los grafos de Vega 
 | Búsqueda de colisiones | `PROBLEM.md` §6 ter | repetida para el Teorema A en `PROBLEM.md` §6 quater |
 | `verify.sh` | bloques A, B, C | agrega D (certificado de Vega y autotest) y E (prueba de las fórmulas) |
 
+**Verificación completa, corrida otra vez desde un clon limpio** (23 de diciembre de 2026, commit `d177d20`): `bash verify.sh` terminó en `EVERYTHING VERIFIED`. El segundo verificador (`stageB/vega/second_verifier_vega.py`), que no forma parte de `verify.sh`, también acepta las 277 partes.
+
 El Teorema A **no fue auditado todavía**. El estado sigue siendo `PARCIAL` respecto del Problema #128.
 
 La ronda 1 citaba "§10" de `DRAFT_PROOF.md` para la novedad: hoy es la §11.
