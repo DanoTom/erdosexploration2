@@ -5,6 +5,8 @@ import sys, lzma, json
 from fractions import Fraction as Fr
 from math import gcd
 from flint import fmpz_mat, fmpq_mat
+import os
+TLQ=float(os.environ.get('TLQ','45')); TLR=float(os.environ.get('TLR','70'))
 fr=lambda q: Fr(int(q.p),int(q.q))
 def lcm(a,b): return a//gcd(a,b)*b
 class Ex:
@@ -119,54 +121,125 @@ class Ex:
         # 1. dual solution -> numerical tight point (column generation over the products)
         tag=pure+cand+sq; nr=np.array([norm(r) for r in tag]); C=np.array([s.col(G,r) for r in tag],float).T/nr; e=np.array([1. if r[0] in 'so' else 0. for r in tag])
         h=highspy.Highs(); t0=time.time()
-        for o,v in dict(output_flag=False,threads=1,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=90.).items(): h.setOptionValue(o,v)
+        for o,v in dict(output_flag=False,threads=1,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=30.).items(): h.setOptionValue(o,v)
         h.addVar(-inf,inf); h.changeColCost(0,1.); none=np.array([],dtype=np.int32)
         for i in range(s.N): h.addRow(-inf,0.,1,np.array([0],dtype=np.int32),np.array([-float(s.sq[i])]))
         h.addRow(1.,1.,0,none,np.array([])); inn=np.zeros(len(tag),bool); act=[j for j,r in enumerate(tag) if r[0]!='c']; y=None; pos=[]
-        for it in range(200):
-            for j in act: inn[j]=True; pos.append(j); z=np.append(C[:,j],e[j]); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz])
-            h.setOptionValue("simplex_strategy",4 if it else 1); h.run()
-            if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: raise ValueError("tight: first LP")
-            d=np.array(h.getSolution().row_dual); rc=-(d[:s.N]@C)-d[s.N]*e; rc[inn]=0; bad=np.nonzero(rc<-1e-10)[0]
-            if not len(bad): break
-            act=list(bad[np.argsort(rc[bad])[:300]])
-        # the basis of this solution may already be exact
-        b=h.getBasis(); J=[j for j,q in enumerate(b.col_status) if q==S.kBasic]; T=[i for i,q in enumerate(b.row_status) if q!=S.kBasic]; direct=""
-        if len(J)==len(T) and J[0]==0 and T[-1]==s.N:
-            cj=[[-v for v in s.sq]]+[s.col(G,tag[pos[j-1]]) for j in J[1:]]; ej=[0]+[4 if tag[pos[j-1]][0] in 'so' else 0 for j in J[1:]]
-            try:
-                xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in T]).solve(fmpz_mat([[0]]*(len(T)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(J))]; Tset=set(T)
-                if xx[0]<=1 and min(xx[1:])>=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in Tset): s.note="LP1 basis exact %.1fs"%(time.time()-t0); return [tag[pos[j-1]] for j in J[1:]],xx[1:]
-                direct="basis t-1 %.1g min %.1g; "%(float(xx[0]-1),float(min(xx[1:])))
-            except ZeroDivisionError: direct="singular; "; xx=None
-            # iterative refinement: the correction z = S*(x - x*) solves an LP whose costs are the scaled reduced costs
-            JJ=[-1 if j==0 else pos[j-1] for j in J]; TT=list(T); SC=1e6
-            for rf in range(3):
-                if xx is None: break
-                col=lambda j: np.append(-np.array(s.sq,float),0.) if j<0 else np.append(C[:,j],e[j])
-                rc=-(d[:s.N]@C)-d[s.N]*e; rc0=1.+float(d[:s.N]@np.array(s.sq,float)); use=[-1]+sorted(set(j for j in JJ if j>=0)|set(int(j) for j in np.nonzero(rc<1e-4)[0])); iu={j:q for q,j in enumerate(use)}
-                xs=np.zeros(len(use)); 
-                for j,v in zip(JJ,xx): xs[iu[j]]=float(v)/50 if j<0 else float(v*Fr(1,50))*nr[j]
-                XC=[(v,[-q for q in s.sq] if j<0 else s.col(G,tag[j])) for j,v in zip(JJ,xx) if v]; TS=set(TT); sl=np.array([0. if i in TS else float(-sum(v*cv[i] for v,cv in XC if cv[i]))/50 for i in range(s.N)])
-                M=csc_matrix(np.hstack([np.array([col(j) for j in use]).T,np.vstack([np.eye(s.N),np.zeros(s.N)])])); nu=len(use); n2=nu+s.N
-                p=highspy.HighsLp(); p.num_col_=n2; p.num_row_=s.N+1; p.col_cost_=np.concatenate([[SC*rc0],SC*rc[use[1:]],-SC*d[:s.N]]); lo=np.concatenate([-SC*xs,np.zeros(s.N)]); lo[0]=-inf; p.col_lower_=lo; p.col_upper_=np.full(n2,inf); rhs=np.append(SC*sl,0.); p.row_lower_=rhs; p.row_upper_=rhs
-                p.a_matrix_.format_=highspy.MatrixFormat.kColwise; p.a_matrix_.start_=M.indptr; p.a_matrix_.index_=M.indices; p.a_matrix_.value_=M.data
-                h2=highspy.Highs()
-                for o_,v_ in dict(output_flag=False,threads=1,presolve="off",solver="simplex",simplex_strategy=4,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10,time_limit=30.).items(): h2.setOptionValue(o_,v_)
-                h2.passModel(p); B=highspy.HighsBasis(); cs=[S.kLower]*n2; cs[0]=S.kZero
-                for j in JJ: cs[iu[j]]=S.kBasic
-                for i in range(s.N):
-                    if i not in TS: cs[nu+i]=S.kBasic
-                B.col_status=cs; B.row_status=[S.kLower]*(s.N+1); B.valid=True; h2.setBasis(B); h2.run()
-                if h2.getModelStatus()!=highspy.HighsModelStatus.kOptimal: direct+="refine: "+str(h2.getModelStatus()).split('.')[-1]+"; "; break
-                b2=h2.getBasis().col_status; JJ=[use[q] for q in range(nu) if b2[q]==S.kBasic]; TT=[i for i in range(s.N) if b2[nu+i]!=S.kBasic]+[s.N]; it2=h2.getInfo().simplex_iteration_count
-                if len(JJ)!=len(TT) or JJ[0]!=-1: direct+="refine: shape; "; break
-                cj=[[-v for v in s.sq]]+[s.col(G,tag[j]) for j in JJ[1:]]; ej=[0]+[4 if tag[j][0] in 'so' else 0 for j in JJ[1:]]
-                try: xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in TT]).solve(fmpz_mat([[0]]*(len(TT)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(JJ))]
-                except ZeroDivisionError: direct+="refine: singular; "; break
-                TS=set(TT); wr=max(float(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])) for i in range(s.N) if i not in TS)
-                if xx[0]<=1 and min(xx[1:])>=0 and wr<=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in TS): s.note="refined %d exact %.1fs"%(rf+1,time.time()-t0); return [tag[j] for j in JJ[1:]],xx[1:]
-                direct+="refine it %d t-1 %.1g min %.1g slack %.1g; "%(it2,float(xx[0]-1),float(min(xx[1:])),wr); d=d+np.array(h2.getSolution().row_dual)/SC
+        direct=''; NN=None
+        for stage in range(2):
+            for it in range(200):
+                for j in act: inn[j]=True; pos.append(j); z=np.append(C[:,j],e[j]); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz])
+                h.setOptionValue("simplex_strategy",4 if it else 1); h.run()
+                if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal:
+                    st0=str(h.getModelStatus()).split('.')[-1]+" %.0fs"%(time.time()-t0)
+                    for tol_,str_ in ((1e-9,4),(1e-8,1),(1e-7,4)):       # looser tolerance: the refinement repairs the precision
+                        h.clearSolver(); h.setOptionValue("primal_feasibility_tolerance",tol_); h.setOptionValue("dual_feasibility_tolerance",tol_); h.setOptionValue("simplex_strategy",str_); h.setOptionValue("time_limit",h.getRunTime()+25.); h.run(); st0+=" %g:%s"%(tol_,str(h.getModelStatus()).split('.')[-1])
+                        if h.getModelStatus()==highspy.HighsModelStatus.kOptimal: break
+                    direct+=st0+"; "
+                    if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: raise ValueError("tight: first LP "+direct)
+                d=np.array(h.getSolution().row_dual); rc=-(d[:s.N]@C)-d[s.N]*e; rc[inn]=0; bad=np.nonzero(rc<-1e-10)[0]
+                if not len(bad): break
+                act=list(bad[np.argsort(rc[bad])[:300]])
+            # the basis of this solution may already be exact
+            b=h.getBasis(); J=[j for j,q in enumerate(b.col_status) if q==S.kBasic]; T=[i for i,q in enumerate(b.row_status) if q!=S.kBasic]; direct=direct+""
+            if len(J)==len(T) and J[0]==0 and T[-1]==s.N:
+                cj=[[-v for v in s.sq]]+[s.col(G,tag[pos[j-1]]) for j in J[1:]]; ej=[0]+[4 if tag[pos[j-1]][0] in 'so' else 0 for j in J[1:]]
+                try:
+                    xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in T]).solve(fmpz_mat([[0]]*(len(T)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(J))]; Tset=set(T)
+                    if xx[0]<=1 and min(xx[1:])>=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in Tset): s.note="LP1 basis exact %.1fs"%(time.time()-t0); return [tag[pos[j-1]] for j in J[1:]],xx[1:]
+                    direct+="basis t-1 %.1g min %.1g; "%(float(xx[0]-1),float(min(xx[1:])))
+                except ZeroDivisionError: direct+="singular; "; xx=None
+                # iterative refinement: keep an accurate x, solve for the scaled correction, test the exact basic solution each time
+                JJ=[-1 if j==0 else pos[j-1] for j in J]; TT=list(T); hx=np.array(h.getSolution().col_value); fN=lambda j: Fr(1) if j<0 else Fr(float(nr[j])); cache={}
+                def colF(j):
+                    if j not in cache: cache[j]=[Fr(-q) for q in s.sq] if j<0 else [Fr(q)/fN(j) for q in s.col(G,tag[j])]
+                    return cache[j]
+                if xx is not None and min(xx[1:])>-1e-6: X={j:(v/50 if j<0 else v*fN(j)/50) for j,v in zip(JJ,xx)}
+                else: X={(-1 if q==0 else pos[q-1]):Fr(float(hx[q])) for q in range(len(hx)) if hx[q]!=0}; X.setdefault(-1,Fr(1,50))
+                def activity(X):
+                    r=[Fr(0)]*s.N
+                    for j,v in X.items():
+                        if v:
+                            c=colF(j)
+                            for i in range(s.N):
+                                if c[i]: r[i]+=v*c[i]
+                    return r
+                TS=set(TT); ac=activity(X); sl=[Fr(0) if i in TS else -ac[i] for i in range(s.N)]; dd=d.copy(); SC=1e5; tr=time.time()
+                for rf in range(8):
+                    if time.time()-tr>TLR: direct+="refine: time; "; break
+                    rc=-(dd[:s.N]@C)-dd[s.N]*e; rc0=1.+float(dd[:s.N]@np.array(s.sq,float)); use=[-1]+sorted(set(j for j in JJ if j>=0)|set(j for j,v in X.items() if j>=0 and v)|set(int(j) for j in np.nonzero(rc<1e-4)[0])); iu={j:q for q,j in enumerate(use)}
+                    nu=len(use); n2=nu+s.N; fsc=Fr(SC); lo=np.zeros(n2)
+                    for j,v in X.items(): lo[iu[j]]=-float(fsc*v)
+                    lo[0]=-inf; lo[nu:]=[-float(fsc*q) for q in sl]; rhs=np.array([float(-fsc*(ac[i]+sl[i])) for i in range(s.N)]+[float(fsc*(1-sum(v for j,v in X.items() if j>=0 and e[j])))])
+                    col=lambda j: np.append(-np.array(s.sq,float),0.) if j<0 else np.append(C[:,j],e[j])
+                    M=csc_matrix(np.hstack([np.array([col(j) for j in use]).T,np.vstack([np.eye(s.N),np.zeros(s.N)])]))
+                    p=highspy.HighsLp(); p.num_col_=n2; p.num_row_=s.N+1; p.col_cost_=np.concatenate([[SC*rc0],SC*rc[use[1:]],-SC*dd[:s.N]]); p.col_lower_=lo; p.col_upper_=np.full(n2,inf); p.row_lower_=rhs; p.row_upper_=rhs
+                    p.a_matrix_.format_=highspy.MatrixFormat.kColwise; p.a_matrix_.start_=M.indptr; p.a_matrix_.index_=M.indices; p.a_matrix_.value_=M.data; ok2=False
+                    for st_ in (4,1):
+                        h2=highspy.Highs()
+                        for o_,v_ in dict(output_flag=False,threads=1,presolve="off",solver="simplex",simplex_strategy=st_,small_matrix_value=1e-12,primal_feasibility_tolerance=1e-9,dual_feasibility_tolerance=1e-9,time_limit=20.).items(): h2.setOptionValue(o_,v_)
+                        h2.passModel(p)
+                        if len(JJ)==len(TT):
+                            B=highspy.HighsBasis(); cs=[S.kLower]*n2; cs[0]=S.kZero
+                            for j in JJ: cs[iu[j]]=S.kBasic
+                            for i in range(s.N):
+                                if i not in TS: cs[nu+i]=S.kBasic
+                            B.col_status=cs; B.row_status=[S.kLower]*(s.N+1); B.valid=True; h2.setBasis(B)
+                        h2.run()
+                        if h2.getModelStatus()==highspy.HighsModelStatus.kOptimal: ok2=True; break
+                    if not ok2:
+                        direct+="refine S=%.0g: %s; "%(SC,str(h2.getModelStatus()).split('.')[-1])
+                        if SC<=1e3: break
+                        SC/=100; continue
+                    sol=h2.getSolution(); zz=np.array(sol.col_value); b2=h2.getBasis().col_status
+                    for q in range(nu):
+                        if zz[q]!=0: X[use[q]]=X.get(use[q],Fr(0))+Fr(float(zz[q]))/fsc
+                    for i in range(s.N): sl[i]+=Fr(float(zz[nu+i]))/fsc
+                    X={j:(v if j<0 else max(v,Fr(0))) for j,v in X.items() if v or j<0}; sl=[max(q,Fr(0)) for q in sl]; ac=activity(X); dd=dd+np.array(sol.row_dual)/SC
+                    JJ=[use[q] for q in range(nu) if b2[q]==S.kBasic]; TT=[i for i in range(s.N) if b2[nu+i]!=S.kBasic]+[s.N]; it2=h2.getInfo().simplex_iteration_count; TS=set(TT)
+                    if len(JJ)!=len(TT) or not JJ or JJ[0]!=-1: direct+="refine: shape; "; SC*=30; continue
+                    cj=[[-v for v in s.sq]]+[s.col(G,tag[j]) for j in JJ[1:]]; ej=[0]+[4 if tag[j][0] in 'so' else 0 for j in JJ[1:]]
+                    try: xx=fmpz_mat([[cv[i] if i<s.N else ev_ for cv,ev_ in zip(cj,ej)] for i in TT]).solve(fmpz_mat([[0]]*(len(TT)-1)+[[1]])); xx=[fr(xx[i,0]) for i in range(len(JJ))]
+                    except ZeroDivisionError: direct+="refine: singular; "; SC*=30; continue
+                    if xx[0]<=1 and min(xx[1:])>=0 and all(sum(v*cv[i] for v,cv in zip(xx,cj) if cv[i])<=0 for i in range(s.N) if i not in TS): s.note="refined %d exact %.1fs"%(rf+1,time.time()-t0); return [tag[j] for j in JJ[1:]],xx[1:]
+                    direct+="refine S=%.0g it %d t-1 %.1g min %.1g; "%(SC,it2,float(xx[0]-1),float(min(xx[1:])))
+                    if it2==0 and min(xx[1:])>=0: break           # the basis is optimal: 1/50 is not reached with these terms
+                    SC=min(SC*30,1e11)
+            if stage: break
+            # squares that vanish on every pentagon structure which touches the cell, cutting the dual solution
+            import multi
+            def Ymat(d):
+                Y=np.zeros((k,k)); y=-d[:s.N]; c=0
+                for i in range(k):
+                    for j in range(i,k): Y[i,j]=Y[j,i]=y[c]; c+=1
+                return Y
+            Y=Ymat(d); ev,U=np.linalg.eigh(Y); v=U[:,-1]; om=5*v/v[:s.kb].sum(); GA=np.array(G,float); sups=[]
+            for sup in multi.alltypes(om):
+                q_=multi.touch(sup,om,GA,tries=3)
+                if q_[0]<3e-4: dead=[j for i,(p_,q__) in enumerate(face.P) for j in (s.kb+2*i,s.kb+2*i+1) if (p_ if j==s.kb+2*i else q__) not in sup]; sups.append((sup,dead))
+            sups=[a for a in sups if not any(b is not a and all(q in b[0] and set(c)<=set(b[0][q]) for q,c in a[0].items()) and (a[0]!=b[0]) for b in sups)]
+            direct+="multi %d types; "%len(sups)
+            if not sups: break
+            NN=np.array(multi.common(sups),dtype=object)
+            if not len(NN): break
+            Nf=NN.astype(float); nrm=np.sqrt((Nf**2).sum(1)); Nn=Nf/nrm[:,None]; added=0; act=[]
+            for rd in range(60):
+                Y=Ymat(d); w_,W=np.linalg.eigh(Nn@Y@Nn.T); newq=[]
+                for i in range(len(w_)):
+                    if w_[i]<-1e-15 and len(newq)<8:
+                        c=W[:,i]/nrm; c=c/np.abs(c).max(); l=[int(sum(int(round(256*a))*int(b) for a,b in zip(c,NN[:,j]))) for j in range(k)]; g=int(np.gcd.reduce([abs(a) for a in l])) or 1; newq.append(('q',[a//g for a in l]))
+                newq=[r for r in newq if not any(r==t for t in tag)]
+                if not newq or time.time()-t0>TLQ: break
+                for r in newq:
+                    tag.append(r); nr=np.append(nr,norm(r)); cc=np.array(s.col(G,r),float)/nr[-1]; C=np.hstack([C,cc[:,None]]); e=np.append(e,0.); inn=np.append(inn,True); pos.append(len(tag)-1); nz=np.nonzero(cc)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,cc[nz]); added+=1
+                for it2_ in range(50):
+                    h.setOptionValue("simplex_strategy",4); h.setOptionValue("time_limit",h.getRunTime()+30.); h.run()
+                    if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: break
+                    d=np.array(h.getSolution().row_dual); rc=-(d[:s.N]@C)-d[s.N]*e; rc[inn]=0; bad=np.nonzero(rc<-1e-10)[0]
+                    if not len(bad): break
+                    for j in bad[np.argsort(rc[bad])[:300]]: inn[j]=True; pos.append(j); z=np.append(C[:,j],e[j]); nz=np.nonzero(z)[0].astype(np.int32); h.addCol(0.,0.,inf,len(nz),nz,z[nz])
+                if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal: break
+            direct+="squares %d rounds %d t-1/50 %.1g %.0fs; "%(added,rd,h.getInfo().objective_function_value-.02,time.time()-t0)
         y=-d[:s.N]; Y=np.zeros((k,k)); c=0
         for i in range(k):
             for j in range(i,k): Y[i,j]=Y[j,i]=y[c]; c+=1

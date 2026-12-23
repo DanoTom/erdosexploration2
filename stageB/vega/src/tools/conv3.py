@@ -5,7 +5,7 @@ p,n,log=sys.argv[1],int(sys.argv[2]),sys.argv[3]; W='C9'; t0=time.time()
 def direct(q):
     out=f'{W}/r-{q}.json'
     if os.path.exists(out) or os.path.exists(f'{W}/d-{q}.no'): return q,0,0
-    g=f'{W}/d-{q}.jl.xz'; z=subprocess.run(['python3','exactify3.py','lift2.txt','cells_final.txt',p,f'{W}/m-{p}.xz',g,q],capture_output=True,text=True).stdout
+    g=f'{W}/d-{q}.jl.xz'; z=subprocess.run(['python3','exactify_lift.py','lift2.txt','cells_final.txt',p,f'{W}/m-{p}.xz',g,q],capture_output=True,text=True).stdout
     if 'complete' in z and 'FAIL' not in z:
         with lzma.open(g,'rt') as f: rec=[l for l in f if json.loads(l).get('p')==q and 'D' in json.loads(l)]
         assert len(rec)==1; json.dump(rec,open(out+'.t','w')); os.replace(out+'.t',out); return q,1,time.time()-t0
@@ -24,7 +24,7 @@ def job(q):
             T=open(o).read()
             if 'done=1' not in T.split('END')[-1]: return q,-2,time.time()-t0
             with lzma.open(o+'.xz','wt') as f: f.write(T)
-            g=f'{W}/s-{x}.jl.xz'; z=subprocess.run(['python3','exactify3.py','lift2.txt',cf,x,o+'.xz',g],capture_output=True,text=True).stdout
+            g=f'{W}/s-{x}.jl.xz'; z=subprocess.run(['python3','exactify_lift.py','lift2.txt',cf,x,o+'.xz',g],capture_output=True,text=True).stdout
             with lzma.open(g,'rt') as f: rec+=[l for l in f if l.strip()]
             new+=[(l.split()[2],cf,x,o) for l in z.split('\n') if l.startswith('FAIL')]
         todo=new
