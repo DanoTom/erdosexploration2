@@ -2,9 +2,10 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. Falta la auditoría de una sesión nueva. Es un parcial del #128: el problema sigue abierto.
+- **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. **La auditoría, ronda 2, lo aprobó para revisión humana** (commit `401dabf`) sin encontrar errores; pidió corregir tres créditos y ya están corregidos (`RESPUESTA_AUDITORIA.md`). Ningún matemático lo revisó. Es un parcial del #128: el problema sigue abierto.
 - **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
 - **Historia:** la auditoría, ronda 1, rechazó la entrega anterior por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Del Teorema 1 ya se conocían Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026); sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`). Después el usuario eligió atacar Vega para todo índice.
+- **Lo que más puede afectar la novedad:** el anuncio de Bispo, Mendonça, Mota y Parente en LAWCG 2024 (p. 42), sin prueba y sin condición de grado. Según cómo se lea, cubre dos de los cuatro grafos de Vega de cada índice o todo el Teorema A. Detalle en `DRAFT_PROOF.md` §11 y `PROBLEM.md` §6 quater.
 - **Sin terminar, no es parte del resultado y ya no hace falta:** el ataque directo a Υ₃ (Vega de índice 3), 137 de 400 subárboles. El Teorema A lo cubre.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 
@@ -94,7 +95,8 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 
 ## 7. Qué sigue
 
-1. **Auditoría del Teorema A** por una sesión nueva. Lo más delicado: Lemas 9 a 14 y 16 del borrador, y `stageB/vega/verify_vega.py`.
+1. **Revisión humana del Teorema A.** La auditoría de la ronda 2 ya está hecha. Falta que lo mire un matemático. Lo más delicado: Lemas 9 a 14 y 16 del borrador, y `stageB/vega/verify_vega.py`.
+   Conviene además preguntar a los autores del anuncio de LAWCG 2024 qué vértice quitan, y conseguir la tesis de C. Bispo (USP, 2024). Lo decide y lo hace el usuario: no escribir a nadie ni enviar el formulario sin su confirmación.
 2. Formalizar en Lean. Hoy no hay nada en Lean. Lo más corto sería el Lema 9 (arcos) y el verificador.
 3. Usar el Teorema A para la conjetura general: hace falta una razón para que un contraejemplo tenga estructura de Vega. No tengo esa razón; no hay nada probado ahí.
 4. Los 91 núcleos de 14 vértices: mismo método que los de 13; costo sin medir.

@@ -1,5 +1,50 @@
 # Respuesta a las auditorías
 
+## Ronda 2
+
+- **Informe:** `audit/ronda-2/INFORME.md`, rama `claude/cool-knuth-5bzd8l`, commit `2294ae93a909d015d082e3eec6ecb488fbf6fbbf`. Todavía no está en esta rama.
+- **Commit auditado:** `401dabf135dc80ef5aef05ae8e3f240a74e2f2ff`.
+- **Veredicto:** APROBADO PARA REVISIÓN HUMANA. Ningún hallazgo `[FATAL]` ni `[BRECHA]`; tres `[MENOR]`, todos de créditos. El auditor aclara que eso no quiere decir "correcto con certeza" ni "nuevo con certeza", y que ningún matemático revisó la prueba.
+- **Fecha de esta respuesta:** 2026-12-23.
+
+| Hallazgo | Respuesta | Qué cambió |
+|---|---|---|
+| R2-01 `[MENOR]` el anuncio de LAWCG 2024 no estaba descripto | **ACEPTADO** | `DRAFT_PROOF.md` §11, `README.md`, `PROBLEM.md` §6 quater |
+| R2-02 `[MENOR]` dos repositorios descriptos solo por lo que dice un buscador | **ACEPTADO** | los mismos tres archivos |
+| R2-03 `[MENOR]` faltaba el teorema con condición sobre α(H) | **ACEPTADO** | los mismos tres archivos |
+
+Las correcciones están en el commit `31929286e8a11e4714f58c72251b01ecd4ba94a9`. El enunciado, la demostración, los certificados y los verificadores no cambiaron: `git diff 401dabf HEAD -- stageB verify.sh` no muestra nada, y en `DRAFT_PROOF.md` solo cambió la §11.
+
+### R2-01 — El anuncio de LAWCG 2024. ACEPTADO
+
+**El auditor tiene razón, y el error fue mío.** Yo tenía la cita textual desde la ronda 1 y marqué R1-02 como aceptado, pero en el borrador puse el resumen solo como fuente que no pude abrir. Quien leyera el borrador no se enteraba de que existe un anuncio sin condición de grado.
+
+**Cómo lo comprobé.** Esta vez las actas abrieron. Leí la página 42 y la cita del auditor es textual. El resumen cuenta el método en tres frases y no trae prueba. También leí la nota final de arXiv:2612.17292, donde los autores cuentan qué hicieron en la tesis de Bispo y en ese resumen.
+
+**Algo que el informe no dice.** El resumen habla de "H − x, quitando algún vértice x". Si x es el vértice llamado x, el informe dice que el anuncio no alcanza a Υ_i. Es cierto, pero alcanza a más de lo que parece: intercambiar x_c con y_c para cada color y x con y es una simetría de Υ_i, así que Υ_i − x y Υ_i − y son el mismo grafo.
+Entonces, con esa lectura, el anuncio cubre **dos de los cuatro** grafos de Vega de cada índice (Υ_i − y y Υ_i − {y, r_0}). No enuncia Υ_i ni Υ_i − r_0. Si x es cualquier vértice, implica todo el Teorema A. Las dos lecturas están explicadas en la §11.
+
+**Qué queda en duda.** Cuál de las dos lecturas quisieron dar los autores. Creo que la segunda, porque tres de los cuatro preguntan el caso general como abierto en diciembre de 2026, pero es una inferencia. Conviene preguntarles antes de presentar el resultado como nuevo.
+
+### R2-02 — Dos repositorios. ACEPTADO
+
+`buildinsilencedev/erdos-128` pasó a la lista de lo conocido, con fecha (29–30 de noviembre de 2026) y alcance: Υ_i para todo i ≥ 2, con grado ponderado ≥ n/3. `lean4human/…VegaHomomorphicSparseHalves` ya no figura como fuente sin abrir.
+**Límite:** yo no pude abrir ninguno de los dos. Los textos dicen que los leyó el auditor y que no verificó la prueba del primero.
+
+### R2-03 — El teorema con condición sobre α(H). ACEPTADO
+
+Bajé las diapositivas de la charla de C. Bispo (4 de noviembre de 2025) y leí las número 51, 52 y 56. El enunciado y la definición k = 9d − (6 + µ + ν) son los que cita el auditor. Está citado en la §11 con su condición exacta y la aclaración de que son diapositivas, sin prueba completa. Yo no había encontrado esa charla.
+
+### Lo que sigue sin verificar
+
+- El texto de la tesis de C. Bispo (USP, 2024). Ni el auditor ni yo pudimos abrirla. Por lo que su autor publicó después, los dos inferimos que no contiene el Teorema A.
+- La demostración del teorema de Łuczak, Polcyn y Reiher. Solo afecta al Corolario B, que está marcado `[CONDICIONAL]`.
+- No hay formalización en Lean, y ningún matemático revisó la prueba.
+
+### Verificación
+
+`bash verify.sh`, corrido otra vez desde un clon limpio del commit `68c4170` (el que tiene los créditos corregidos): salida 0, `EVERYTHING VERIFIED`, 277 partes y 9012 hojas del Teorema A aceptadas. Después de ese commit solo cambiaron este archivo y `RESEARCH.md`.
+
 ## Cambio posterior a la ronda 1: resultado nuevo
 
 Después de aceptar los hallazgos, el usuario eligió atacar los grafos de Vega de todo índice. El resultado cambió, así que lo aviso acá:
@@ -16,7 +61,7 @@ Después de aceptar los hallazgos, el usuario eligió atacar los grafos de Vega 
 
 **Verificación completa, corrida otra vez desde un clon limpio** (23 de diciembre de 2026, commit `d177d20`): `bash verify.sh` terminó en `EVERYTHING VERIFIED`. El segundo verificador (`stageB/vega/second_verifier_vega.py`), que no forma parte de `verify.sh`, también acepta las 277 partes.
 
-El Teorema A **no fue auditado todavía**. El estado sigue siendo `PARCIAL` respecto del Problema #128.
+Cuando escribí esta sección, el Teorema A todavía no había sido auditado; lo revisó la ronda 2 (arriba). El estado sigue siendo `PARCIAL` respecto del Problema #128.
 
 La ronda 1 citaba "§10" de `DRAFT_PROOF.md` para la novedad: hoy es la §11.
 
@@ -123,7 +168,7 @@ Busqué todas las afirmaciones de novedad. Eran falsas o estaban incompletas. **
 
 ### Fuentes que siguen sin revisar
 
-- Tesis de C. Bispo (USP) y actas de LAWCG 2024: los dos servidores cortaron la conexión.
+- Tesis de C. Bispo (USP) y actas de LAWCG 2024: los dos servidores cortaron la conexión. (Las actas abrieron después; ver R2-01.)
 - Repositorios `lefttosolve2/open-math-agents` (hilo de `faddat`), `lean4human/…VegaSparseHalvesAtIndexTwo` y `chy4pro/erdos-128-sparse-halves`: el entorno no me autorizó a abrirlos.
   El segundo toca directamente a Vega de índice 2.
 
