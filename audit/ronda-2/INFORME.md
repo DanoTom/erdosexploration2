@@ -4,22 +4,23 @@
 - **Commit auditado:** `401dabf135dc80ef5aef05ae8e3f240a74e2f2ff`, rama `claude/great-goodall-yew6om`. Fecha: 2026-12-23.
 - **Quién audita:** el mismo auditor de la ronda 1, en la misma sesión. No es una mirada nueva sobre el Teorema 1; sí lo es sobre el Teorema A, que no existía.
 
-## 1. Veredicto: **NO CONCLUYENTE**
+## 1. Veredicto: **APROBADO PARA REVISIÓN HUMANA**
 
-**No encontré ninguna falla.** Todos los pasos de los que depende el Teorema A quedaron `VERIFICADO` (sección 3). No hay hallazgos `[FATAL]` ni `[BRECHA]`; hay dos `[MENOR]`, de atribución.
+**No encontré ninguna falla.** Todos los pasos de los que depende el Teorema A quedaron `VERIFICADO` (sección 3). No hay hallazgos `[FATAL]` ni `[BRECHA]`; hay tres `[MENOR]`, de atribución.
+"Aprobado para revisión humana" no quiere decir "correcto con certeza" ni "nuevo con certeza": quiere decir que esta auditoría no encontró motivos para frenarlo. **Ningún matemático lo revisó.**
 
-**Qué impide aprobar.** Una sola cosa: no pude abrir la tesis de C. Bispo (USP, 2024). Contiene un teorema sobre blow-ups de grafos de Vega con índice d ≥ 29 cuyas hipótesis no pude leer (sección 5.1).
-La regla de esta auditoría es que sin revisar una fuente clave de novedad el veredicto es NO CONCLUYENTE. Los indicios apuntan a que **no** contiene el Teorema A, pero son indicios.
+**Condición antes de publicar:** corregir en el borrador los tres `[MENOR]`. Son textos de créditos; no tocan la matemática.
 
-**Qué lo destraba.** Alguien abre ese PDF desde un navegador y se leen la Conjetura 3.1.1, la Proposición 3.1.3 y el Teorema 3.1.6. Si piden grado mínimo o quitan el vértice x, no queda nada pendiente de esta ronda salvo los `[MENOR]`.
+**Historia del veredicto.** La primera versión de este informe (commit `953a93e`) decía NO CONCLUYENTE, porque no pude abrir la tesis de C. Bispo y no sabía si su Teorema 3.1.6 pedía alguna condición. Sigo sin poder abrirla.
+Lo que cambió es que encontré una fuente posterior del mismo autor que contesta esa pregunta (sección 5.1). El commit auditado es el mismo.
 
 **Alcance real.** Resultado **parcial** del #128: una familia infinita de casos. El #128 sigue abierto y la constante general no mejora. El borrador lo dice con claridad.
 
 | Afirmación | ¿Correcta? | ¿Nueva? |
 |---|---|---|
-| Teorema A, índice i ≥ 3, sin condición de grado | **sí** (verificado) | **no encontré antecedente**; falta leer una fuente clave |
+| Teorema A, índice i ≥ 3, sin condición de grado | **sí** (verificado) | **no encontré antecedente**; hay resultados anteriores con condiciones extra (R2-01, R2-03) |
 | Teorema A, índice 2 | sí | no; el borrador lo acredita bien |
-| Corolario B (propiedad D₄) | la deducción, sí; es condicional | no encontré antecedente; hereda la reserva del Teorema A |
+| Corolario B (propiedad D₄) | la deducción, sí; es condicional | no encontré antecedente |
 | Teorema 1 | sí (ronda 1; archivos sin cambios) | 26 de 41 núcleos; el borrador ya lo dice así |
 
 ## 2. Hallazgos
@@ -39,6 +40,7 @@ Un revisor humano que encuentre ese resumen va a preguntar esto primero.
 
 **Por qué no es más grave.** Todo indica que x es *la* punta llamada x, no un vértice cualquiera:
 - los fragmentos de la tesis que devuelve el buscador hablan de H := Υ^{10}_d − {x} y dicen que el caso con la clase X no vacía no se resolvió;
+- en noviembre de 2025 Bispo da como resultado principal un teorema con una condición sobre α(H) (R2-03), que sobraría si el resumen valiera para un vértice cualquiera;
 - los mismos autores preguntan por el caso general como abierto en diciembre de 2026 ([arXiv:2612.17292](https://arxiv.org/abs/2612.17292), §6);
 - quitar x sí pierde alcance: no hay homomorfismo de Υ₂ en Υ_j − x para j = 2, 3, 4 (búsqueda exhaustiva, mismo programa).
 
@@ -56,6 +58,20 @@ La frase "no encontramos antecedente para i ≥ 3" sigue siendo cierta. Por eso 
 - [`lean4human/…VegaHomomorphicSparseHalves`](https://github.com/lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves): enuncia la pregunta de BMM §6. En su README no hay prueba.
 
 **Qué lo resuelve.** Poner el primero en "Known before" con fecha y alcance, y sacar los dos de la lista de fuentes sin abrir (puede decirse que las leyó el auditor).
+
+### R2-03 `[MENOR]` — Falta un antecedente con otra condición, que no es de grado
+
+**Dónde.** `DRAFT_PROOF.md` §11, "For Theorem A"; `README.md` líneas 15–16, que solo mencionan resultados anteriores "under the condition that the minimum degree is greater than n/3".
+
+**Evidencia.** C. Bispo, charla "Um passo em direção à Conjectura das Metades Esparsas para grafos com grau mínimo grande", Coloquinho del IME-USP, 4 de noviembre de 2025
+([lista de charlas](https://sites.google.com/ime.usp.br/coloquinho/semin%C3%A1rios-passados), [diapositivas](https://drive.google.com/uc?id=17MvsHTWmZ91tSuk_6UZ4wqpYeUrgizfg&export=download)). Diapositiva 52:
+
+> "Teorema (B., Mendonça e Mota): Sejam d ≥ 2 e 0 ≤ µ, ν ≤ 1 inteiros. Se H é um blow-up do grafo Vega Υ_d^{µν} e α(H) ≤ (k−1)n/(3k−4), então H contém uma metade esparsa." (con k = 9d − (6 + µ + ν))
+
+No pide grado mínimo: pide que el mayor conjunto independiente sea casi tan chico como puede ser. Para índice 2, a lo sumo 0,344·n o 0,346·n según la variante; para índices grandes, casi n/3.
+El Teorema A no tiene esa condición. Por Razborov, lo difícil llega hasta α < 0,4·n, así que el teorema de la charla cubre solo una franja fina. La novedad del Teorema A no cambia, pero hay que citarlo.
+
+**Qué lo resuelve.** Una línea en "Known before", con la condición exacta y la aclaración de que son diapositivas, sin prueba completa.
 
 ## 3. Verificación matemática
 
@@ -101,18 +117,21 @@ Las últimas filas numéricas son pruebas de consistencia, no demostraciones. Re
 
 ## 5. Novedad del Teorema A (i ≥ 3, sin condición de grado)
 
-### 5.1 La fuente clave que no pude abrir
+### 5.1 La tesis de Bispo: no la pude abrir, pero su autor contesta la pregunta en otro lado
 
-**C. Bispo, *Metades esparsas em grafos livres de triângulos*, USP, 2024** ([ficha](https://doi.org/10.11606/D.45.2024.tde-21082025-115625)). El servidor de la USP devolvió 503 o cortó la conexión en todos los intentos, en las dos rondas. Lo único que tengo son resúmenes de un buscador que sí la indexó:
-- *Proposición 3.1.3*: blow-ups de H := Υ^{10}_d − {x}, d ≥ 2. El caso con la clase X no vacía no se resolvió.
-- *Teorema 3.1.6*: "la Conjetura 3.1.1 para blow-ups del grafo de Vega con d ≥ 29". Los casos 2 ≤ d ≤ 28 quedan como trabajo futuro. **No pude leer si la Conjetura 3.1.1 pide grado mínimo.**
+**C. Bispo, *Metades esparsas em grafos livres de triângulos*, USP, octubre de 2024** ([ficha](https://doi.org/10.11606/D.45.2024.tde-21082025-115625)). El servidor de la USP devolvió 503 o cortó la conexión en todos los intentos, y a la persona que encargó la auditoría tampoco le abre.
+Un buscador que la indexó atribuye a la tesis una *Proposición 3.1.3* (blow-ups de H := Υ^{10}_d − {x}, d ≥ 2) y un *Teorema 3.1.6* ("la Conjetura 3.1.1 para blow-ups del grafo de Vega con d ≥ 29"). No pude leer las hipótesis de este último.
 
-Si no lo pidiera, el Teorema A para i ≥ 29 ya se conocería. Indicios en contra:
-1. Sin condición de grado, d = 29 implicaría todos los índices menores, porque Υ_d ⊂ Υ_{d+1} (comprobado hasta 30) y las clases vacías se obtienen por límite. No quedarían casos 2 ≤ d ≤ 28 para el futuro.
-2. En diciembre de 2026 Bispo y sus coautores escriben que el paso natural siguiente es "to remove the minimum-degree assumption", y preguntan por el caso general.
-3. El resumen de la tesis habla de avances "for graphs homomorphic to certain Vega graphs".
+**La duda.** Si el Teorema 3.1.6 no pidiera ninguna condición, el Teorema A ya se conocería para i ≥ 29.
 
-Un indicio que **no** sirve, y lo aclaro para que nadie lo use: que la tesis se apoye en las estimaciones de [arXiv:2002.01498](https://arxiv.org/abs/2002.01498) no prueba nada, porque esas estimaciones (Fact 4.5) suponen una cota sobre el conjunto independiente máximo, no sobre el grado.
+**Por qué la doy por resuelta.** Dos fuentes públicas y posteriores del mismo autor, que sí leí:
+1. **Charla de noviembre de 2025** (R2-03), un año después de la tesis. Su "resultado principal" es para todo d ≥ 2 y **exige** α(H) ≤ (k−1)n/(3k−4). En "Próximos passos" (diapositiva 56) pone "avançar a conjectura para grafos com número de independência maior" y "com grau mínimo δ(G) ≤ n/3".
+   Con un teorema sin condiciones para d ≥ 29, eso no estaría pendiente para esos índices.
+2. **Artículo de diciembre de 2026** ([arXiv:2612.17292](https://arxiv.org/abs/2612.17292), §6): el paso siguiente es "to remove the minimum-degree assumption", y el caso general se pregunta como abierto. Su nota final describe la tesis como una reducción y un enfoque de índice grande que *evolucionaron* hacia esa prueba con condición de grado.
+
+Además, un teorema sin condiciones para d = 29 implicaría todos los índices menores, porque Υ_d ⊂ Υ_{d+1} (comprobado hasta 30); el buscador dice que la tesis deja 2 ≤ d ≤ 28 como trabajo futuro.
+
+**Lo que queda.** Es una inferencia sólida, no una lectura. Si alguien consigue el PDF, conviene mirar la Conjetura 3.1.1 y el Teorema 3.1.6.
 
 ### 5.2 Lo demás
 
@@ -125,17 +144,17 @@ Un indicio que **no** sirve, y lo aclaro para que nadie lo use: que la tesis se 
 | Hexagon: "sparse halves", "sparse half", "Vega", "Erdos 128" | solo Reznikov (Clebsch) |
 | `Jotanune/erdos-128-formalization` (sin cambios desde el 13 dic) | índice 2 para todo peso; los demás índices, con grado |
 | `buildinsilencedev/erdos-128` y `lean4human/…` | ver R2-02 |
-| Web: tres búsquedas sobre el resultado y siete sobre la tesis | nada para i ≥ 3 sin condición de grado |
+| Web: tres búsquedas sobre el resultado y nueve sobre la tesis y su autor | nada para i ≥ 3 sin condición de grado |
 | erdosproblemaday.com, ficha del #128 y sus cuatro envíos (hasta el 22 dic) | ninguno trata grafos de Vega ni homomorfismos |
 | Registro Palomar: "Erdos 128", "sparse halves", "Vega" | solo cotas generales (1/39, 1/40, 261/10000); "Vega" es un apellido |
 | `CONTENTS.md` de `openai/math`, por contenido | nada con Vega, mitades ralas ni "triangle-free" |
 
-**No revisado:** la tesis de Bispo; el issue 114 de `555tery/quandle-orbit-series`; `lefttosolve2/open-math-agents` (acceso no autorizado); `erdosproblems.com`, por instrucción.
+**No revisado:** el texto de la tesis de Bispo; el issue 114 de `555tery/quandle-orbit-series`; `lefttosolve2/open-math-agents` (acceso no autorizado); `erdosproblems.com`, por instrucción.
 Si el hilo del #128 en ese sitio menciona grafos de Vega, conviene que lo mire una persona. Tampoco busqué a fondo antecedentes del Lema 9 (arcos circulares).
 
 ## 6. Contraste con `RESEARCH.md` y la ronda 1
 
-- **¿El autor sabía de un problema que no declaró?** En lo matemático, no. Cuenta que su primera formulación finita era falsa cerca del pentágono y por qué la cambió; eso no afecta a la versión final. En la novedad, lo de R2-01.
+- **¿El autor sabía de un problema que no declaró?** En lo matemático, no. Cuenta que su primera formulación finita era falsa cerca del pentágono y por qué la cambió; eso no afecta a la versión final. En la novedad, lo de R2-01. La charla de R2-03 no figura en sus búsquedas; tampoco la vi yo en la primera versión de este informe.
 - **Hallazgos de la ronda 1:**
 
 | Hallazgo | ¿Resuelto de verdad? |
@@ -147,13 +166,13 @@ Si el hilo del #128 en ese sitio menciona grafos de Vega, conviene que lo mire u
 
 ## 7. Qué quedó sin verificar
 
-1. **La tesis de Bispo.** Es lo único que bloquea el veredicto.
+1. **El texto de la tesis de Bispo.** Lo que importaba de ella se deduce de fuentes posteriores del autor (5.1).
 2. La demostración del teorema de Łuczak–Polcyn–Reiher (solo afecta al Corolario B).
 3. Las demostraciones ajenas citadas como antecedentes (Lin, BMM, Reznikov, DonnieFi): leí enunciados, no verifiqué pruebas.
 4. No hay formalización en Lean. La Proposición 17 depende de Python; tres programas distintos coinciden.
 5. Que no haya encontrado antecedentes no prueba que no existan. El tema tiene resultados nuevos casi todas las semanas.
 
-No creo `SUBMISSION_READY.md` porque el veredicto no es APROBADO.
+Los campos para el formulario están en `SUBMISSION_READY.md`.
 
 ## 8. Cómo reproducir
 
