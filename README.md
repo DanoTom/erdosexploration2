@@ -7,8 +7,9 @@ one of the labels [DEMOSTRADO] (proved), [CERTIFICADO] (exhaustive or certificat
 computation), [CONDICIONAL] (conditional), [NUMÉRICO] (numerical evidence only) or [CONJETURA] (conjecture).
 The working notes (`PROBLEM.md`, `RESEARCH.md`) are in Spanish.
 
-**Status (2026-12-23):** partial result. The open problem itself is **not** solved. The first independent audit found no mathematical error and **rejected the novelty claims**; they are
-corrected. Theorem A below was proved after that audit and waits for a new one.
+**Status (2026-12-23):** partial result. The open problem itself is **not** solved. The first audit found no mathematical error and **rejected the novelty claims**; they were
+corrected. Theorem A below was proved after that. The second audit (commit `401dabf`) found no error in it and approved it **for human review**, with three minor corrections of credits, which are made. Its report is `audit/ronda-2/INFORME.md`
+in the branch `claude/cool-knuth-5bzd8l`. Both audits were done by a separate AI session. **No mathematician has reviewed the proof.**
 
 > **Theorem A.** Every graph homomorphic to a Vega graph, of any index, has a sparse half: ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
