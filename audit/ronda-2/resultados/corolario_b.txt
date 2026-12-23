@@ -1,0 +1,11 @@
+i=2: LPR = BMM con el mapa del borrador; sin triangulos; Upsilon_2 inducido en Upsilon_3 sin los interiores [2, 5, 7]
+i=3: LPR = BMM con el mapa del borrador; sin triangulos; Upsilon_3 inducido en Upsilon_4 sin los interiores [3, 7, 10]
+i=28: LPR = BMM con el mapa del borrador; sin triangulos; Upsilon_28 inducido en Upsilon_29 sin los interiores [28, 57, 85]
+i=30: LPR = BMM con el mapa del borrador; sin triangulos; Upsilon_30 inducido en Upsilon_31 sin los interiores [30, 61, 91]
+maximales sin triangulos (i=2..8): True
+Upsilon_2 cumple D1, D2, D3: [True, True, True] 0s
+Upsilon_3 cumple D1, D2, D3: [True, True] 0s
+control: Upsilon_2 -> Upsilon_3 - r_0: si
+Upsilon_2 -> Upsilon_2 - x: NO
+Upsilon_2 -> Upsilon_3 - x: NO
+Upsilon_2 -> Upsilon_4 - x: NO

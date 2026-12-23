@@ -1,0 +1,43 @@
+mutaciones: {'ambos_aceptan': 108, 'ambos_rechazan': 592} diferencias: 0 | autor acepta y auditor rechaza: 0
+dirigidas:
+  control: candidato * con peso 0 (valido)   autor: ACEPTA    auditor: ACEPTA    
+  suma de pesos distinta de 1                autor: rechaza   auditor: rechaza   the weights do not add up to 1
+  peso negativo compensado                   autor: rechaza   auditor: rechaza   negative multiplier
+  hoja sin multiplicadores                   autor: rechaza   auditor: rechaza   negative coefficient
+  solo f = mu/2                              autor: rechaza   auditor: rechaza   negative coefficient
+  hoja vacia con D = 0                       autor: rechaza   auditor: rechaza   bad leaf
+  D booleano                                 autor: rechaza   auditor: rechaza   bad leaf
+  indice negativo en c                       autor: rechaza   auditor: rechaza   bad product
+  indice fuera de rango en c                 autor: rechaza   auditor: rechaza   bad product
+  relacion con indice -1                     autor: rechaza   auditor: rechaza   bad inequality
+  forma derivada negativa sin prueba         autor: rechaza   auditor: rechaza   a condition is not proved on the cell
+  prueba con denominador 0                   autor: rechaza   auditor: rechaza   bad proof of a condition
+  prueba con denominador negativo            autor: rechaza   auditor: rechaza   bad proof of a condition
+  prueba con multiplicador negativo          autor: rechaza   auditor: rechaza   bad multiplier
+  arco sin bloques                           autor: rechaza   auditor: rechaza   bad order
+  arco con bloques repetidos                 autor: rechaza   auditor: rechaza   bad order
+  conjunto libre -1                          autor: rechaza   auditor: rechaza   bad order
+  arco sin prueba de masa                    autor: rechaza   auditor: rechaza   a condition is not proved on the cell
+  cuadrado con signo negativo                autor: rechaza   auditor: rechaza   bad square
+  campo desconocido                          autor: rechaza   auditor: rechaza   bad leaf
+  hoja disfrazada de corte                   autor: rechaza   auditor: rechaza   KeyError: 'D'
+  nodo inalcanzable                          autor: rechaza   auditor: rechaza   unreachable cells
+  corte sin hijos                            autor: rechaza   auditor: rechaza   missing cell 011011
+  raiz: L2 con bloques que se tocan          autor: rechaza   auditor: rechaza   root set not independent
+  raiz: simetria fuera de la orbita          autor: rechaza   auditor: rechaza   symmetry form not justified
+  raiz: corte invertido parcial              autor: rechaza   auditor: rechaza   unknown root form
+  raiz: simetria con un grado medio          autor: rechaza   auditor: rechaza   unknown root form
+  raiz: forma nula                           autor: rechaza   auditor: rechaza   unknown root form
+  raiz: forma -s                             autor: rechaza   auditor: rechaza   unknown root form
+  raiz: a>=b y despues b>=a                  autor: rechaza   auditor: rechaza   symmetry form not justified
+  raiz: unidad por 2                         autor: rechaza   auditor: rechaza   bad coordinate form
+  lectura: clave repetida     autor/auditor: ['rechaza (Reject)', 'rechaza (Mal)']
+  lectura: NaN                autor/auditor: ['rechaza (Reject)', 'rechaza (Mal)']
+  lectura: Infinity           autor/auditor: ['rechaza (Reject)', 'rechaza (Mal)']
+  lectura: 4e2                autor/auditor: ['rechaza (Reject)', 'rechaza (Mal)']
+  lectura: 4.0                autor/auditor: ['rechaza (Reject)', 'rechaza (Mal)']
+  lectura: basura al final    autor/auditor: ['rechaza (JSONDecodeError)', 'rechaza (JSONDecodeError)']
+
+== otras semillas
+mutaciones: {'ambos_aceptan': 127, 'ambos_rechazan': 573} diferencias: 0 | autor acepta y auditor rechaza: 0
+mutaciones: {'ambos_aceptan': 108, 'ambos_rechazan': 592} diferencias: 0 | autor acepta y auditor rechaza: 0

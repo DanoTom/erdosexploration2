@@ -1,0 +1,6 @@
+== indice 2 (01201)
+01201                  max beta=0.019994715 (1/50=0.02) arranques=1198 evals=425312 enteros=5990 violaciones=0 w=0 14 86 86 0 87 1 73 0 0 87 1 0 
+== indice 3 (01201201)
+01201201               max beta=0.019748430 (1/50=0.02) arranques=161 evals=64319 enteros=805 violaciones=0 w=63 5 3 64 2 4 57 56 5 0 0 4 0 0 54 0 
+== indice 4 (01201201201)
+01201201201            max beta=0.019406292 (1/50=0.02) arranques=13 evals=7964 enteros=65 violaciones=0 w=82 0 86 1 62 80 27 7 0 2 82 0 0 4 0 0 0 6 0 

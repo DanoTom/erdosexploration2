@@ -1,0 +1,2 @@
+formas raiz: 123 {'L2': 23, 'L3': 2, 'sim': 6, 'L1': 12, 'L4': 18, 'L5': 18, 'L6': 18}
+archivos: 277 cortes: 9011 hojas: 9012 -> VALIDO

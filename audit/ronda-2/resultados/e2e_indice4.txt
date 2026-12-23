@@ -1,0 +1,1 @@
+semilla 102 i = 4 {'empates': 934, 'arco no aplica': 609, 'arco ok': 1387, 'ok por bloques': 3116, 'ok por arco': 378} hojas distintas 808 peor costo/s^2 = 0.015600

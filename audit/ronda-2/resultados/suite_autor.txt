@@ -1,0 +1,45 @@
+Salida de 'bash verify.sh' desde un clon limpio del commit 401dabf (recortada: principio y final)
+== A. polynomial identities of Lemma 4
+ok    C1' (b) = 3/4 - a - b
+ok    C1 at b=a is (a/2)(1/2-a)
+ok    (b/2)h + uh + h^2/4 = bc/2 + c^2/4 + u(c-b)/2 - (3/4)u^2
+[...]
+    total leaves: 161923
+RESULT: ALL CORES WITH AT MOST 13 VERTICES CERTIFIED (70s)
+== D. Vega graphs of every index: self-test of the verifier, then the complete certificate
+  genuine part accepted
+  constant     rejected (negative coefficient)
+  missing      rejected (missing cell 0011100011)
+  weight       rejected (the weights do not add up to 1)
+  product      rejected (negative coefficient)
+  negative     rejected (negative multiplier)
+  half         rejected (a condition is not proved on the cell)
+  arc          rejected (a condition is not proved on the cell)
+  derived      rejected (a condition is not proved on the cell)
+  repeated     rejected (bad order)
+  inside       rejected (the free set is not free)
+  twice        rejected (bad strategy)
+  notfree      rejected (the free set is not free)
+  relation     rejected (negative coefficient)
+  split        rejected (a condition is not proved on the cell)
+  square       rejected (bad square)
+  float        rejected (bad leaf)
+  extra        rejected (bad leaf)
+  root         rejected (root set not independent)
+  mean         rejected (unknown root form)
+  symmetry     rejected (symmetry form not justified)
+  all parts cover the root cell, and not if one is removed or repeated: True
+ACCEPT: 277 parts, 9012 leaves, 123 root forms
+== E. Vega: formulas of the verifier against random weighted words (a test, not part of the proof)
+OK {'configurations': 40, 'inequalities': 3440, 'halves': 480, 'orders': 246, 'arcs_equal': 9, 'mean_equal': 328}
+EVERYTHING VERIFIED
+
+real	1m33.135s
+user	4m25.502s
+sys	0m1.787s
+exit 0
+
+stageB/vega/second_verifier_vega.py (no forma parte de verify.sh):
+parts present 277, checked 277, accepted leaves 9012 / ACCEPT / 58.8 s
+stageB/vega/semantic_test.py 77 60 (semilla del auditor):
+OK {'configurations': 60, 'inequalities': 5160, 'halves': 720, 'orders': 369, 'arcs_equal': 11, 'mean_equal': 440}

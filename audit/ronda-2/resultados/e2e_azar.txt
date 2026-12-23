@@ -1,0 +1,1 @@
+semilla 101 i = palabras al azar {'empates': 771, 'ok por bloques': 3070, 'arco ok': 720, 'ok por arco': 211, 'alpha>=2/5': 719, 'arco no aplica': 523} hojas distintas 1064 peor costo/s^2 = 0.017594
