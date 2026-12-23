@@ -122,7 +122,11 @@ Resultado buscado: *todo grafo homomorfo a un grafo de Vega, de cualquier índic
 
 | Fuente | Cómo se buscó | Qué hay |
 |---|---|---|
-| Left to Solve, paso `Erdos128.erdos_128.R2.H2.R2.H2.R1.H2` (todo índice i ≥ 3) | página del paso | figura como "open step"; el último intento, de hace 8 días, lo devolvió por demasiado difícil. Vuelto a mirar el 22 de diciembre cerca de las 23:05 UTC: sigue sin solución verificada ("No verified solution yet") |
+| Left to Solve, paso `Erdos128.erdos_128.R2.H2.R2.H2.R1.H2` (todo índice i ≥ 3) | página del paso | figura como "open step"; el último intento, de hace 8 días, lo devolvió por demasiado difícil. Vuelto a mirar el 22 de diciembre cerca de las 23:05 UTC y el 23 cerca de las 02:28 UTC: sigue sin solución verificada ("No verified solution yet") |
+| Left to Solve, paso `Erdos128.erdos_128.R2.H2`, que figura como probado (28 nov 2026) | página del paso, leída por un subagente el 23 de diciembre | **no** cubre el Teorema A: tiene como hipótesis grado mínimo mayor que n/3 (y otras condiciones). Su variante sin condición de grado para todo índice (`R2.H2.R2.H2`) figura abierta |
+| Web, búsqueda extendida, 2 consultas el 23 de diciembre | "Vega graph" + "sparse half" + todo índice; #128 resuelto | ninguna prueba para todo índice sin condición de grado |
+| GitHub `555tery/quandle-orbit-series`, issue 114 | solo el título, en el buscador: "sparse halves, multiplicativity, adaptive flag certificates and finite-dimensional reduction" | **NO REVISADO**: está fuera del acceso de esta sesión; el título no menciona Vega |
+| GitHub `lluiseriksson/erdos-128-sparse-halves`, `cormundus/erdos-128-census`, `BeaconLight-Research/erdos-170-19-610-certified-proofs`, `Eno654/erdos-128-sparse-halves-lean4` | solo la descripción del buscador | **NO REVISADOS**; las descripciones hablan de cotas generales y de grafos concretos, no de Vega |
 | arXiv | "sparse halves" (5), "sparse half" (3), "Vega graphs" (3) | solo Bispo–Mendonça–Mota, que lo deja como pregunta abierta |
 | Zenodo | "sparse halves" (11), "sparse half" (3), "Vega graph(s)" (3) | Lin y otros con grado mínimo; van Diest (25429636) clasifica los grafos con grado mínimo ≥ n/3, no trata mitades ralas; van Diest (25523606) trata densidad ≤ 0,1956 o ≥ 0,391 y α ≥ (2/5 − ε)n |
 | Hexagon | "sparse halves", "Vega" | solo Clebsch |

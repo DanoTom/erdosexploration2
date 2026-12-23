@@ -7,16 +7,20 @@ one of the labels [DEMOSTRADO] (proved), [CERTIFICADO] (exhaustive or certificat
 computation), [CONDICIONAL] (conditional), [NUMÉRICO] (numerical evidence only) or [CONJETURA] (conjecture).
 The working notes (`PROBLEM.md`, `RESEARCH.md`) are in Spanish.
 
-**Status (2026-12-22):** partial result. The first independent audit found no mathematical error and **rejected the novelty claims**, which are
-corrected now. Work in progress: Vega graphs of every index (`RESEARCH.md`, section 9). The open problem itself is **not** solved.
+**Status (2026-12-23):** partial result. The open problem itself is **not** solved. The first independent audit found no mathematical error and **rejected the novelty claims**; they are
+corrected. Theorem A below was proved after that audit and waits for a new one.
 
-> **Theorem.** Let F be a triangle-free graph with at most 13 vertices, or the Clebsch graph (16 vertices). Every graph on n ≥ 1
-> vertices that is homomorphic to F has ⌊n/2⌋ vertices spanning at most n²/50 edges.
+> **Theorem A.** Every graph homomorphic to a Vega graph, of any index, has a sparse half: ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
-**Much of this was already known.** The Clebsch graph is due to Reznikov (17 December 2026) and the Vega graphs of index 2 were proved on Left to
-Solve (12 December 2026). Of the 41 core graphs with at most 13 vertices, we found no earlier proof for 26. See section 10 of the draft and
-`stageB/prior_coverage.py`. The statement, its relation to the problem, the proof and
-the table of claims are in [`DRAFT_PROOF.md`](DRAFT_PROOF.md). The proof is computer-assisted.
+This answers yes to the question asked at the end of Bispo–Mendonça–Mota, arXiv:2612.17292. The case of index 2 was known (Left to Solve, 12 December 2026), and so was every
+index under the condition that the minimum degree is greater than n/3 (Lin; Bispo, Mendonça and Mota). We found no earlier proof for index 3 or more without that condition; two repositories that could matter could not be opened (section 11 of the draft).
+
+> **Theorem 1.** Let F be a triangle-free graph with at most 13 vertices, or the Clebsch graph (16 vertices). Every graph homomorphic to F has a sparse half.
+
+**Much of Theorem 1 was already known.** The Clebsch graph is due to Reznikov (17 December 2026). Of the 41 core graphs with at most 13 vertices, we found no earlier proof for 26. See section 11 of the draft and
+`stageB/prior_coverage.py`.
+
+The statements, their relation to the problem, the proofs and the table of claims are in [`DRAFT_PROOF.md`](DRAFT_PROOF.md). Both proofs are computer-assisted.
 
 ## Verify everything
 
@@ -27,8 +31,9 @@ bash verify.sh
 ```
 
 It checks the polynomial identities of Lemma 4, tests the verifier on a genuine certificate, eleven tampered copies and a forged file, enumerates all
-cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them and for the Clebsch graph. The last
-line must be `EVERYTHING VERIFIED`. It takes about 1.5 minutes on 4 idle cores. The clone downloads about 170 MB.
+cores with up to 13 vertices from scratch, and verifies one exact certificate for each of them and for the Clebsch graph. Then it tests the verifier for Theorem A on altered copies, verifies the certificate of Theorem A
+(9012 leaves), and compares its formulas with random weighted words. The last
+line must be `EVERYTHING VERIFIED`. It takes about 2 minutes on 4 idle cores. The clone downloads about 200 MB.
 
 ## The problem
 
@@ -36,7 +41,7 @@ Erdős Problem #128 (US$250): every triangle-free graph on n vertices has
 ⌊n/2⌋ vertices spanning at most n²/50 edges. This is the contrapositive of the
 statement in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/128.lean).
 The constant is sharp (balanced blow-ups of C5 and of the Petersen graph). The
-question under attack now is the one posed at the end of Bispo–Mendonça–Mota,
+question answered by Theorem A is the one posed at the end of Bispo–Mendonça–Mota,
 arXiv:2612.17292: does every graph homomorphic to a Vega graph contain a sparse half?
 See `PROBLEM.md` for the exact statements, the state of the art, the collision search and the goals.
 
@@ -48,14 +53,14 @@ See `PROBLEM.md` for the exact statements, the state of the art, the collision s
 | `RESEARCH.md` | Status block, base lemmas, strategies, results table, failed attempts, next steps (Spanish) |
 | `selection/filter.py` | Stage A1 filter of the community database (533 problems on 2026-12-22) |
 | `selection/scan_activity.py`, `selection/activity_snapshot_2026-12-22.tsv` | Activity snapshot of the 533 problems (forum claims, tracker submissions, LLM-attempt tracker) |
-| `DRAFT_PROOF.md` | The result, its complete proof, table of claims, limitations |
+| `DRAFT_PROOF.md` | The results, their complete proofs, table of claims, limitations |
 | `verify.sh` | Single command that re-checks everything the proof relies on |
 | `stageB/verify_cells.py`, `verify_all.py`, `enumerate_cores.py`, `named_graphs.py`, `check_razborov_algebra.py` | Independent checkers (standard library, exact arithmetic) |
 | `stageB/prior_coverage.py` | Which cores were already covered by published results |
-| `stageB/vega/` | Work in progress on Vega graphs of every index. It proves nothing yet |
+| `stageB/vega/` | Theorem A: exact verifier, certificate, format description, search programs |
 | `stageB/second_verifier.py` | Optional second verifier, written from scratch by a separate reviewer (needs `networkx`) |
 | `stageB/third_verifier.cpp` | Optional third verifier in C++, written by the referee of the second review; checks all files in about half a minute on 4 cores |
-| `stageB/checkpoints/vega3/` | Unfinished work on the Vega graph of index 3. It proves nothing yet and no claim uses it |
+| `stageB/checkpoints/vega3/` | Unfinished direct attack on the Vega graph of index 3, superseded by Theorem A. It proves nothing and no claim uses it |
 | `stageB/forged/` | A false certificate that must be rejected |
 | `stageB/certificates/`, `stageB/CERTIFICATE_FORMAT.md` | One exact certificate per core, and the file format |
 | `stageB/src/`, `stageB/count_mtf.py`, `stageB/results/` | Untrusted search programs, an extra cross-check of the core lists, logs |

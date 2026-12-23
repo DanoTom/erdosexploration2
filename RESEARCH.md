@@ -2,10 +2,10 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Dónde estamos (2026-12-22):** la auditoría, ronda 1, rechazó la entrega por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Los textos ya están corregidos. El usuario eligió **atacar Vega para todo índice i** (pregunta de BMM §6). **Leer la §9: ahí está la idea nueva, el problema finito al que se reduce y cómo seguir.** Todavía no está probado.
-- **Resultado ya certificado:** todo grafo homomorfo a un grafo sin triángulos con a lo sumo 13 vértices, o al grafo de Clebsch, tiene una mitad rala. Es un parcial del #128 y en gran parte ya se conocía: Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026). Sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`).
-- **Demostración:** `DRAFT_PROOF.md`. La parte computada son 42 certificados exactos (161.923 hojas) en `stageB/certificates/`. Los verifica `bash verify.sh`, en 1,5 a 4 minutos en 4 núcleos. Corrido desde un clon limpio: `EVERYTHING VERIFIED`.
-- **Sin terminar, no es parte del resultado:** Υ₃ (Vega de índice 3, 16 vértices), 137 de 400 subárboles. Ver §7.
+- **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. Falta la auditoría de una sesión nueva. Es un parcial del #128: el problema sigue abierto.
+- **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
+- **Historia:** la auditoría, ronda 1, rechazó la entrega anterior por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Del Teorema 1 ya se conocían Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026); sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`). Después el usuario eligió atacar Vega para todo índice.
+- **Sin terminar, no es parte del resultado y ya no hace falta:** el ataque directo a Υ₃ (Vega de índice 3), 137 de 400 subárboles. El Teorema A lo cubre.
 - **Reglas:** no escribir en `audit/`; no enviar nada a erdosproblemaday.com/submit; no entrar a erdosproblems.com; etiquetar cada afirmación ([DEMOSTRADO], [CERTIFICADO], [CONDICIONAL], [NUMÉRICO], [CONJETURA]).
 
 ## 1. Marco común (definiciones y lemas base)
@@ -84,6 +84,9 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 | β ≤ 1/50 en los 24 núcleos con 13 vértices, incluido Υ₂ | [CERTIFICADO] | `stageB/verify_all.py 13` |
 | β ≤ 1/50 en el grafo de Clebsch, con pesos arbitrarios | [CERTIFICADO] | `stageB/verify_all.py 13`, archivo `k16_clebsch.jsonl.xz` |
 | Teorema 1 y Corolario 2 (Vega de índice 2) | [DEMOSTRADO], dadas las filas certificadas | `DRAFT_PROOF.md` §§1, 9 |
+| **Teorema A**: todo grafo homomorfo a un grafo de Vega de cualquier índice tiene una mitad rala | [DEMOSTRADO], dada la fila siguiente | `DRAFT_PROOF.md` §10 |
+| Proposición 17: el certificado de 9012 hojas es válido | [CERTIFICADO] | `stageB/vega/verify_vega.py` |
+| Corolario B: todo grafo sin triángulos con la propiedad D₄, y todo homomorfo a él, tiene una mitad rala | [CONDICIONAL] a Łuczak–Polcyn–Reiher, arXiv:2406.10745, Teorema 1.2 | `DRAFT_PROOF.md` §1 |
 | Corolario 3 (homomorfos a grafos sin triángulos y sin menor K₅) | [CONDICIONAL] a Naserasr–Nigussie–Škrekovski 2009, Teorema 16 | `DRAFT_PROOF.md` §1 |
 | En los 36 núcleos de 11 a 13 vértices el máximo hallado es 0.0200000, en C5, en Petersen o en combinaciones de C5 | [NUMÉRICO] | `stageB/results/explore_n*.txt` |
 
@@ -91,16 +94,17 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 
 ## 7. Qué sigue
 
-1. **Υ₃** (Vega de índice 3, 16 vértices, `named_graphs.vega(3)`). Cubriría todo el índice 3, porque las otras tres variantes son subgrafos. **Sin terminar: 137 de 400 subárboles** (21.092 hojas). Los subárboles que siguen pasan de 2.000 hojas cada uno, así que falta más de un día de cómputo en 4 núcleos (estimación gruesa). Punto de control en `stageB/checkpoints/vega3/`; por ahora no prueba nada. Para seguir: compilar `cellsearch.cpp` (§5) y correr ``stageB/src/split_run.sh <cellsearch> 'OhdL?m`gQTAc?G?FhQogs' stageB/checkpoints/vega3 400 4 <salida.xz>``; saltea lo ya hecho. Al terminar: copiar la salida a `stageB/certificates/`, agregar `("Vega 3", vega(3))` a `NAMED` en `stageB/named_graphs.py` y ampliar el Teorema 1.
-2. Los 91 núcleos de 14 vértices: mismo método; costo sin medir, seguramente bastante mayor que el de los 24 de 13.
-3. Para todo índice i: en curso, §9.
-4. Formalizar en Lean los Lemas 1 a 6 y el verificador. Hoy no hay nada en Lean.
+1. **Auditoría del Teorema A** por una sesión nueva. Lo más delicado: Lemas 9 a 14 y 16 del borrador, y `stageB/vega/verify_vega.py`.
+2. Formalizar en Lean. Hoy no hay nada en Lean. Lo más corto sería el Lema 9 (arcos) y el verificador.
+3. Usar el Teorema A para la conjetura general: hace falta una razón para que un contraejemplo tenga estructura de Vega. No tengo esa razón; no hay nada probado ahí.
+4. Los 91 núcleos de 14 vértices: mismo método que los de 13; costo sin medir.
+5. El ataque directo a Υ₃ (`stageB/checkpoints/vega3/`) quedó superado: el Teorema A cubre el índice 3.
 
-## 9. Vega para todo índice (en curso)
+## 9. Vega para todo índice (Teorema A)
 
 **Meta.** Todo grafo homomorfo a un grafo de Vega Υ_i, para cualquier i, tiene una mitad rala. Es la pregunta de BMM §6, sin condición de grado. Al 22 de diciembre Left to Solve la tiene abierta para i ≥ 3.
 
-**Estado.** La reducción a un problema finito está probada abajo. El problema finito se está certificando por computadora. **Hasta que `stageB/vega/verify_vega.py` acepte un certificado completo, no hay teorema.**
+**Estado.** Cerrado. La reducción a un problema finito está probada abajo y en el borrador, y `stageB/vega/verify_vega.py` acepta el certificado completo: 9012 hojas en 277 partes.
 
 ### 9.1 Los grafos de Vega como palabras
 Los vértices interiores de Υ_i forman una palabra r t u r t u … Con los tipos r, t, u numerados 0, 1, 2 (módulo 3), dos letras x antes que y son adyacentes si y solo si tipo(y) = tipo(x) + 1. Hay ocho vértices exteriores: a, b, c, u, v, w, x, y. Los tipos 0, 1, 2 se unen a {a,u}, {b,v}, {c,w}. Entre exteriores: x–y; x con a, b, c; y con u, v, w; y a–v, a–w, b–u, b–w, c–u, c–v. Trabajamos con **cualquier palabra finita** con pesos: así el índice desaparece.
@@ -112,7 +116,7 @@ Sea S un conjunto de vértices de masa total m > 0, puesto en un orden circular:
 Como G es no decreciente, el integrando es positivo solo en un tramo inicial [x, x+V], con 0 ≤ V ≤ h. Queda c(x) ≤ hV − V²/2 − ∫_x^{x+V} g.
 Si h ≤ ḡ, algún p tiene g(p) ≥ h y el arco que empieza ahí cuesta 0. Si h > ḡ, definimos x_{j+1} = x_j + V(x_j) y sumamos N pasos. Con L = ΣV_j valen ΣV_j² ≥ L²/N y ∫ g ≥ (L/m − 1)·m·ḡ = (L − m)ḡ sobre el tramo recorrido. Entonces Σ c(x_j) ≤ (h − ḡ)L − L²/(2N) + mḡ ≤ N(h − ḡ)²/2 + mḡ. Algún arco cuesta a lo sumo ½(h − ḡ)² + mḡ/N. Como c es continua en un círculo compacto, su mínimo es a lo sumo ½(h − ḡ)². ∎
 
-*Uso.* Sea O un conjunto independiente sin vecinos en S, y s la masa total del grafo. Se toma O completo más un arco de S de longitud h = s/2 − w(O), y el costo no cambia. Si 0 ≤ h ≤ m y m(3s/10 − w(O)) ≤ ∫g, entonces h − ḡ ≤ s/5 y el costo es a lo sumo s²/50. Esta condición es cuadrática en los pesos. Generaliza el promedio de intervalos de BMRS (arXiv:1609.05712, §3). No busqué todavía antecedentes del lema en esta forma.
+*Uso.* Sea O un conjunto independiente sin vecinos en S, y s la masa total del grafo. Se toma O completo más un arco de S de longitud h = s/2 − w(O), y el costo no cambia. Si 0 ≤ h ≤ m y m(3s/10 − w(O)) ≤ ∫g, entonces h − ḡ ≤ s/5 y el costo es a lo sumo s²/50. Esta condición es cuadrática en los pesos. Generaliza el promedio de intervalos de BMRS (arXiv:1609.05712, §3). Busqué antecedentes del lema en esta forma y no encontré (`PROBLEM.md` §6 quater).
 
 ### 9.3 Reducción a un problema finito [DEMOSTRADO]
 Está completa en `DRAFT_PROOF.md` §10 (Lemas 8 a 16). En pocas líneas:
@@ -128,7 +132,7 @@ Está completa en `DRAFT_PROOF.md` §10 (Lemas 8 a 16). En pocas líneas:
 - `python3 stageB/vega/semantic_test.py` compara las fórmulas del verificador con palabras reales con pesos, en racionales exactos.
 
 ### 9.5 Cómo se encontró el certificado y cómo rehacerlo
-`stageB/vega/README.md` tiene el formato y los pasos. Hay dos motores: `src/vegasearch.cpp` (formulación con pesos de aristas, rápido, cerró casi todo) y `src/vegalift.cpp` (grados promedio, más lento, necesario cerca del pentágono parejo). `src/translate.py` pasa los certificados del primero al formato del segundo de manera exacta. Nada de `src/` es confiable ni hace falta que lo sea: decide `verify_vega.py`.
+`stageB/vega/README.md` tiene el formato y los pasos. Hay dos motores: `src/vegasearch.cpp` (formulación con pesos de aristas, rápido, cerró 257 de las 277 partes) y `src/vegalift.cpp` (grados promedio, más lento, necesario cerca del pentágono parejo; cerró las otras 20). Donde el máximo es exactamente 1/50 el paso final lo resuelve HiGHS (`src/hi3.py`), porque el método propio daba vueltas entre soluciones empatadas. `src/translate.py` pasa los certificados del primero al formato del segundo de manera exacta. Nada de `src/` es confiable ni hace falta que lo sea: decide `verify_vega.py`.
 
 ## 8. Revisión adversarial y respuestas
 
@@ -177,7 +181,7 @@ Qué comprobó con programas propios y aritmética exacta, sin encontrar violaci
 
 | # | Objeción | Gravedad | Respuesta |
 |---|---|---|---|
-| 1 | Faltaban 10 partes, y hay palabras reales con pesos que caen en esas zonas | **BRECHA**, esperada en ese momento | Ver el estado en §9 |
+| 1 | Faltaban 10 partes, y hay palabras reales con pesos que caen en esas zonas | **BRECHA**, esperada en ese momento | Cerrada: el certificado tiene las 277 partes y los dos verificadores lo aceptan completo. El revisor no vio esas 10 |
 | 2 | El formato no describía las hojas vacías (W3), y nada las probaba | **BRECHA de documentación** | Se quitó ese caso del texto y del programa: ninguna hoja lo usa. Un archivo que lo use ahora se rechaza |
 | 3 | Los cuadrados admitían listas vacías en lugar de ceros. No encontró cómo aprovecharlo | cosmética | Corregido: todo coeficiente debe ser entero. Prueba nueva `square` en el autotest |
 | 4 | Si el sistema mata un proceso, el programa quedaba esperando | cosmética | Corregido: responde REJECT |

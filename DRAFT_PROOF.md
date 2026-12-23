@@ -1,4 +1,4 @@
-# Sparse halves in blow-ups of small triangle-free graphs and of the Clebsch graph
+# Sparse halves in graphs homomorphic to Vega graphs of every index, and to small triangle-free graphs
 
 ## 1. Statement and relation to the problem
 
@@ -7,6 +7,27 @@ spans more than n²/50 edges. Must G contain a triangle? Equivalently (the *spar
 triangle-free graph on n vertices has a set of at least ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
 For a graph G on n ≥ 1 vertices, a **sparse half** is a set of exactly ⌊n/2⌋ vertices of G spanning at most n²/50 edges. (Deleting vertices from a set never adds edges, so "at least" and "exactly" give the same conjecture.)
+All graphs in this document are finite.
+
+**Theorem A.** Let Υ be a Vega graph of any index i ≥ 2, that is, one of Υ_i, Υ_i − y, Υ_i − r_0, Υ_i − {y, r_0} in the notation of Bispo, Mendonça and Mota (arXiv:2612.17292, Section 2; the definition is repeated in Section 10.1 below).
+Then every graph homomorphic to Υ has a sparse half.
+
+This answers affirmatively the question in Section 6 of that paper: "does every graph homomorphic to a Vega graph contain a sparse half?" There is no condition on the degrees and no condition on n. The paper proves the statement for blow-ups with
+minimum degree greater than n/3 (its Theorem 1.2; earlier Lin, Zenodo 23664492), and the case i = 2 was known (Section 11).
+
+**Corollary B [CONDICIONAL]** (conditional on a theorem that we cite)**.** Assume the following theorem. (We read it in the arXiv preprint, version 1, of 15 June 2024; we did not check whether it has appeared in a journal.)
+
+> (ŁPR) T. Łuczak, J. Polcyn, Chr. Reiher, *Strong Brandt–Thomassé theorems*, arXiv:2406.10745, Theorem 1.2: "A maximal triangle-free graph satisfies D₄ if and only if it is a blow-up of either an Andrásfai or a Vega graph."
+> Here a graph H satisfies D₄ if for every m ∈ {1,2,3,4} and every sequence x_1, …, x_{3m} of (not necessarily distinct) vertices of H there is a vertex adjacent to x_i for at least m + 1 of the indices i.
+
+Let H be a triangle-free graph with at least one vertex that satisfies D₄. Then every graph homomorphic to H, and in particular H itself, has a sparse half.
+*Proof.* Add edges to H, on the same vertex set, until it is a maximal triangle-free graph H'. Adding edges keeps property D₄. By (ŁPR), H' is a blow-up of an Andrásfai graph Γ_i (i ≥ 1) or of a Vega graph in the sense of that paper, so H' has a homomorphism to that graph. It remains to see that this graph is a subgraph of some Υ_i of Theorem A.
+In that paper Γ_i has the vertices 0, …, 3i−2, adjacent when their difference modulo 3i−1 lies in {i, …, 2i−1}. Send j ↦ r_j and i+j ↦ b_j for 0 ≤ j ≤ i−1, and 2i+j ↦ g_j for 0 ≤ j ≤ i−2. Two vertices of the same colour have difference at most i−1 or, modulo 3i−1, at least 2i, so they are not adjacent. For 0 ≤ j,k ≤ i−1: (i+k) − j lies in {i,…,2i−1} iff j ≤ k, and otherwise it lies in
+{1,…,i−1}. For (2i+l) − (i+k) the condition is k ≤ l in the same way. And (2i+l) − j lies in {i+1, …, 2i−1} if l < j, and in {2i, …, 3i−2} if l ≥ j. These are the edges of the graph Γ_i of Section 10.1. For i ≥ 2 it is an induced subgraph of Υ_i, and Γ_1 is one edge, contained in Υ_2.
+The Vega graph Υ_i^{00} of that paper is Γ_i plus a hexagon a v c u b w and two adjacent vertices x, y with x joined to a, b, c, y joined to u, v, w, and with {0,…,i−1}, {i,…,2i−1}, {2i,…,3i−2} joined to {a,u}, {b,v}, {c,w}. With a, b, c ↦ x_r, x_b, x_g and u, v, w ↦ y_r, y_b, y_g this is Υ_i. The other three Vega graphs there are obtained by deleting vertices, so they are also subgraphs of Υ_i. (There the deleted inner vertex is 2i−1, here it is r_0; the map j ↦ 2i−1−j modulo 3i−1 exchanges the two versions. The argument does not need this.)
+So H' has a homomorphism to some Υ_i. Every graph homomorphic to H is homomorphic to H', hence to Υ_i. Apply Theorem A. ∎
+
+Why this is labelled conditional: we did not check the proof of (ŁPR). What it says: a triangle-free graph on n vertices with minimum degree greater than n/3 satisfies D₄ by a counting argument, so the known result for minimum degree greater than n/3 (Bispo, Mendonça and Mota, arXiv:2612.17292, Theorem 1.1; earlier Lin, Zenodo 23664492) is a special case. (Σ_y |{i : x_i y ∈ E}| = Σ_i deg(x_i) > mn, so some y counts at least m + 1.) Property D₄ is kept when vertices are replaced by nonempty classes of any sizes, so it also holds for graphs in which some degrees are very small compared with n.
 
 **Theorem 1.** Let F be one of the following graphs:
  (a) a triangle-free graph with at most 13 vertices;
@@ -16,13 +37,10 @@ Let G be a graph on n ≥ 1 vertices that admits a homomorphism to F. Then G has
 Here n is arbitrary and there is no degree condition. In other words, the sparse halves conjecture holds for every
 graph G that is a subgraph of a blow-up of a triangle-free graph with at most 13 vertices, or of a blow-up of the Clebsch graph. The classes of the blow-up may have any sizes.
 
-**Corollary 2.** Let Υ be a Vega graph of index 2, that is, one of Υ₂, Υ₂−y, Υ₂−r₀, Υ₂−{y,r₀} in the notation of
-Bispo, Mendonça and Mota (arXiv:2612.17292, Section 2). Every graph homomorphic to Υ has a sparse half.
+**Corollary 2.** Let Υ be a Vega graph of index 2, that is, one of Υ₂, Υ₂−y, Υ₂−r₀, Υ₂−{y,r₀}. Every graph homomorphic to Υ has a sparse half.
 *Proof.* Υ has 13, 12, 12 or 11 vertices, and it is triangle-free (well known; `stageB/verify_all.py` checks it for the four graphs built from the definition in `stageB/named_graphs.py`). Apply Theorem 1(a). ∎
 
-This is the index-2 case of a question in Section 6 of that paper: "does every graph homomorphic to a Vega graph contain a
-sparse half?" **Corollary 2 is not new:** the index-2 case was proved in Lean on Left to Solve on 12 December 2026, before this work
-(Section 10). With minimum degree greater than n/3 the statement was known for every index (Lin; Bispo, Mendonça and Mota).
+This is the case i = 2 of Theorem A, with a different certificate. **Corollary 2 is not new:** the case i = 2 was proved in Lean on Left to Solve on 12 December 2026, before this work (Section 11).
 
 **Corollary 3 [CONDICIONAL].** Assume the following published theorem.
 
@@ -36,15 +54,15 @@ Let F be a finite triangle-free graph without a K₅-minor, for example any tria
 Why this is labelled conditional: we did not check the proof of (NNŠ). It uses the Four Colour Theorem and a theorem of Guenin (planar 5-graphs are 5-edge-colourable), which the paper cites as "to appear"; we could not open that source.
 What it says and what it does not: a large graph without a K₅-minor has few edges, so it has a sparse half for trivial reasons. The content is in the blow-ups: F may have any number of vertices, and its classes may have any sizes.
 
-**Much of Theorem 1 was already known**, including all of part (b). Section 10 lists what was known and by whom.
+**Much of Theorem 1 was already known**, including all of part (b). Section 11 lists what was known and by whom.
 
-**What this is not.** Theorem 1 is a *special case* of Problem #128. It does not solve the problem, and it does not
-improve the constant for general triangle-free graphs. The question about Vega graphs remains open for index i ≥ 3.
+**What this is not.** Theorem A and Theorem 1 are *special cases* of Problem #128. They do not solve the problem, and they do not improve the constant for general triangle-free graphs.
+
+**How to read this document.** The proof of Theorem A is Section 4 (weights), Section 6 (large independent sets) and Section 10. The proof of Theorem 1 is Sections 4 to 9. The two proofs share only Sections 4 and 6.
 
 ## 2. Status
 
-`PARTIAL`. The proof is complete, and it is computer-assisted: one step (Proposition 7) is a finite list of exact
-certificates checked by a program.
+`PARTIAL` with respect to Problem #128. The proofs of Theorem A and Theorem 1 are complete, and they are computer-assisted: Proposition 17 and Proposition 7 are finite lists of exact certificates checked by programs.
 
 ## 3. Table of claims
 
@@ -54,8 +72,19 @@ The labels are: [DEMOSTRADO] = complete written proof; [CERTIFICADO] = exhaustiv
 |---|---|---|
 | Lemma 1 (weights to graphs) | [DEMOSTRADO] | Section 4 |
 | Lemma 2 (homomorphisms) | [DEMOSTRADO] | Section 4 |
-| Lemma 3 (reduction to cores) | [DEMOSTRADO] | Section 5 |
 | Lemma 4 (independent set of weight ≥ 2/5) | [DEMOSTRADO]; the argument is Razborov's | Section 6; polynomial identities also in `stageB/check_razborov_algebra.py` |
+| **For Theorem A** | | |
+| Lemma 8 (Vega graphs are words with eight outer vertices) | [DEMOSTRADO] | Section 10.1 |
+| Lemma 9 (arcs of a circular order) | [DEMOSTRADO] | Section 10.2 |
+| Lemma 10 (normal form) | [DEMOSTRADO] | Section 10.3 |
+| Lemmas 11 and 12 (inequalities for the 26 numbers) | [DEMOSTRADO] | Section 10.3; formulas also compared with random weighted words in `stageB/vega/semantic_test.py` |
+| Lemmas 13 and 14 (the halves) | [DEMOSTRADO] | Section 10.4; same test |
+| Lemma 15 (symmetry), Lemma 16 (soundness of the certificate) | [DEMOSTRADO] | Sections 10.5 and 10.6 |
+| Proposition 17 (the certificate exists) | [CERTIFICADO] | `stageB/vega/verify_vega.py`, files in `stageB/vega/certificate/` |
+| Theorem A | [DEMOSTRADO], given Proposition 17 | Section 10.8 |
+| Corollary B (graphs with property D₄) | [CONDICIONAL] on (ŁPR) | Section 1 |
+| **For Theorem 1** | | |
+| Lemma 3 (reduction to cores) | [DEMOSTRADO] | Section 5 |
 | Lemma 5 (completeness of the enumeration) | [DEMOSTRADO] | Section 7 |
 | There are exactly 41 cores with 3 to 13 vertices | [CERTIFICADO] | `stageB/enumerate_cores.py` |
 | Lemma 6 (soundness of a cell certificate, symmetry included) | [DEMOSTRADO] | Section 8 |
@@ -63,7 +92,7 @@ The labels are: [DEMOSTRADO] = complete written proof; [CERTIFICADO] = exhaustiv
 | Theorem 1, Corollary 2 | [DEMOSTRADO], given the two [CERTIFICADO] rows | Sections 1 and 9 |
 | Corollary 3 (graphs without a K₅-minor) | [CONDICIONAL] on (NNŠ) | Section 1 |
 
-There are no conditional or numerical claims in the chain of proof of Theorem 1 and Corollary 2.
+There are no conditional or numerical claims in the chain of proof of Theorem A, Theorem 1 and Corollary 2.
 
 ## 4. Notation and the weighted problem
 
@@ -107,7 +136,7 @@ when uv ∈ E(F), and each class is independent. Then H has ⌊n/2⌋ vertices s
 an edge of G, then φ(x)φ(y) is an edge of F, so xy is an edge of H. Hence E(G) ⊆ E(H), and any set of vertices spans at
 most as many edges in G as in H. Lemma 1 gives the set. ∎
 
-It remains to prove that **every triangle-free graph F with at most 13 vertices is good, and that the Clebsch graph is good.**
+For Theorem A it remains to prove that **every Vega graph is good** (Section 10). For Theorem 1 it remains to prove that **every triangle-free graph F with at most 13 vertices is good, and that the Clebsch graph is good** (Sections 5 to 9).
 
 ## 5. Reduction to cores
 
@@ -353,9 +382,212 @@ Every core with 3 to 13 vertices is good, by Proposition 7 and Lemma 6; K₁ and
 
 **Sharpness.** The constant 1/50 cannot be lowered in Theorem 1(a). This is well known and is not used here: for C₅ with weights 1/5 each, every half costs at least 1/50 (exact computation in `pilot/`), and the balanced blow-ups of C₅ show it for graphs.
 
-## 10. What was known and what we did not find elsewhere
+## 10. Proof of Theorem A (Vega graphs of every index)
+
+From the previous sections this section uses only Section 4 (the definitions, Lemma 1 and Lemma 2) and, from Section 6, Lemma 4 and statement (3) inside its proof. Letters such as g, h and N are local: each lemma says what they mean in it. "Good" and β are defined in Section 4. The idea is that a Vega graph is a finite word plus eight outer
+vertices, and that cutting the word once, at half of its weight, leaves a bounded amount of information (26 numbers) that is enough to find a cheap half.
+
+### 10.1 Words
+
+Let ℤ/3 = {0,1,2} with addition modulo 3. A *word* is a finite sequence W = (t_1, …, t_N) with t_i ∈ ℤ/3; the t_i are its *letters* and t_i is the *type* of the letter in position i. The graph **F(W)** has N *inner* vertices, the positions 1, …, N, and eight *outer* vertices
+A_0, A_1, A_2, U_0, U_1, U_2, x, y. Its edges are:
+
+ (E1) inner positions p < q are adjacent exactly when t_q = t_p + 1;
+ (E2) an inner position p is adjacent to A_k and to U_k for k = t_p, and to no other outer vertex;
+ (E3) A_j and U_k are adjacent exactly when j ≠ k; x is adjacent to A_0, A_1, A_2 and y; y is adjacent to U_0, U_1, U_2 and x. There are no other edges between outer vertices.
+
+(In the programs A_0, A_1, A_2, U_0, U_1, U_2 are called a, b, c, u, v, w.)
+
+**Lemma 8.** (a) F(W) is triangle-free for every word W. (b) Every Vega graph of index i ≥ 2 is isomorphic to an induced subgraph of F(W_i), where W_i = (0,1,2,0,1,2,…,0,1) has length 3i − 1.
+
+*Proof.*
+(a) Three inner positions p < q < r cannot be pairwise adjacent: t_q = t_p + 1 and t_r = t_q + 1 give t_r = t_p + 2 ≠ t_p + 1. Two adjacent inner positions have different types, and an outer vertex is adjacent only to inner positions of one type, so no triangle has exactly
+two inner vertices. The outer neighbours of an inner position of type k are A_k and U_k, which are not adjacent by (E3), so no triangle has exactly one inner vertex. For outer triangles: the outer neighbours of x are A_0, A_1, A_2, y, and no two of them are adjacent; the outer neighbours of y are
+U_0, U_1, U_2, x, and no two of them are adjacent. So a triangle would lie inside {A_0,A_1,A_2,U_0,U_1,U_2}, but every edge there joins some A_j to some U_k.
+(b) We use the definition in Section 2 of arXiv:2612.17292. The Andrásfai graph Γ_i has vertices r_0..r_{i−1}, b_0..b_{i−1}, g_0..g_{i−2}; the pairs with the same letter are not adjacent, and
+r_j b_k is an edge iff j ≤ k, b_k g_l is an edge iff k ≤ l, g_l r_j is an edge iff l < j. The graph Υ_i is Γ_i plus vertices x_c, y_c for each colour c ∈ {r,b,g}, both joined to all vertices of colour c, with x_c y_d an edge iff c ≠ d, and two adjacent vertices x, y with x joined to x_r, x_b, x_g and y joined to y_r, y_b, y_g.
+Send r_j, b_k, g_l to the positions 3j+1, 3k+2, 3l+3 of W_i. This is a bijection onto the positions 1, …, 3i−1, and the types are 0, 1, 2.
+ Two positions of types 0 and 1 are adjacent iff the one of type 0 comes first: 3j+1 < 3k+2 iff j ≤ k. Positions of types 1 and 2 are adjacent iff the one of type 1 comes first: 3k+2 < 3l+3 iff k ≤ l. Positions of types 2 and 0 are adjacent iff the one of type 2 comes first: 3l+3 < 3j+1 iff l < j.
+ Send x_r, x_b, x_g to A_0, A_1, A_2, send y_r, y_b, y_g to U_0, U_1, U_2, and x, y to x, y. By (E2) and (E3) this is an isomorphism from Υ_i to F(W_i). The other Vega graphs of index i are Υ_i − y, Υ_i − r_0 and Υ_i − {y, r_0}, which are induced subgraphs of Υ_i. ∎
+
+So it is enough to prove that **F(W) is good for every word W** (Section 10.8).
+
+### 10.2 Arcs of a circular order
+
+**Lemma 9.** Let F be a graph, S a set of vertices with weights μ(v) ≥ 0 and total m = μ(S) > 0, and fix a cyclic order of S. Cut a circle of length m into consecutive half-open arcs K_v, v ∈ S, of lengths μ(v), in this cyclic order. For a real number t let v(t) be the vertex whose arc contains t modulo m.
+Let g(t) be the largest number g ∈ [0, m] such that the vertices v(y), y ∈ [t, t+g), are pairwise non-adjacent, and let ḡ = (1/m)∫_0^m g(t) dt. Then for every h with 0 ≤ h ≤ m there is a function f with 0 ≤ f ≤ μ on S, f = 0 outside S, Σ f = h and
+
+  Q_F(f) ≤ ½ · max(0, h − ḡ)².
+
+*Proof.*
+1. The maximum in the definition of g exists: if every g' < g has the property then so does g, because [t, t+g) is the union of the intervals [t, t+g'). Also g has period m. Put G(t) = t + g(t). G is nondecreasing: let t < t'. If t' ≥ G(t) then G(t') ≥ t' ≥ G(t). If t' < G(t) then [t', G(t)) is contained in
+ [t, G(t)) and has length less than m, so g(t') ≥ G(t) − t' and G(t') ≥ G(t). In particular g is measurable.
+2. For real x let f_x(v) be the length of {t ∈ [x, x+h] : v(t) = v}. Since h ≤ m, 0 ≤ f_x(v) ≤ μ(v), and Σ_v f_x(v) = h. Let c(x) = Q_F(f_x). This is the area of the set of pairs (t, t') with x ≤ t < t' ≤ x+h and v(t), v(t') adjacent. For such a pair t' ≥ G(t), because v(t) and v(t') are both met by [t, G(t)) if t' < G(t). Hence
+ c(x) ≤ ∫_x^{x+h} max(0, x + h − G(t)) dt.
+3. Since G is nondecreasing, the set of t ∈ [x, x+h] with G(t) < x+h is an interval that starts at x or is empty. Let V(x) ∈ [0, h] be its length. Then
+ c(x) ≤ ∫_x^{x+V(x)} (x + h − t − g(t)) dt = hV(x) − V(x)²/2 − ∫_x^{x+V(x)} g(t) dt.
+4. If h ≤ ḡ, some t has g(t) ≥ ḡ ≥ h, because ḡ is the mean of g. The vertices met by [t, t+h) are pairwise non-adjacent, and [t, t+h] has one more point, so c(t) = 0.
+5. Let h > ḡ. Put x_0 = 0, V_j = V(x_j), x_{j+1} = x_j + V_j, and for N ≥ 1 let L = x_N = Σ_{j<N} V_j. By the Cauchy–Schwarz inequality Σ_{j<N} V_j² ≥ L²/N. The interval [0, L] contains ⌊L/m⌋ full periods and g ≥ 0, so ∫_0^L g ≥ ⌊L/m⌋·mḡ ≥ (L/m − 1)mḡ = Lḡ − mḡ. Adding step 3 for x_0, …, x_{N−1},
+ Σ_{j<N} c(x_j) ≤ hL − L²/(2N) − Lḡ + mḡ = N[(h − ḡ)(L/N) − ½(L/N)²] + mḡ ≤ N·½(h − ḡ)² + mḡ,
+ because αλ − λ²/2 ≤ α²/2 for all real α, λ. So some j has c(x_j) ≤ ½(h − ḡ)² + mḡ/N.
+6. N was arbitrary, so inf c ≤ ½(h − ḡ)². The function c is continuous (each f_x(v) is a continuous function of x) and has period m, so the infimum is attained. ∎
+
+### 10.3 Normal form and the 26 numbers
+
+A *weighted word* is a word W with a weight function μ on the vertices of F(W). Let s be its total weight. It is in **normal form** if W is written as a concatenation W⁰W¹ such that the letters of W⁰ (*part 0*) and the letters of W¹ (*part 1*) have the same total weight, and each part contains at least one letter of each type.
+
+**Lemma 10.** For every weighted word (W, μ) there is a weighted word (W', μ') in normal form with the same total weight and β(F(W'), μ') = β(F(W), μ).
+
+*Proof.* We use two operations.
+(i) *Splitting.* Replace a letter p by two consecutive letters p', p'' of the same type, with weights that add up to μ(p). In the new graph p' and p'' are not adjacent (equal types) and, by (E1) and (E2), each of them has the same neighbours as p had. If f' is a half of the new weights, then f(p) = f'(p') + f'(p''), f = f' elsewhere, is a half of the
+old ones with the same cost. If f is a half of the old weights, put f'(p') = f(p)μ'(p')/μ(p) and f'(p'') = f(p)μ'(p'')/μ(p) (both 0 if μ(p) = 0): this is a half of the new weights with the same cost. So β does not change.
+(ii) *Inserting a letter of weight 0* anywhere. The old graph is the new one minus a vertex p, and every half f' of the new weights has f'(p) = 0. So β does not change.
+Let M be the total weight of the letters. If M = 0, cut W anywhere. If M > 0, let p be the first position with μ(1) + … + μ(p) ≥ M/2. If equality holds, cut after p; otherwise split p so that the letters up to p' have total weight exactly M/2, and cut between p' and p''. Finally insert in each part letters of weight 0 for the types that are missing. ∎
+
+**Blocks.** Let (W⁰W¹, μ) be in normal form. Its vertices are divided into 14 *blocks*: the eight outer vertices, one block each, and for k ∈ ℤ/3, j ∈ {0,1} the block **(k,j)** of all letters of type k in part j. By (E1)–(E3) two different blocks B, D are in one of three relations:
+ - *joined*: all pairs are adjacent. This holds for the pairs of outer vertices in (E3), for the outer block A_k or U_k and the inner block (k,j), and for the blocks (k,0) and (k+1,1);
+ - *partial*: the blocks (k,j) and (k+1,j). A letter p of the first and a letter q of the second are adjacent iff p comes before q;
+ - *unrelated*: no pair is adjacent. This holds for all the remaining pairs. In particular (k,1) and (k+1,0) are unrelated, because all letters of part 0 come before all letters of part 1.
+There are no edges inside a block. We say that two blocks *touch* if they are joined or partial. There are 6 partial pairs.
+
+Write w_B for the total weight of a block. For a function φ on the letters of an inner block P let E_P φ be its mean: Σ_{p∈P} μ(p)φ(p)/w_P if w_P > 0, and the arithmetic mean if w_P = 0 (P is not empty). For blocks P, Q that form a partial pair, in any order, let
+
+  z_{P→Q} = E_P [ μ(N(p) ∩ Q) ].
+
+The 14 numbers w_B and the 12 numbers z_{P→Q} are the **26 numbers** of the weighted word; ω ∈ ℝ²⁶ denotes the vector they form. All of them are ≥ 0, and s = Σ_B w_B. For a set of blocks 𝓑 write w(𝓑) for the sum of their weights.
+
+**Lemma 11 (linear inequalities).** Suppose that a weighted word is in normal form and that every independent set of F(W) has weight at most 2s/5. Then the 26 numbers satisfy the following, where for each type k we put 𝒵_k = { {A_k, U_k}, {A_k, y}, {U_k, x} }.
+ (L1) w_Q − z_{P→Q} ≥ 0 for every partial pair, in both orders.
+ (L2) 2s − 5w(𝓘) ≥ 0 for every set 𝓘 of blocks no two of which touch.
+ (L3) Σ_k w_{(k,1)} − Σ_k w_{(k,0)} = 0.
+ (L4) For every inner block P = (k,j) and every Z ∈ 𝒵_k: 2s − 5( Σ w_Q + Σ z_{P→Q} + w(Z) ) ≥ 0, where the first sum is over the inner blocks Q joined to P and the second one over the inner blocks Q that form a partial pair with P.
+ (L5) For every inner block P = (k,j) and every Z ∈ 𝒵_{k+2}: 4s − 5w_P − 10( Σ_{i>j} w_{(k,i)} + Σ_{i≤j} w_{(k+1,i)} − z_{P→(k+1,j)} + w(Z) ) ≥ 0.
+ (L6) For every inner block P = (k,j) and every Z ∈ 𝒵_{k+1}: 4s − 5w_P − 10( Σ_{i<j} w_{(k,i)} + Σ_{i≥j} w_{(k−1,i)} − z_{P→(k−1,j)} + w(Z) ) ≥ 0.
+
+*Proof.* (L1): each value μ(N(p)∩Q) is at most w_Q. (L2): the union of the blocks in 𝓘 is independent. (L3) is part of the normal form.
+Note first that each Z ∈ 𝒵_k consists of two non-adjacent outer vertices by (E3), and that by (E2) the only inner positions adjacent to a vertex of Z are positions of type k.
+(L4): let p ∈ P. The inner neighbours of p form an independent set, by Lemma 8(a). They have types k+1 and k−1, so no vertex of Z is adjacent to them. So the inner neighbours of p together with Z form an independent set, whose weight is at most 2s/5. The part of it in an inner block Q is w_Q if Q is joined to P, μ(N(p)∩Q) if the pair is
+partial, and 0 if Q is unrelated to P. Take the mean over P and multiply by 5.
+(L5): let p ∈ P. Consider the set I(p) of all positions q ≥ p of type k and all positions r < p of type k+1. It is independent: positions of the same type are not adjacent, and if r < p ≤ q with t_r = k+1 and t_q = k, then t_q = t_r + 1 would mean k = k+2, which is false. The types in I(p) are k and k+1, so by the remark no vertex of Z ∈ 𝒵_{k+2} is adjacent to
+I(p). Hence μ(I(p)) + w(Z) ≤ 2s/5. The weight of I(p) is the sum of: Σ_{i>j} w_{(k,i)}, for the later parts; the weight λ(p) of the letters q ≥ p of P; Σ_{i<j} w_{(k+1,i)}, for the earlier parts; and the weight of the letters of (k+1,j) before p, which is w_{(k+1,j)} − μ(N(p) ∩ (k+1,j)) because the letters of type k+1 after p are exactly the neighbours of p in
+that block. The mean of λ is at least w_P/2: if w_P > 0 it equals (1/w_P) Σ_{p≤q in P} μ(p)μ(q) = (w_P² + Σ_{p∈P} μ(p)²)/(2w_P) ≥ w_P/2, and if w_P = 0 then λ = 0 = w_P/2. Take the mean of μ(I(p)) + w(Z) ≤ 2s/5 over P and multiply by 10.
+(L6): let p ∈ P. Consider the set of all positions q ≤ p of type k and all positions r > p of type k−1. It is independent: positions of the same type are not adjacent, and if q ≤ p < r with t_q = k and t_r = k−1, then t_r = t_q + 1 would mean k − 1 = k + 1, which is false. The types are k and k−1, so no vertex of Z ∈ 𝒵_{k+1} is adjacent to the set.
+Its weight is the sum of Σ_{i<j} w_{(k,i)}, the weight λ'(p) of the letters q ≤ p of P, Σ_{i>j} w_{(k−1,i)}, and the weight of the letters of (k−1,j) after p, which is w_{(k−1,j)} − μ(N(p) ∩ (k−1,j)) because the letters of type k−1 before p are exactly the neighbours of p in that block. The mean of λ' is at least w_P/2 by the same formula, since
+Σ_{q≤p in P} μ(p)μ(q) is the same sum. Take the mean over P and multiply by 10. ∎
+
+**Lemma 12 (quadratic relations).** For every weighted word in normal form:
+ (Q1) for j ∈ {0,1}: (Σ_k w_{(k,j)})² − 4 Σ_k w_{(k,j)} z_{(k,j)→(k+1,j)} ≥ 0;
+ (Q2) w_P z_{P→Q} = w_Q z_{Q→P} for every partial pair, and both sides equal e(P,Q) := Σ μ(p)μ(q) over the edges pq with p ∈ P, q ∈ Q;
+ (Q3) for j ∈ {0,1} and k ∈ ℤ/3, with A = (k,j), B = (k+1,j), D = (k+2,j): 2w_A w_B − w_A z_{A→B} − w_A z_{D→B} − w_B z_{D→A} ≥ 0.
+
+*Proof.* (Q2): if w_P > 0, then w_P z_{P→Q} = Σ_{p∈P} μ(p)μ(N(p)∩Q) = e(P,Q). If w_P = 0, all weights in P are 0 and both w_P z_{P→Q} and e(P,Q) are 0. The definition of e is symmetric in P and Q.
+(Q1): the graph induced on part j is triangle-free with total weight Σ_k w_{(k,j)}, and by (Q2) its cost Σ μ(p)μ(q) over edges is Σ_k w_{(k,j)} z_{(k,j)→(k+1,j)}. Apply (3) of Section 6.
+(Q3): let d ∈ D, α = μ(N(d)∩A), β' = μ(N(d)∩B). There are no edges between N(d)∩A and N(d)∩B, because F(W) is triangle-free. So w_A w_B − e(A,B) ≥ αβ'. Also 0 ≤ α ≤ w_A and 0 ≤ β' ≤ w_B, so (w_A − α)(w_B − β') ≥ 0, that is, αβ' ≥ w_Aβ' + w_Bα − w_A w_B. Together 2w_A w_B − e(A,B) − w_Aβ' − w_Bα ≥ 0. Take the mean over D, and use (Q2) for e(A,B). ∎
+
+### 10.4 The halves
+
+**Lemma 13 (block halves).** Let a weighted word be in normal form.
+(a) f = μ/2 is a half, of cost C(∗) = ¼( Σ w_B w_D + Σ w_P z_{P→Q} ), where the first sum is over all joined pairs {B,D} and the second one over the partial pairs, each taken once, in the order P = (k,j), Q = (k+1,j).
+(b) Let T be a set of blocks, P a block not in T, and r = s/2 − w(T). If 0 ≤ r ≤ w_P, there is a half of cost
+ C(T,P) = Σ_{joined {B,D}⊆T} w_B w_D + Σ_{partial {B,D}⊆T} w_B z_{B→D} + r( Σ_{B∈T joined to P} w_B + Σ_{B∈T partial with P} z_{P→B} ),
+ where in the second sum each partial pair is taken once, in the order B = (k,j), D = (k+1,j).
+
+*Proof.* (a) The cost of μ/2 is a quarter of the cost of μ; use (Q2). (b) Let f = μ on the blocks of T, f = (r/w_P)μ on P (f = 0 on P if w_P = 0; then r = 0), and f = 0 elsewhere. Then 0 ≤ f ≤ μ and Σ f = w(T) + r = s/2. The edges between two blocks of T contribute w_B w_D or e(B,D) = w_B z_{B→D}. The edges between P and a block B ∈ T contribute (r/w_P)w_P w_B = r w_B if the
+pair is joined and (r/w_P)e(P,B) = r z_{P→B} if it is partial; if w_P = 0 both are 0, as r = 0. There are no edges inside P. ∎
+
+**Lemma 14 (arc halves).** Let a weighted word be in normal form with s > 0. Let 𝒪 be a set of blocks and (B_1, …, B_q), q ≥ 1, a sequence of different blocks not in 𝒪, such that no two blocks of 𝒪 touch and no block of 𝒪 touches any B_a. Put m = Σ_a w_{B_a}. Define J ≥ 0 as the sum over a = 1, …, q of
+the numbers J_a computed as follows. Start with J_a = ½ w_{B_a}². Go through the other blocks D of the sequence in cyclic order, starting after B_a and ending before B_a.
+ – If D touches one of the blocks strictly between B_a and D (those already passed), or D is joined to B_a, or B_a = (k+1,j) and D = (k,j) for some k, j: stop.
+ – If B_a = (k,j) and D = (k+1,j) for some k, j: add w_{B_a}w_D − w_{B_a}z_{B_a→D} to J_a and stop.
+ – Otherwise add w_{B_a}w_D to J_a and continue.
+Let C(𝒪; B_1,…,B_q) = s²/50 + (1/5)( m(3s/10 − w(𝒪)) − J ). If w(𝒪) ≤ 2s/5, w(𝒪) + m ≥ s/2 and C(𝒪; B_1,…,B_q) ≤ s²/50, then β(F(W), μ) ≤ s²/50.
+
+*Proof.*
+1. Let S be the union of the blocks B_a. Order S cyclically: first the letters of B_1, then those of B_2, and so on, and inside each inner block the letters in the order of the word. Put h = s/2 − w(𝒪). Then h ≥ s/10 > 0 and h ≤ m, so m > 0. Let g and ḡ be as in Lemma 9.
+2. mḡ = ∫_0^m g ≥ J. It is enough to bound the integral of g over the arc of the circle that belongs to B_a from below by J_a. Let t be a point of the arc of a vertex p ∈ B_a, and let D_1, …, D_c be the blocks for which the procedure for B_a added a term, in this order. Follow the circle from t. First comes the rest of the arc of B_a, whose
+ vertices are pairwise non-adjacent. Then come all of D_1, …, D_{c'}, where c' = c if no term of the second kind was added and c' = c − 1 if the last term D_c is of the second kind; none of these blocks touches B_a or an earlier one of them. In the second case, B_a = (k,j) and D_c = (k+1,j) with letters in word order, and D_c
+ does not touch D_1, …, D_{c−1}. The letters of D_c before p come first in D_c. They are not adjacent to any letter q ≥ p of B_a, because in a partial pair the letter of type k must come first. So the interval that starts at t and ends after these letters meets only pairwise non-adjacent vertices. Its length is at most m, since the blocks are
+ different and the part of B_a before t is not included. So g(t) is at least the length of the rest of B_a after t, plus Σ_{i≤c'} w_{D_i}, plus, in the second case, w_{D_c} − μ(N(p) ∩ D_c). Integrate over the arc of B_a, which has length w_{B_a}: the first term gives ½w_{B_a}², the second one gives Σ w_{B_a}w_{D_i}, and the third one gives
+ Σ_{p∈B_a} μ(p)(w_{D_c} − μ(N(p)∩D_c)) = w_{B_a}w_{D_c} − w_{B_a}z_{B_a→D_c} by (Q2). The sum is J_a.
+3. The assumption C ≤ s²/50 says m(3s/10 − w(𝒪)) ≤ J ≤ mḡ. Divide by m > 0: 3s/10 − w(𝒪) ≤ ḡ, that is, h − ḡ ≤ s/5. By Lemma 9 there is a function f on S with 0 ≤ f ≤ μ, Σ f = h and Q(f) ≤ ½(s/5)² = s²/50.
+4. Add f = μ on the blocks of 𝒪. The sum is w(𝒪) + h = s/2, so this is a half. No vertex of a block in 𝒪 is adjacent to a vertex of 𝒪 or of S, so the cost is still at most s²/50. ∎
+
+Note that C(𝒪; B_1,…,B_q) is not claimed to be the cost of a half. It is a quadratic form in the 26 numbers with the property stated in the lemma, which is all that is used.
+
+### 10.5 Symmetry
+
+**Lemma 15.** Let π be a permutation of ℤ/3 and ε ∈ {0,1}. Define a permutation γ = γ_{π,ε} of the 14 blocks: γ(k,j) = (π(k), j) if π is even and (π(k), 1−j) if π is odd; if ε = 0, γ(A_k) = A_{π(k)}, γ(U_k) = U_{π(k)}, γ(x) = x, γ(y) = y; if ε = 1, γ(A_k) = U_{π(k)}, γ(U_k) = A_{π(k)}, γ(x) = y, γ(y) = x. These 12 permutations form a group Γ. For every
+weighted word in normal form with block weights w_B and every γ ∈ Γ there is a weighted word in normal form with isomorphic weighted graph whose block weights are w'_B = w_{γ(B)}.
+
+*Proof.* The composition of γ_{π,ε} and γ_{π',ε'} is γ_{ππ',ε+ε'}, because the sign of a permutation is multiplicative. So Γ is closed under composition, and a finite set of permutations closed under composition is a group. It is enough to construct, for every γ, a weighted word in normal form with isomorphic weighted graph and block weights w''_{γ(B)} = w_B, and then use this for γ^{−1}.
+Replace every letter t by π(t), and reverse the word if π is odd. If π is even, it is a shift, so π(k+1) = π(k)+1, and the order is kept: for positions p before q, π(t_q) = π(t_p)+1 iff t_q = t_p+1. If π is odd, then π(k) = c − k for some c, so π(k+1) = π(k) − 1. For p before q in the old word, q comes before p in the new word, and they are adjacent there
+iff π(t_p) = π(t_q) + 1, that is, c − t_p = c − t_q + 1, that is, t_q = t_p + 1. So the inner adjacencies are kept in both cases. Move the outer weights by γ. By (E2) and (E3) the adjacencies with outer vertices and between them are kept: A_j and U_k are adjacent iff j ≠ k, and this relation is invariant under a permutation of the indices and under the exchange of the
+letters A and U together with x and y. If π is even, take the images of parts 0 and 1 as parts 0 and 1; if π is odd, the image of part 1 comes first and becomes part 0. Both parts still have equal weight and contain all types. The image of the block B is the block γ(B). ∎
+
+### 10.6 The certificate
+
+A *form* is an integer vector g ∈ ℤ²⁶; it stands for the linear function g·ω of the 26 numbers. The certificate consists of a list of *root forms*, a finite rooted binary tree, a form at every inner node, and data at every leaf. Every inner node has exactly two children. Each node has a list of forms, defined from the root down: the list of the root of the tree is the list of root forms; if an inner node has the list L and carries the form h, one child has the list L, h and the other one has the list L, −h.
+The *cell* of a node is the set of all ω ∈ ℝ²⁶ with g·ω ≥ 0 for every g in its list. The format is described in `stageB/vega/README.md`. The verifier `stageB/vega/verify_vega.py` checks:
+
+(W1) *Root forms.* The first 26 are the unit vectors. Each other root form is, up to a positive factor, the left side of an inequality in (L1), (L2), (L4), (L5) or (L6), or plus or minus the left side of (L3), or has the shape w_A − w_B with blocks A ≠ B. The forms of this last shape are grouped by A; let A_1, …, A_ρ be the distinct values of A in order of appearance. For each form w_{A_i} − w_B some
+element of Γ fixes A_1, …, A_{i−1} and maps A_i to B.
+
+(W2) *Leaves.* Let g_0, …, g_{c−1} be the list of forms of the leaf, as defined above. The leaf contains finitely many *candidates* with rational weights λ_i ≥ 0, Σ λ_i = 1. A candidate is ∗ (Lemma 13(a)), a pair (T,P) (Lemma 13(b)) or a sequence (𝒪; B_1,…,B_q) as in Lemma 14. For a pair (T,P) the program checks that P is not in T. For a sequence it checks that q ≥ 1, that B_1, …, B_q are different from each other, that none of them is in 𝒪, that no two blocks of 𝒪 touch and that no block of 𝒪 touches a B_a.
+ For (T,P) there are proofs that s − 2w(T) and 2w(T∪{P}) − s are nonnegative on the cell; for a sequence there is a proof that 2w(𝒪) + 2m − s is nonnegative on the cell. Here a *proof* that a form l is nonnegative on the cell consists of nonnegative rational numbers ν_a such that all 26 coefficients of l − Σ_a ν_a g_a are nonnegative.
+ Finally all coefficients (of the monomials ω_i² and ω_iω_j, i < j) of the quadratic form
+ R(ω) = s²/50 − Σ_i λ_i C_i − Σ c_{ab}(g_a·ω)(g_b·ω) − Σ d_{l,a}(l·ω)(g_a·ω) − Σ_i e_i X_i(ω) − Σ_l f_l (l·ω)²
+ are nonnegative. Here C_i is the quadratic form of the i-th candidate; all of c_{ab}, d_{l,a}, e_i, f_l are nonnegative rational numbers; in the terms with d_{l,a} the form l comes with a proof that it is nonnegative on the cell; and the X_i are the left sides of (Q1) and (Q3) and the differences w_P z_{P→Q} − w_Q z_{Q→P}, with both signs, of (Q2).
+
+**Lemma 16 (soundness).** If a certificate satisfying (W1) and (W2) exists, then F(W) is good for every word W.
+
+*Proof.*
+1. Let W be a word and μ a weight function on F(W) with total s. If s = 0 there is nothing to prove, so let s > 0. By Lemma 10 we may replace (W, μ) by a weighted word in normal form with the same s and β. If some independent set of F(W) has weight at least 2s/5, then β ≤ s²/50 by Lemma 4 applied to μ/s, since F(W) is triangle-free by Lemma 8(a). So assume
+ that every independent set has weight less than 2s/5. This property, s and β depend only on the weighted graph up to isomorphism, so they do not change when Lemma 15 is applied.
+2. *Symmetry.* For i = 0, …, ρ let Γ_i be the group of the elements of Γ that fix A_1, …, A_i. We apply Lemma 15 ρ times. In step i choose γ_i ∈ Γ_{i−1} for which w_{γ_i(A_i)} is as large as possible, where w are the block weights before step i, and pass to a normal form with block weights w'_B = w_{γ_i(B)}.
+ After step i we have w'_{A_i} ≥ w'_{σ(A_i)} for all σ ∈ Γ_{i−1}, because w'_{σ(A_i)} = w_{γ_iσ(A_i)} and γ_iσ ∈ Γ_{i−1}. The later steps keep this: together they replace w' by w''_B = w'_{τ(B)} with τ ∈ Γ_i, so w''_{A_i} = w'_{A_i} and w''_{σ(A_i)} = w'_{τσ(A_i)} ≤ w'_{A_i} for σ ∈ Γ_{i−1}, because τσ ∈ Γ_{i−1}.
+ At the end all forms w_{A_i} − w_B in (W1) are nonnegative.
+3. Let ω be the vector of the 26 numbers of the weighted word obtained in step 2. It is in normal form and its independent sets have weight less than 2s/5. All root forms are nonnegative at ω: the unit vectors because the 26 numbers are nonnegative, the next ones by Lemma 11, and the last ones by step 2.
+4. At an inner node with form h we have h·ω ≥ 0 or −h·ω ≥ 0. So we can go down the tree and reach a leaf all of whose forms are nonnegative at ω.
+5. A form l with a proof is nonnegative at ω, because l·ω = Σ ν_a(g_a·ω) + (a form with nonnegative coefficients evaluated at ω ≥ 0). All coefficients of R are nonnegative, so R(ω) ≥ 0. The subtracted terms with c_{ab}, d_{l,a}, e_i, f_l are nonnegative at ω, by Lemma 12 for the X_i. Hence Σ λ_i C_i(ω) ≤ s²/50, and since the λ_i are nonnegative
+ with sum 1, some candidate has C_i(ω) ≤ s²/50.
+ If it is ∗ or (T,P), Lemma 13 gives a half of cost C_i(ω) ≤ s²/50; for (T,P), the proofs in the leaf show 0 ≤ s/2 − w(T) ≤ w_P. If it is a sequence, the proof in the leaf shows w(𝒪) + m ≥ s/2, the union of the blocks in 𝒪 is independent and so w(𝒪) ≤ 2s/5, and Lemma 14 applies. In all cases β ≤ s²/50. ∎
+
+### 10.7 The computation
+
+**Proposition 17 (computer-checked).** A certificate satisfying (W1) and (W2) exists: the files in `stageB/vega/certificate/`.
+
+*Verification.* `python3 stageB/vega/verify_vega.py stageB/vega/certificate` checks (W1), (W2) and the tree structure. The tree has 9012 leaves. For convenience it is stored as one file with the root forms and the first splits and 277 files with subtrees; the program checks that these
+subtrees are exactly the open ends of the first splits. The program is written with the Python standard library and integer arithmetic only: rational numbers are stored as integers with a common denominator, all quadratic forms are multiplied by 200, and anything in a file that is not an integer, a text or a list of the expected shape is rejected.
+It builds the relation between blocks, the forms (L1)–(L6), the relations (Q1)–(Q3), the forms C_i and the group Γ from their definitions; it does not read them from the certificate. It shares no code with the programs that found the certificate, and these used floating-point numbers only to guess it.
+The self-test (`--selftest`) accepts a genuine part and must reject 20 altered copies, for example with the constant 1/51 instead of 1/50 and the same data.
+
+*Test of the formulas.* `stageB/vega/semantic_test.py` builds random weighted words in normal form, computes the 26 numbers from the definition, and compares, in exact rational arithmetic: the left sides of (L1)–(L6) and (Q1)–(Q3), which must be ≥ 0 after the terms with 2s are corrected for the heaviest independent set; the forms C(∗) and C(T,P), which must be equal to the cost of the half in
+the graph; and the forms C(𝒪; B_1, …, B_q) against the cheapest arc. This is a test, not a part of the proof.
+
+### 10.8 End of the proof of Theorem A
+
+Let Υ be a Vega graph of index i ≥ 2 and let G be a graph on n ≥ 1 vertices with a homomorphism to Υ. By Lemma 8(b), Υ is isomorphic to a subgraph of F(W_i), so G has a homomorphism to F(W_i). By Proposition 17 and Lemma 16, F(W_i) is good. By Lemma 2, G has ⌊n/2⌋ vertices spanning at most n²/50 edges. ∎
+
+## 11. What was known and what we did not find elsewhere
 
 An independent audit (round 1, `audit/ronda-1/INFORME.md`) showed that an earlier version of this section claimed too much. The answer is in `RESPUESTA_AUDITORIA.md`.
+
+### For Theorem A
+
+Known before:
+- The statement for blow-ups of Vega graphs of every index **with minimum degree greater than n/3**: Y.-M. Lin (Zenodo 23664492, 26 October 2026), and Bispo, Mendonça and Mota (arXiv:2612.17292, Theorem 1.2, December 2026), who ask for the statement without the degree condition in Section 6. The step `Erdos128.erdos_128.R2.H2` of Left to Solve, marked as proved in Lean (28 November 2026), also has minimum degree greater than n/3 as a hypothesis.
+- The case i = 2 with arbitrary weights: step `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1` of Left to Solve, proved in Lean by @DonnieFi with @tharunekam, 12 December 2026.
+- The statement for every graph homomorphic to an Andrásfai graph (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). Averaging over intervals of a cyclic order is a method of that paper (its Section 3) for blow-ups of Andrásfai graphs.
+- Lemma 4 (Razborov), and the use of weights and homomorphisms (Norin and Yepremyan, arXiv:1311.5818).
+
+Not found elsewhere on 23 December 2026 ("we found nothing" does not mean "it does not exist"):
+- Theorem A for i ≥ 3. The page of the corresponding step in Left to Solve (`Erdos128.erdos_128.R2.H2.R2.H2.R1.H2`, all i ≥ 3) said "No verified solution yet" that day. We searched arXiv, Zenodo, Hexagon, Left to Solve and the web.
+- Lemma 9 in this form, and the reduction to the 26 numbers.
+
+Sources that we could **not** open and that could contain more: the GitHub repositories `buildinsilencedev/erdos-128` (a search engine describes it as covering all Vega graphs with weighted minimum degree at least 1/3) and
+`lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves` (a search engine describes it as a statement of the open question of Section 6 of arXiv:2612.17292, without a proof), the thesis of C. Bispo (USP) and the LAWCG 2024 abstract of Bispo, Mendonça, Mota and Parente. The authors of the last two ask the question as open in December 2026. Issue 114 of the GitHub repository `555tery/quandle-orbit-series` treats sparse halves; we saw only its title, which does not mention Vega graphs.
+
+### For Theorem 1
 
 Known before:
 - **Theorem 1(b), the Clebsch graph with arbitrary weights:** I. Reznikov, *Sparse Halves of Graphs Homomorphic to the Clebsch Graph*, 17 December 2026 (https://hexagonmath.org/2612.03191; certificate in Zenodo 25311955), Theorem 1.1 and Corollary 1.2. That paper also describes the cases of equality. Our Corollary 3 follows from it in one line.
@@ -367,15 +599,17 @@ Known before:
 - Minimum degree > n/3, hence blow-ups of Vega graphs of every index under that condition: Y.-M. Lin (Zenodo 23664492, 26 October 2026), and later Bispo, Mendonça and Mota (arXiv:2612.17292, Theorem 1.2).
 - The reduction to weighted problems and the enumeration of maximal triangle-free graphs by adding a vertex are standard ideas.
 
-Not found elsewhere ("we found nothing" does not mean "it does not exist"):
+Not found elsewhere:
 - Of the 41 cores in the table, **26** (4 with 12 vertices and 22 with 13) are not homomorphic to an Andrásfai graph, the Petersen graph, the Clebsch graph or Υ₂, and are not the core of the previous list. `stageB/prior_coverage.py` computes this. It also gives, for each of the 26, exact weights for which no independent set reaches 2/5 of the total, so Lemma 4 alone does not cover them. If the announcement of `faddat` is correct, 22 remain.
 - The certificates of this repository. For the known cases they are independent proofs of known statements.
 
 Sources we could not open: the thesis of C. Bispo (USP), the LAWCG 2024 proceedings, and three GitHub repositories listed in `RESPUESTA_AUDITORIA.md`.
 
-## 11. Limitations
+## 12. Limitations
 
-- Theorem 1 is a special case. A triangle-free graph need not be homomorphic to a triangle-free graph with at most 13 vertices (for example, because its chromatic number can be arbitrarily large).
-- Proposition 7 depends on the correctness of a short Python program, of the Python interpreter and of the hardware. There is no Lean formalisation.
-- The certificates are large and cannot be checked by hand. A reader can check the verifier (about 200 lines) and the format description instead.
-- The certificates give no uniform argument, and there is no claim about the 91 cores with 14 vertices. For Vega graphs of index i ≥ 3 we have no proof.
+- Theorem A and Theorem 1 are special cases. A triangle-free graph need not be homomorphic to a Vega graph or to a triangle-free graph with at most 13 vertices: graphs homomorphic to a Vega graph have chromatic number at most 4, and the chromatic number of a triangle-free graph can be arbitrarily large.
+- Propositions 7 and 17 depend on the correctness of two short Python programs, of the Python interpreter and of the hardware. There is no Lean formalisation.
+- The certificates are large and cannot be checked by hand. A reader can check the verifiers (about 200 and 300 lines) and the format descriptions instead.
+- The certificates give no insight into why the inequality holds, and we do not describe the cases of equality.
+- There is no claim about the 91 cores with 14 vertices.
+- Theorem A has not been checked by a specialist.

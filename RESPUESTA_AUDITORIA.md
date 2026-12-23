@@ -1,5 +1,23 @@
 # Respuesta a las auditorías
 
+## Cambio posterior a la ronda 1: resultado nuevo
+
+Después de aceptar los hallazgos, el usuario eligió atacar los grafos de Vega de todo índice. El resultado cambió, así que lo aviso acá:
+
+| Qué | Antes | Ahora |
+|---|---|---|
+| Resultado principal | Teorema 1 (≤ 13 vértices y Clebsch), en gran parte conocido | **Teorema A**: todo grafo homomorfo a un grafo de Vega de cualquier índice tiene una mitad rala. El Teorema 1 sigue, sin cambios |
+| Título y §1 de `DRAFT_PROOF.md` | solo Teorema 1 | Teorema A, Corolario B y Teorema 1 |
+| Demostración nueva | — | `DRAFT_PROOF.md` §10, Lemas 8 a 16 y Proposición 17 |
+| Certificado nuevo | — | `stageB/vega/certificate/`, 9012 hojas; lo verifica `stageB/vega/verify_vega.py` |
+| Numeración | §10 novedad, §11 limitaciones | §11 novedad, §12 limitaciones |
+| Búsqueda de colisiones | `PROBLEM.md` §6 ter | repetida para el Teorema A en `PROBLEM.md` §6 quater |
+| `verify.sh` | bloques A, B, C | agrega D (certificado de Vega y autotest) y E (prueba de las fórmulas) |
+
+El Teorema A **no fue auditado todavía**. El estado sigue siendo `PARCIAL` respecto del Problema #128.
+
+La ronda 1 citaba "§10" de `DRAFT_PROOF.md` para la novedad: hoy es la §11.
+
 ## Ronda 1
 
 - **Informe:** `audit/ronda-1/INFORME.md`, commit `1a495147c5d92cc969d8072585cd4cf77c92efc4`. Veredicto: RECHAZADO, por novedad.

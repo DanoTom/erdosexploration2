@@ -51,9 +51,11 @@ The programs check in addition that the blocks B_1, …, B_q are different and n
 
 ## How the certificate was found
 
-1. `src/modellift.py > lift2.txt` writes the model; `src/start_cells.txt` has the 263 starting cells.
+1. `src/modellift.py > lift2.txt` writes the model; `src/start_cells.txt` has the 277 starting cells.
 2. `src/vegasearch.cpp` closed 257 of them. It uses edge weights instead of mean degrees, so `src/exactify_vega.py` (exact integers) and `src/translate.py` (change of variables) convert its output.
-3. `src/vegalift.cpp`, which works with the mean degrees, closed the other 6; `src/exactify_lift.py` converts them.
+3. `src/vegalift.cpp`, which works with the mean degrees, closed the other 20; `src/exactify_lift.py` converts them. When the optimum of a cell is exactly 1/50, `src/hi3.py` (HiGHS) finds the last basis.
+   `src/face.py` and `src/multi.py` recognise the weighted pentagons that a cell touches; they give the squares that must vanish there. `src/exactify_lift.py` is the last version of the converter; most parts were converted by earlier versions of the same program (in the git history).
+   The scripts in `src/tools/` joined the pieces of the long searches. They assume the working folders of that session and are kept as a record
 4. `src/mktop_lift.py` writes `top.jsonl.xz`.
 
 Why two engines: near the balanced pentagon the first formulation loses second-order terms (Cementerio in `RESEARCH.md`).
