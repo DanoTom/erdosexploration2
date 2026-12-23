@@ -576,22 +576,34 @@ An independent audit (round 1, `audit/ronda-1/INFORME.md`) showed that an earlie
 
 Known before:
 - The statement for blow-ups of Vega graphs of every index **with minimum degree greater than n/3**: Y.-M. Lin (Zenodo 23664492, 26 October 2026), and Bispo, Mendonça and Mota (arXiv:2612.17292, Theorem 1.2, December 2026), who ask for the statement without the degree condition in Section 6. The step `Erdos128.erdos_128.R2.H2` of Left to Solve, marked as proved in Lean (28 November 2026), also has minimum degree greater than n/3 as a hypothesis.
+- The same kind of statement for the full graph Υ_i, every i ≥ 2, **with weighted degree at least n/3 in every row**: the GitHub repository `buildinsilencedev/erdos-128`, folder `vega-intact-ordinary`, 29–30 November 2026, a written proof with an exact verifier. It is earlier than Bispo, Mendonça and Mota (10 December 2026).
+  We could not open this repository. The auditor read it (`audit/ronda-2/INFORME.md`, branch `claude/cool-knuth-5bzd8l`, commit `2294ae9`), but did not check its proof.
+- **An announcement without a degree condition, close to Theorem A.** C. A. S. Bispo, W. Mendonça, G. O. Mota and R. F. Parente, *Erdős sparse halves conjecture for blow-ups of Vega graphs*, LAWCG 2024, abstract, p. 42 (https://www.lawcg.mat.br/lawcg24/LAWCG2024-annals.pdf):
+  "We verify Erdős' conjecture to graphs homomorphic to any graph H_x = H − x obtained from any Vega graph H by removing some vertex x of H." The abstract outlines the method in three sentences (a sequence of graphs that ends in a subgraph of a blow-up of an Andrásfai graph) and gives no proof. It can be read in two ways.
+  (1) x is an arbitrary vertex. Then the announcement implies all of Theorem A, because Υ_i is a subgraph of Υ_{i+1} − r_i: keep the names of the vertices, since the adjacency rules in Section 10.1 do not depend on i. (According to the auditor, `buildinsilencedev/erdos-128` observed this before.)
+  (2) x is the vertex called x. Exchanging x_c with y_c for each colour c, and x with y, is an automorphism of Υ_i, so Υ_i − x is isomorphic to Υ_i − y. Then the announcement covers two of the four Vega graphs of each index in Theorem A, Υ_i − y and Υ_i − {y, r_0}, without a degree condition. It does not state the case of Υ_i or of Υ_i − r_0.
+  We think that (2) is meant, because three of its four authors ask later, in December 2026, whether every graph homomorphic to a Vega graph contains a sparse half (arXiv:2612.17292, Section 6). This is an inference; only the authors can settle it.
+  The final note of that paper describes the earlier work: the thesis of C. Bispo (*Metades esparsas em grafos livres de triângulos*, USP, 2024, Chapter 3) "developed a class-transfer reduction to the Andrásfai case and a large-index approach", and the LAWCG contribution "announced a vertex-deletion approach based on a sequence of reductions"; these ideas "evolved into the proof presented here", which has the degree condition.
+- **Every index, with a condition on the independence number instead of the degrees.** C. Bispo, talk *Um passo em direção à Conjectura das Metades Esparsas para grafos com grau mínimo grande*, Coloquinho, IME-USP, 4 November 2025, slide 52
+  (https://drive.google.com/uc?id=17MvsHTWmZ91tSuk_6UZ4wqpYeUrgizfg&export=download). Theorem of Bispo, Mendonça and Mota: let d ≥ 2 and µ, ν ∈ {0,1}, and let k = 9d − (6 + µ + ν). If H is a blow-up on n vertices of the Vega graph Υ_d^{µν} and α(H) ≤ (k−1)n/(3k−4), then H contains a sparse half.
+  The bound on α(H) is between 0.343n and 0.347n for d = 2 and decreases to n/3 as d grows. These are slides, without a complete proof. Slide 56 lists as next steps larger independence number and minimum degree δ(G) ≤ n/3. Theorem A has no condition on α(H). (By Lemma 4 the case α(H) ≥ 2n/5 is also known.)
 - The case i = 2 with arbitrary weights: step `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1` of Left to Solve, proved in Lean by @DonnieFi with @tharunekam, 12 December 2026.
 - The statement for every graph homomorphic to an Andrásfai graph (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). Averaging over intervals of a cyclic order is a method of that paper (its Section 3) for blow-ups of Andrásfai graphs.
 - Lemma 4 (Razborov), and the use of weights and homomorphisms (Norin and Yepremyan, arXiv:1311.5818).
 
 Not found elsewhere on 23 December 2026 ("we found nothing" does not mean "it does not exist"):
-- Theorem A for i ≥ 3. The page of the corresponding step in Left to Solve (`Erdos128.erdos_128.R2.H2.R2.H2.R1.H2`, all i ≥ 3) said "No verified solution yet" that day. We searched arXiv, Zenodo, Hexagon, Left to Solve and the web.
+- A proof of Theorem A for i ≥ 3 without a condition on the degrees or on the independence number. The LAWCG 2024 announcement above comes closest. The page of the corresponding step in Left to Solve (`Erdos128.erdos_128.R2.H2.R2.H2.R1.H2`, all i ≥ 3) said "No verified solution yet" that day. We searched arXiv, Zenodo, Hexagon, Left to Solve and the web.
 - Lemma 9 in this form, and the reduction to the 26 numbers.
 
-Sources that we could **not** open and that could contain more: the GitHub repositories `buildinsilencedev/erdos-128` (a search engine describes it as covering all Vega graphs with weighted minimum degree at least 1/3) and
-`lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves` (a search engine describes it as a statement of the open question of Section 6 of arXiv:2612.17292, without a proof), the thesis of C. Bispo (USP) and the LAWCG 2024 abstract of Bispo, Mendonça, Mota and Parente. The authors of the last two ask the question as open in December 2026. Issue 114 of the GitHub repository `555tery/quandle-orbit-series` treats sparse halves; we saw only its title, which does not mention Vega graphs.
+The GitHub repository `lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves` states the open question of Section 6 of arXiv:2612.17292; its README has no proof. We could not open it; the auditor read it (same report).
+
+Source that neither we nor the auditor could open and that could contain more: the thesis of C. Bispo (USP, 2024). Its author gives the theorem with a condition on α(H) as a result of 2025 and asks the general question as open in December 2026, so we infer that the thesis does not contain Theorem A. Issue 114 of the GitHub repository `555tery/quandle-orbit-series` treats sparse halves; we saw only its title, which does not mention Vega graphs.
 
 ### For Theorem 1
 
 Known before:
 - **Theorem 1(b), the Clebsch graph with arbitrary weights:** I. Reznikov, *Sparse Halves of Graphs Homomorphic to the Clebsch Graph*, 17 December 2026 (https://hexagonmath.org/2612.03191; certificate in Zenodo 25311955), Theorem 1.1 and Corollary 1.2. That paper also describes the cases of equality. Our Corollary 3 follows from it in one line.
-- **Corollary 2, Vega graphs of index 2 with arbitrary weights:** step `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1` of Left to Solve (https://lefttosolve.com/p/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1), proved in Lean by @DonnieFi with @tharunekam, 12 December 2026. `stageB/prior_coverage.py` checks that the graph in that step is isomorphic to Υ₂.
+- **Corollary 2, Vega graphs of index 2 with arbitrary weights:** step `Erdos128.erdos_128.R2.H2.R2.H2.R1.H1` of Left to Solve (https://lefttosolve.com/p/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1), proved in Lean by @DonnieFi with @tharunekam, 12 December 2026. `stageB/prior_coverage.py` checks that the graph in that step is isomorphic to Υ₂. The LAWCG 2024 announcement described above concerns at least the variants with 12 and 11 vertices.
 - Graphs with at most 11 vertices: M. Núñez Gallego-Albertos states the result in the repository `Jotanune/erdos-128-formalization` and describes a certificate for one core with 12 vertices (`k12_304913dd` here). The account `faddat` announced all graphs with at most 12 vertices on 10 December 2026, without code; we know this only through the auditor.
 - The conjecture for every graph homomorphic to an Andrásfai graph Γ_d (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). In the table: C₅ = Γ₂, Γ₃ and Γ₄. Norin and Yepremyan (arXiv:1311.5818) had proved it for graphs homomorphic to Γ₅ with minimum degree ≥ 5n/14, and already used weights and homomorphisms in this problem.
 - Lemma 4: Razborov (arXiv:2104.09406, Theorem 3.6 and Corollary 3.7). Our text is a rewriting for real weights.
@@ -603,7 +615,7 @@ Not found elsewhere:
 - Of the 41 cores in the table, **26** (4 with 12 vertices and 22 with 13) are not homomorphic to an Andrásfai graph, the Petersen graph, the Clebsch graph or Υ₂, and are not the core of the previous list. `stageB/prior_coverage.py` computes this. It also gives, for each of the 26, exact weights for which no independent set reaches 2/5 of the total, so Lemma 4 alone does not cover them. If the announcement of `faddat` is correct, 22 remain.
 - The certificates of this repository. For the known cases they are independent proofs of known statements.
 
-Sources we could not open: the thesis of C. Bispo (USP), the LAWCG 2024 proceedings, and three GitHub repositories listed in `RESPUESTA_AUDITORIA.md`.
+Sources we could not open: the thesis of C. Bispo (USP), and the GitHub repositories marked NO REVISADO in `PROBLEM.md`.
 
 ## 12. Limitations
 

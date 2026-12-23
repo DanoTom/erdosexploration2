@@ -13,7 +13,9 @@ corrected. Theorem A below was proved after that audit and waits for a new one.
 > **Theorem A.** Every graph homomorphic to a Vega graph, of any index, has a sparse half: ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
 This answers yes to the question asked at the end of Bispo–Mendonça–Mota, arXiv:2612.17292. The case of index 2 was known (Left to Solve, 12 December 2026), and so was every
-index under the condition that the minimum degree is greater than n/3 (Lin; Bispo, Mendonça and Mota). We found no earlier proof for index 3 or more without that condition; two repositories that could matter could not be opened (section 11 of the draft).
+index under extra conditions: minimum degree greater than n/3 (Lin; Bispo, Mendonça and Mota), weighted degrees at least n/3 (`buildinsilencedev/erdos-128`), or a small independence number (Bispo, Mendonça and Mota, slides of a talk, November 2025).
+Bispo, Mendonça, Mota and Parente announced in 2024, in an abstract without a proof, a case with no such condition: Vega graphs with one vertex removed. Depending on how the abstract is read, it covers part or all of Theorem A.
+We found no earlier proof for index 3 or more without extra conditions. The thesis of C. Bispo (USP, 2024) could not be opened. Details in section 11 of the draft.
 
 > **Theorem 1.** Let F be a triangle-free graph with at most 13 vertices, or the Clebsch graph (16 vertices). Every graph homomorphic to F has a sparse half.
 
