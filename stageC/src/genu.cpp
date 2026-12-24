@@ -1,0 +1,44 @@
+// Uncoloured triangle-free flags of size N: PSD blocks and "pattern moment" functionals for root types of size k.
+// usage: genu N outdir k1 [k2 ...]
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long u64;
+struct G{int n;int a[10];};
+static u64 enc(const G&g,const int*p){u64 k=0;for(int i=0;i<g.n;i++)for(int j=0;j<i;j++)k=k<<1|((g.a[p[i]]>>p[j])&1);return k;}
+static u64 canon(const G&g,int k=0){int n=g.n;u64 inv[10];for(int i=0;i<n;i++){if(i<k){inv[i]=i;continue;}int d=__builtin_popcount(g.a[i]),s=0,q=0;for(int j=0;j<n;j++)if(g.a[i]>>j&1){int e=__builtin_popcount(g.a[j]);s+=e*e*e;for(int l=0;l<n;l++)if(g.a[j]>>l&1)q+=__builtin_popcount(g.a[l])*__builtin_popcount(g.a[l]);}inv[i]=100+(((u64)d*8192+s)*8192+q)*1024+(g.a[i]&((1<<k)-1));}
+  int p[10];iota(p,p+n,0);sort(p+k,p+n,[&](int x,int y){return inv[x]<inv[y];});vector<pair<int,int>>cl;for(int i=k;i<n;){int j=i;while(j<n&&inv[p[j]]==inv[p[i]])j++;if(j-i>1)cl.push_back({i,j});i=j;}for(auto&c:cl)sort(p+c.first,p+c.second);
+  u64 best=~0ULL;while(true){best=min(best,enc(g,p));size_t t=0;for(;t<cl.size();t++)if(next_permutation(p+cl[t].first,p+cl[t].second))break;if(t==cl.size())break;}return best;}
+static G dec(u64 k,int n){G g;g.n=n;memset(g.a,0,sizeof g.a);for(int i=n-1;i>=0;i--)for(int j=i-1;j>=0;j--){if(k&1){g.a[i]|=1<<j;g.a[j]|=1<<i;}k>>=1;}return g;}
+static G sub(const G&g,const int*v,int m){G h;h.n=m;for(int i=0;i<m;i++){h.a[i]=0;for(int j=0;j<m;j++)if(g.a[v[i]]>>v[j]&1)h.a[i]|=1<<j;}return h;}
+static vector<G> models(int N){vector<G>cur;{G e;e.n=0;memset(e.a,0,sizeof e.a);cur.push_back(e);}for(int n=1;n<=N;n++){set<u64>s;for(auto&g:cur)for(int m=0;m<(1<<(n-1));m++){bool ok=true;for(int i=0;i<n-1&&ok;i++)if(m>>i&1)if(g.a[i]&m)ok=false;if(!ok)continue;G h=g;h.n=n;h.a[n-1]=m;for(int i=0;i<n-1;i++)if(m>>i&1)h.a[i]|=1<<(n-1);s.insert(canon(h));}cur.clear();for(u64 k:s)cur.push_back(dec(k,n));}return cur;}
+typedef unordered_map<u64,int> Idx;static int id(Idx&m,u64 k){auto it=m.find(k);if(it!=m.end())return it->second;int v=m.size();m.emplace(k,v);return v;}
+int id0[10];
+int main(int argc,char**argv){iota(id0,id0+10,0);int N=atoi(argv[1]);string dir=argv[2];auto H=models(N);int M=H.size();
+  {FILE*o=fopen((dir+"/models.txt").c_str(),"w");for(auto&g:H){int e=0;for(int i=0;i<N;i++)e+=__builtin_popcount(g.a[i]);fprintf(o,"%d",e/2);for(int i=0;i<N;i++)fprintf(o," %d",g.a[i]);fprintf(o,"\n");}fclose(o);}
+  {auto L=models(N-1);unordered_map<u64,int>ix;for(size_t i=0;i<L.size();i++)ix[enc(L[i],id0)]=i;FILE*o=fopen((dir+"/down.txt").c_str(),"w");for(int h=0;h<M;h++)for(int z=0;z<N;z++){int v[10],m=0;for(int i=0;i<N;i++)if(i!=z)v[m++]=i;fprintf(o,"%d %d\n",ix.at(canon(sub(H[h],v,m))),h);}fclose(o);}
+  FILE*o=fopen((dir+"/psd.txt").c_str(),"w");FILE*b=fopen((dir+"/psd.bin").c_str(),"wb");FILE*sy=fopen((dir+"/sym.txt").c_str(),"w");
+  for(int k=N%2;k<N;k+=2){int s=(N-k)/2;auto T=models(k);unordered_map<u64,int>tid;for(size_t i=0;i<T.size();i++)tid[enc(T[i],id0)]=i;vector<Idx>fl(T.size());vector<map<u64,int>>acc(T.size());vector<vector<array<int,4>>>out(T.size());
+    for(int h=0;h<M;h++){const G&g=H[h];int p[10];function<void(int,int)>rec=[&](int d,int used){if(d==k){G t=sub(g,p,k);auto it=tid.find(enc(t,id0));if(it==tid.end())return;int ti=it->second;int rest[10],m=0;for(int i=0;i<N;i++)if(!(used>>i&1))rest[m++]=i;
+          vector<int>F(1<<m,-1);for(int ms=0;ms<(1<<m);ms++)if(__builtin_popcount(ms)==s){int A[10];memcpy(A,p,sizeof p);int x=k;for(int i=0;i<m;i++)if(ms>>i&1)A[x++]=rest[i];F[ms]=id(fl[ti],canon(sub(g,A,k+s),k));}
+          for(int ms=0;ms<(1<<m);ms++)if(F[ms]>=0){int fa=F[ms],fb=F[((1<<m)-1)^ms];if(fa<=fb)acc[ti][(u64)fa<<32|fb]++;}return;}for(int i=0;i<N;i++)if(!(used>>i&1)){p[d]=i;rec(d+1,used|1<<i);}};
+      rec(0,0);for(size_t t=0;t<T.size();t++){for(auto&x:acc[t])out[t].push_back({(int)(x.first>>32),(int)(x.first&0xffffffff),h,x.second});acc[t].clear();}}
+    for(size_t t=0;t<T.size();t++){fprintf(o,"%d %zu %zu\n",k,fl[t].size(),out[t].size());fwrite(out[t].data(),16,out[t].size(),b);
+      // involutions of the type and their action on the flags
+      u64 key=enc(T[t],id0);vector<G>fg(fl[t].size());for(auto&x:fl[t])fg[x.second]=dec(x.first,k+s);int q[10];iota(q,q+k,0);int na=0;string line;
+      do{ if(enc(T[t],q)!=key)continue; bool inv=true,idn=true;for(int i=0;i<k;i++){if(q[q[i]]!=i)inv=false;if(q[i]!=i)idn=false;} if(!inv||idn)continue; int v[10];for(int i=0;i<k+s;i++)v[i]=i<k?q[i]:i; string l;for(auto&f:fg)l+=" "+to_string(fl[t].at(canon(sub(f,v,k+s),k))); string qs;for(int i=0;i<k;i++)qs+=(i?",":"")+to_string(q[i]); line+=qs+l+"\n";na++; }while(next_permutation(q,q+k));
+      fprintf(sy,"%d %zu %d\n%s",k,fl[t].size(),na,line.c_str());}}
+  fclose(o);fclose(b);fclose(sy);
+  // moments: for each type, monomial = sorted list of j edge-pairs (p<=q) then sorted singles
+  FILE*mo=fopen((dir+"/mom.txt").c_str(),"w");FILE*mb=fopen((dir+"/mom.bin").c_str(),"wb");
+  for(int ai=3;ai<argc;ai++){int k=0,we=-1,wd=-1;sscanf(argv[ai],"%d:%d:%d",&k,&we,&wd);int s=N-k;auto T=models(k);for(size_t ti=0;ti<T.size();ti++){u64 key=enc(T[ti],id0);if(we>=0){int e=0,d=0;for(int i=0;i<k;i++){int q=__builtin_popcount(T[ti].a[i]);e+=q;d=max(d,q);}if(e!=2*we||d!=wd)continue;}
+      vector<vector<int>>aut;{int p[10];iota(p,p+k,0);do{if(enc(T[ti],p)==key)aut.push_back(vector<int>(p,p+k));}while(next_permutation(p,p+k));}
+      map<vector<int>,int>mid;vector<array<int,3>>out; 
+      for(int h=0;h<M;h++){const G&g=H[h];map<vector<int>,int>acc;int p[10];iota(p,p+N,0);
+        // iterate injections of roots then orderings of the extras
+        do{ if(enc(sub(g,p,k),id0)!=key)continue; int pt[10];for(int i=k;i<N;i++){pt[i]=0;for(int r=0;r<k;r++)if(g.a[p[i]]>>p[r]&1)pt[i]|=1<<r;}
+          for(int j=0;2*j<=s;j++){ if(j&&!(g.a[p[k+2*j-2]]>>p[k+2*j-1]&1))break; vector<int>best; for(auto&au:aut){auto mp=[&](int q){int r=0;for(int i=0;i<k;i++)if(q>>i&1)r|=1<<au[i];return r;};vector<int>v,u;for(int e=0;e<j;e++){int x=mp(pt[k+2*e]),y=mp(pt[k+2*e+1]);if(x>y)swap(x,y);v.push_back(1000+x*32+y);}sort(v.begin(),v.end());for(int i=k+2*j;i<N;i++)u.push_back(mp(pt[i]));sort(u.begin(),u.end());v.insert(v.end(),u.begin(),u.end());if(best.empty()||v<best)best=v;}
+            acc[best]++;}
+        }while(next_permutation(p,p+N));
+        for(auto&x:acc){auto it=mid.emplace(x.first,(int)mid.size()).first;out.push_back({it->second,h,x.second});}}
+      fprintf(mo,"%d %d",k,(int)T[ti].n);for(int i=0;i<k;i++)fprintf(mo," %d",T[ti].a[i]);fprintf(mo," | %zu %zu\n",mid.size(),out.size());vector<vector<int>>names(mid.size());for(auto&x:mid)names[x.second]=x.first;for(auto&v:names){for(size_t i=0;i<v.size();i++)fprintf(mo,i?" %d":"%d",v[i]);fprintf(mo,"\n");}
+      fwrite(out.data(),12,out.size(),mb);}}
+  fclose(mo);fclose(mb);fprintf(stderr,"N=%d models %d\n",N,M);}
