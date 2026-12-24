@@ -591,13 +591,17 @@ Known before:
 - The statement for every graph homomorphic to an Andrásfai graph (Bedenknecht, Mota, Reiher, Schacht, arXiv:1609.05712, Theorem 1.2). Averaging over intervals of a cyclic order is a method of that paper (its Section 3) for blow-ups of Andrásfai graphs.
 - Lemma 4 (Razborov), and the use of weights and homomorphisms (Norin and Yepremyan, arXiv:1311.5818).
 
-Not found elsewhere on 23 December 2026 ("we found nothing" does not mean "it does not exist"):
+Not found elsewhere on 23 December 2026, before the later formal proof described below ("we found nothing" does not mean "it does not exist"):
 - A proof of Theorem A for i ≥ 3 without a condition on the degrees or on the independence number. The LAWCG 2024 announcement above comes closest. The page of the corresponding step in Left to Solve (`Erdos128.erdos_128.R2.H2.R2.H2.R1.H2`, all i ≥ 3) said "No verified solution yet" that day. We searched arXiv, Zenodo, Hexagon, Left to Solve and the web.
 - Lemma 9 in this form, and the reduction to the 26 numbers.
 
 The GitHub repository `lean4human/L4H-20261212-210252-2F70-VegaHomomorphicSparseHalves` states the open question of Section 6 of arXiv:2612.17292; its README has no proof. We could not open it; the auditor read it (same report).
 
-Source that neither we nor the auditor could open and that could contain more: the thesis of C. Bispo (USP, 2024). Its author gives the theorem with a condition on α(H) as a result of 2025 and asks the general question as open in December 2026, so we infer that the thesis does not contain Theorem A. Issue 114 of the GitHub repository `555tery/quandle-orbit-series` treats sparse halves; we saw only its title, which does not mention Vega graphs.
+**Later formal proof.** J. Rusakiewicz proved the same statement (all indices, all four variants, no condition) in Lean 4 with Mathlib, with a different certificate (20 unknowns, 14,015 leaves): repository `jrusakie/erdos-128`, commit `c36bdea`, submission https://erdosproblemaday.com/submission/chhe6p of 24 December 2026. According to the review on that site, this repository had its complete certificate on 23 December at 02:27 UTC, about 21 hours earlier, and the Lean proof is the first kernel-checked one that the reviewer found. We have not opened that repository.
+
+**The thesis of C. Bispo** (USP, 2024, doi:10.11606/D.45.2024.tde-21082025-115625). Neither we nor the auditor could open it (tried again on 24 December 2026). J. Rusakiewicz read it and describes it in the submission above: Proposition 3.1.3 treats the Vega graphs without the two centres, and Theorem 3.1.6 is stated for index at least 29; in that reading, the proof of Theorem 3.1.6 covers only graphs whose independence number is close to n/3, because it uses Claim 3.1.5. We know this only second-hand, and we do not know the exact hypotheses of Theorem 3.1.6. If it covers the full graphs Υ_i with no other hypothesis, its statement implies Theorem A, because Υ_i is a subgraph of Υ_{i+1}; what would then be new here is a complete proof. Its author asks the general question as open in December 2026.
+
+Issue 114 of the GitHub repository `555tery/quandle-orbit-series` treats sparse halves; we saw only its title, which does not mention Vega graphs.
 
 ### For Theorem 1
 

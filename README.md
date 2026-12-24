@@ -11,12 +11,14 @@ The working notes (`PROBLEM.md`, `RESEARCH.md`) are in Spanish.
 corrected. Theorem A below was proved after that. The second audit (commit `401dabf`) found no error in it and approved it **for human review**, with three minor corrections of credits, which are made. Its report is `audit/ronda-2/INFORME.md`
 in the branch `claude/cool-knuth-5bzd8l`. Both audits were done by a separate AI session. **No mathematician has reviewed the proof.**
 
+**Update (2026-12-24):** [erdosproblemaday.com](https://erdosproblemaday.com/submission/0e5xnb) gave Theorem A the verdict VERIFIED as a partial result. Its reviewer (an AI) ran the certificate check but did not referee Lemmas 8 to 16. A later, separate Lean proof of the same statement by [Juan Rusakiewicz](https://erdosproblemaday.com/submission/chhe6p) confirms the theorem. This repository itself has no Lean proof.
+
 > **Theorem A.** Every graph homomorphic to a Vega graph, of any index, has a sparse half: ⌊n/2⌋ vertices spanning at most n²/50 edges.
 
 This answers yes to the question asked at the end of Bispo–Mendonça–Mota, arXiv:2612.17292. The case of index 2 was known (Left to Solve, 12 December 2026), and so was every
 index under extra conditions: minimum degree greater than n/3 (Lin; Bispo, Mendonça and Mota), weighted degrees at least n/3 (`buildinsilencedev/erdos-128`), or a small independence number (Bispo, Mendonça and Mota, slides of a talk, November 2025).
 Bispo, Mendonça, Mota and Parente announced in 2024, in an abstract without a proof, a case with no such condition: Vega graphs with one vertex removed. Depending on how the abstract is read, it covers part or all of Theorem A.
-We found no earlier proof for index 3 or more without extra conditions. The thesis of C. Bispo (USP, 2024) could not be opened. Details in section 11 of the draft.
+We found no earlier proof for index 3 or more without extra conditions. We could not open the thesis of C. Bispo (USP, 2024); according to J. Rusakiewicz it states a theorem for index at least 29, with a proof that seems to cover only part of the case. Details in section 11 of the draft.
 
 > **Theorem 1.** Let F be a triangle-free graph with at most 13 vertices, or the Clebsch graph (16 vertices). Every graph homomorphic to F has a sparse half.
 
