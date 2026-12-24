@@ -2,7 +2,7 @@
 # constant on adjacency patterns.  sup_W v_k(W) is the best constant any k-root argument can prove.
 import sys,numpy as np,itertools,time
 from numba import njit
-sys.path.insert(0,'/home/user/erdosexploration2/stageC/src')
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from atoms import bval
 @njit(cache=True)
 def vk(w,A,tup,stop):
