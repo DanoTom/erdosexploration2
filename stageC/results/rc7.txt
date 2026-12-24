@@ -1,0 +1,4 @@
+nonedge  samples 8631 raw -0.001235 polished(2912) -0.002558 claimed -0.002619 reproduced
+2K2/3    samples 6946 raw 0.007339 polished(4496) -0.000210 claimed -0.000317 NOT reproduced
+P3       samples 3962 raw 0.001924 polished(3150) -0.054735 claimed -0.055237 reproduced
+b0=0.025 claimed f 1.0117e-02; with the lower of both minima 1.0117e-02

@@ -2,6 +2,7 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
+- **Etapa C (2026-12-24): se atacó la constante general y no se mejoró.** Meta: menos que 0.023 (mejor constante registrada; vuelta a buscar el 24 dic, sin cambios). **[NUMÉRICO]** El método de banderas con "átomos" no puede excluir 0.0229 con grafos de hasta 8 vértices, así que no llega a 0.023. **No hay ninguna cota nueva.** Queda un lema elemental **[DEMOSTRADO]**, sin revisión externa ni búsqueda de novedad: condición de primer orden en pesos óptimos (`stageC/KKT.md`). Detalle en §10.
 - **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. **La auditoría, ronda 2, lo aprobó para revisión humana** (commit `401dabf`) sin encontrar errores; pidió corregir tres créditos y ya están corregidos (`RESPUESTA_AUDITORIA.md`). Ningún matemático lo revisó. Es un parcial del #128: el problema sigue abierto.
 - **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
 - **Historia:** la auditoría, ronda 1, rechazó la entrega anterior por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Del Teorema 1 ya se conocían Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026); sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`). Después el usuario eligió atacar Vega para todo índice.
@@ -68,6 +69,9 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 - *(Etapa B, Vega general)* **Volver a resolver desde cero cada celda sin corte directo.** Con 352 filas tarda minutos por celda y casi nunca cambia el resultado. Ahora solo se hace si tampoco hay corte geométrico.
 
 - *(2026-12-22, piloto)* **La búsqueda local al azar no sirve para estimar el máximo de β.** En C5 llegó a 0.019875 (el máximo es 1/50), y en Υ₂ dio 0.0168, cuando sabemos que el máximo es ≥ 1/50 porque Υ₂ contiene un C5 inducido. Por qué falla: el máximo está en una cara del símplex (peso 0 en 8 de los 13 vértices), y una búsqueda que arranca adentro no llega. Qué cambiar: sembrar en las caras, a partir de subestructuras.
+- *(Etapa C)* **Álgebras de banderas con átomos hasta N=8.** [NUMÉRICO] No excluye 0.0229, ni con diez tipos de raíz. Separar por densidad o pedir regularidad tampoco alcanza. Tabla en `stageC/README.md`.
+- *(Etapa C)* **Colorear una mitad óptima, y sumarle la condición KKT.** [NUMÉRICO] Con N=5 la condición casi no aporta: 0.0230 sigue factible.
+- *(Etapa C)* **Creer un "infactible" sin buscar bien el mínimo de P_σ.** Dio dos anuncios falsos (0.0240 con N=7 y 0.0255 coloreado), retirados. También engañan podar los puntos guardados y usar como control una búsqueda más débil que la original.
 
 ## 5. Datos y reproducibilidad
 
@@ -194,3 +198,15 @@ Qué comprobó con programas propios y aritmética exacta, sin encontrar violaci
 | 9 a 13 | Detalles del formato y de las referencias | cosméticas | Corregidos |
 
 Comparó además las fórmulas del programa con las suyas (4.500 mitades de bloques, 2.500 arcos, las 66 formas, las 20 relaciones, el grupo de 12 y la raíz) sin diferencias, y probó unas 13.000 alteraciones al azar por corrida.
+
+## 10. Etapa C: la constante general
+
+**Meta.** Probar que todo grafo sin triángulos tiene una mitad con a lo sumo c·n² aristas, con c < 0.023. **No se logró.**
+
+**Idea.** Si β(F,w) ≥ b0, cada grupo de k raíces da un punto (masas de las clases de adyacencia, densidades entre ellas) en un conjunto K_{b0}. Se busca una pseudo-distribución de grafos de N vértices compatible con eso. Si no existe, β < b0. Agrupar los patrones en pocas clases baja de 33 a 8 dimensiones el caso de 2K2 y haría posible un certificado exacto.
+
+**Resultado [NUMÉRICO].** Con N=7 el umbral queda entre 0.0240 y 0.0250. Con N=8, 0.0229 es factible salvo un error de 5 a 8·10⁻⁶, y 0.0240 quedó sin decidir. Como 0.023 ya está probado por otros, no vale la pena certificar nada de esto.
+
+**Lema K [DEMOSTRADO].** `stageC/KKT.md`. En un maximizador (aun local) de β(F,·), una mezcla de mitades óptimas cumple una igualdad en todos los vértices. En particular todo grado pesado es ≥ 4β.
+
+**Si alguien sigue.** N=9 tiene 1897 modelos contra 410, y no lo corrimos. Me parece más prometedor meter información que el método hoy no ve, como mitades que no son constantes en las clases. [CONJETURA] Eso rendiría más que subir N.

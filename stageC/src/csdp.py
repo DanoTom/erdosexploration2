@@ -1,6 +1,6 @@
 # CSDP back end: certificate side.  min lam s.t. for every H: beta_H + sum <Q,M_H> + sum mu_j c_j(H) + sum nu_e E_e(H) <= lam
 import subprocess, os, numpy as np, scipy.sparse as sp, tempfile
-def solve_csdp(D,lin,eq,delta=1e-6,tmp='/tmp/claude-0/s/191462983239/scratchpad',threads=4,keep=None,axtol=1e-8,gap=1e-7,scale=20.0):
+def solve_csdp(D,lin,eq,delta=1e-6,tmp='/tmp',threads=4,keep=None,axtol=1e-8,gap=1e-7,scale=20.0):
     """lin: csr (rows >=0 on y), eq: csr (rows ==0 on y). returns bound,y,(mu,nu,Q)"""
     m=D['m']; blocks=[];ent=[]  # one constraint per H: sum_blocks <X, A_H> - lam + slack = -beta_H ; maximise -lam
     psd=D['psd']; nb=len(psd); sizes=[n for k,n,t in psd]
