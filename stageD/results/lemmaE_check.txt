@@ -1,0 +1,21 @@
+optimal c1* = 0.4392836029, touching point t0 = 0.371010
+c1 = 0.4392: g(1/4) = 0.060800, critical point t0 = 0.370978, g(t0) = 0.000141 (must be > 0)
+min of g on a grid of [1/4, 1/2]: 0.000141 (g(0) = 0 is the only zero)
+Corollary E1 gives Conjecture C for d <= 0.16988 and for d >= 0.4709; at d = 1/3 it gives 0.1137
+Z(5,): 2 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0250
+Z(7,): 3 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0629
+Z(11,): 10 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0377
+Z(13,): 15 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0295
+Z(17,): 36 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0413
+Z(19,): 54 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0402
+Z(23,): 121 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0342
+Z(29,): 378 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0265
+Z(31,): 540 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0262
+Z(2, 2, 2, 2): 3048 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0000
+Z(4, 4): 72 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0000
+Z(2, 6): 39 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0000
+Z(2, 10): 243 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0000
+Z(5, 5): 264 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0250
+Z(3, 5): 18 symmetric sum-free sets, inequality holds; max of (c0 d + c1 lambda_min) - d(1 - c1/(1-d)) = -0.0250
+d = 0.2: identities hold with rho = L/d = 0.2732; Conjecture S at this d needs rho >= 0.366
+d = 0.25: identities hold with rho = L/d = 0.4045; Conjecture S at this d needs rho >= 0.548

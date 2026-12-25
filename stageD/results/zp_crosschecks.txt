@@ -1,0 +1,37 @@
+# Cross-checks of the branch and bound.
+## bb3 -u -w p (the variant used for the certificates) for all primes p <= 131: exact maxima, all equal to zp_exact_max.txt
+group 5 n=5 nodes 1 complete best 2/25 = 0.080000 D=(1)
+group 7 n=7 nodes 1 complete best 2/49 = 0.040816 D=(1)
+group 11 n=11 nodes 3 complete best 8/121 = 0.066116 D=(1)(4)
+group 13 n=13 nodes 5 complete best 12/169 = 0.071006 D=(1)(5)
+group 17 n=17 nodes 9 complete best 18/289 = 0.062284 D=(1)(4)(6)
+group 19 n=19 nodes 13 complete best 22/361 = 0.060942 D=(1)(3)(7)
+group 23 n=23 nodes 23 complete best 32/529 = 0.060491 D=(1)(4)(7)(10)
+group 29 n=29 nodes 51 complete best 56/841 = 0.066587 D=(1)(4)(10)(12)
+group 31 n=31 nodes 69 complete best 56/961 = 0.058273 D=(1)(3)(11)(13)
+group 37 n=37 nodes 161 complete best 86/1369 = 0.062820 D=(1)(4)(7)(10)(12)
+group 41 n=41 nodes 235 complete best 126/1681 = 0.074955 D=(1)(4)(10)(16)(18)
+group 43 n=43 nodes 321 complete best 112/1849 = 0.060573 D=(1)(4)(6)(15)(18)(20)
+group 47 n=47 nodes 531 complete best 136/2209 = 0.061566 D=(1)(3)(9)(13)(15)(20)
+group 53 n=53 nodes 941 complete best 180/2809 = 0.064080 D=(1)(4)(10)(16)(22)(24)
+group 59 n=59 nodes 1781 complete best 226/3481 = 0.064924 D=(1)(4)(6)(14)(16)(23)(25)
+group 61 n=61 nodes 2193 complete best 242/3721 = 0.065036 D=(1)(4)(6)(14)(16)(25)(27)
+group 67 n=67 nodes 4905 complete best 278/4489 = 0.061929 D=(1)(4)(7)(16)(18)(26)(28)
+group 71 n=71 nodes 6859 complete best 330/5041 = 0.065463 D=(1)(20)(23)(26)(30)(32)(34)
+group 73 n=73 nodes 8101 complete best 348/5329 = 0.065303 D=(1)(3)(8)(12)(18)(25)(27)(32)
+group 79 n=79 nodes 18597 complete best 384/6241 = 0.061529 D=(1)(3)(10)(14)(22)(27)(29)(34)
+group 83 n=83 nodes 22411 complete best 454/6889 = 0.065902 D=(1)(4)(7)(13)(22)(24)(32)(34)(40)
+group 89 n=89 nodes 47591 complete best 500/7921 = 0.063123 D=(1)(6)(9)(22)(25)(29)(33)(36)(41)(43)
+group 97 n=97 nodes 114777 complete best 584/9409 = 0.062068 D=(1)(16)(22)(24)(29)(33)(36)(41)(43)(47)
+group 101 n=101 nodes 114259 complete best 716/10201 = 0.070189 D=(1)(6)(10)(14)(17)(32)(36)(39)(41)(44)
+group 103 n=103 nodes 187191 complete best 674/10609 = 0.063531 D=(1)(4)(7)(18)(20)(23)(26)(32)(35)(37)(47)
+group 107 n=107 nodes 319139 complete best 702/11449 = 0.061315 D=(1)(4)(7)(10)(16)(19)(28)(30)(41)(43)(52)
+group 109 n=109 nodes 368483 complete best 742/11881 = 0.062453 D=(1)(4)(7)(15)(17)(20)(26)(36)(38)(48)(50)
+group 113 n=113 nodes 510459 complete best 808/12769 = 0.063278 D=(1)(10)(12)(15)(18)(35)(37)(40)(42)(44)(46)(48)
+group 127 n=127 nodes 2259527 complete best 990/16129 = 0.061380 D=(1)(4)(6)(21)(23)(30)(32)(35)(40)(43)(48)(50)(59)
+group 131 n=131 nodes 3294197 complete best 1060/17161 = 0.061768 D=(1)(4)(7)(10)(16)(22)(28)(33)(39)(41)(47)(52)(58)(60)
+## Independent enumeration of maximal sum-free sets (src/enumx.cpp) for 47 <= p <= 61, compared with bb
+47 enumeration 0.061566 branch-and-bound 0.061566 agree
+53 enumeration 0.064080 branch-and-bound 0.064080 agree
+59 enumeration 0.064924 branch-and-bound 0.064924 agree
+61 enumeration 0.065036 branch-and-bound 0.065036 agree

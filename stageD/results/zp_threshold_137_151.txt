@@ -1,0 +1,13 @@
+# Threshold certificates: no symmetric sum-free D in Z_p has min T above floor(0.08 p^2)/p^2 < 2/25.
+# Each prime is certified by two variants of the program.
+## bb -u -g 2/25 -s 55 p  (lines for larger p timed out and are not certificates; omitted)
+group 137 n=137 nodes 6911715 complete nothing above 1501/18769 = 0.079972
+group 139 n=139 nodes 8371533 complete nothing above 1545/19321 = 0.079965
+## bb3 -u -w -g 2/25 -s 300 p
+group 137 n=137 nodes 1782967 complete nothing above 1501/18769 = 0.079972
+group 139 n=139 nodes 2123681 complete nothing above 1545/19321 = 0.079965
+group 149 n=149 nodes 5109137 complete nothing above 1776/22201 = 0.079996
+group 151 n=151 nodes 6201099 complete nothing above 1824/22801 = 0.079996
+## bb2 -u -g 2/25 -s 1490 p
+group 149 n=149 nodes 9446963 complete nothing above 1776/22201 = 0.079996
+group 151 n=151 nodes 9512453 complete nothing above 1824/22801 = 0.079996

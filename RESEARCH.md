@@ -2,7 +2,7 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Etapa D (2026-12-25): una idea estructural nueva para grafos de Cayley abelianos.** **[DEMOSTRADO]**, elemental y sin revisión externa: en Cay(Γ, D), una mitad angular dada por un carácter χ cuesta a lo sumo T(χ)/4 (`stageD/ANGULAR.md`). **[CONJETURA]** Conjetura C: siempre hay un χ con T(χ) ≤ 2/25. Implicaría #128 para todo grafo de Cayley sin triángulos sobre un grupo abeliano. **[NUMÉRICO, exacto]** Vale en los 72 grupos abelianos de orden ≤ 44, con igualdad solo en el pentágono inflado; el siguiente valor es 0.07495. No la pudimos probar. Detalle en §11.
+- **Etapa D (2026-12-25): una idea estructural nueva para grafos de Cayley abelianos.** **[DEMOSTRADO]**, elemental y sin revisión externa: en Cay(Γ, D), una mitad angular dada por un carácter χ cuesta a lo sumo T(χ)/4 (`stageD/ANGULAR.md`). **[CONJETURA]** Conjetura C: siempre hay un χ con T(χ) ≤ 2/25. Implicaría #128 para todo grafo de Cayley sin triángulos sobre un grupo abeliano. **[NUMÉRICO, exacto]** Vale en los 72 grupos abelianos de orden ≤ 44, con igualdad solo en el pentágono inflado; el siguiente valor es 0.07495. No la pudimos probar. **Segunda parte:** **[DEMOSTRADO]** C vale si d ≤ 0.1698, en todo grupo abeliano (un coseno por encima de la carpa, más la identidad cúbica). **[CERTIFICADO]** En ℤ_p vale para todo p ≤ 151 (búsqueda exhaustiva, dos versiones por primo). **[CONDICIONAL]** En ℤ_p con p ≥ 14000 y d ≥ 0.313, a un teorema de Candela, González-Sánchez y Grynkiewicz leído solo en resumen. Abierto: 0.1698 < d < 0.313 en ℤ_p con p > 151. **[CONJETURA]** Para p ≥ 43 alcanzaría el coeficiente de Fourier más negativo (Conjetura S). Detalle en §11.
 - **Etapa C (2026-12-24): se atacó la constante general y no se mejoró.** Meta: menos que 0.023 (mejor constante registrada; vuelta a buscar el 24 dic, sin cambios). **[NUMÉRICO]** El método de banderas con "átomos" no puede excluir 0.0229 con grafos de hasta 8 vértices, así que no llega a 0.023. Refinar las mitades por grado ayuda en N=6 y no alcanza en N=8. **No hay ninguna cota nueva.** Queda un lema elemental **[DEMOSTRADO]**, sin revisión externa ni búsqueda de novedad: condición de primer orden en pesos óptimos (`stageC/KKT.md`). Detalle en §10.
 - **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. **La auditoría, ronda 2, lo aprobó para revisión humana** (commit `401dabf`) sin encontrar errores; pidió corregir tres créditos y ya están corregidos (`RESPUESTA_AUDITORIA.md`). Ningún matemático lo revisó. Es un parcial del #128: el problema sigue abierto.
 - **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
@@ -73,7 +73,8 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 - *(Etapa C)* **Álgebras de banderas con átomos hasta N=8.** [NUMÉRICO] No excluye 0.0229, ni con diez tipos de raíz. Separar por densidad o pedir regularidad tampoco alcanza. Tabla en `stageC/README.md`.
 - *(Etapa C)* **Colorear una mitad óptima, y sumarle la condición KKT.** [NUMÉRICO] Con N=5 la condición casi no aporta: 0.0230 sigue factible.
 - *(Etapa C)* **Mitades más finas (clases partidas por grado).** [NUMÉRICO] Bajan el umbral en N=6 (excluyen 0.0245), pero en N=8 no excluyen ni 0.0228 ni 0.02295.
-- *(Etapa D)* **Probar la Conjetura C solo con el autovalor mínimo.** No puede funcionar: en los cubos de ℤ₁₃ la cota que da el autovalor es 0.083, y T = 0.071. Hacen falta al menos tres armónicos.
+- *(Etapa D)* **Probar la Conjetura C solo con el autovalor mínimo.** En general no puede funcionar: en los cubos de ℤ₁₃ la cota que da el autovalor es 0.083, y T = 0.071; lo mismo pasa en ℤ₅, ℤ₂₉, ℤ₄₁ y Clebsch. Pero prueba el caso d ≤ 0.1698, y en ℤ_p con 43 ≤ p ≤ 131 alcanza siempre [NUMÉRICO] (§11).
+- *(Etapa D, segunda parte)* **Cota inferior del coeficiente más negativo solo con identidades de Fourier.** Parseval, Σλ³ = 0 y Σλ(χ)λ(2χ) = 0 las cumple un pseudo-espectro con ρ = 0.27 en d = 0.2 (hace falta 0.37). Hay que usar la aritmética de ℤ_p.
 - *(Etapa D)* **Leyes de D sobre redes de raíces (A4, D4, A5, D5) y tres armónicos con una variable auxiliar.** [NUMÉRICO] Fuerzan poco: sobreviven pseudo-leyes con T entre 0.089 y 0.113. Tabla en `stageD/README.md`.
 - *(Etapa D)* **Búsqueda local en punto flotante.** Sobreestimaba T (0.105 contra 0.057 exacto). Se rehízo con enteros y un control independiente con fracciones.
 - *(Etapa C)* **Creer un "infactible" sin buscar bien el mínimo de P_σ.** Dio dos anuncios falsos (0.0240 con N=7 y 0.0255 coloreado), retirados. También engañan podar los puntos guardados y usar como control una búsqueda más débil que la original.
@@ -231,4 +232,15 @@ T(χ) = (1/n) Σ_{s∈D} (1 − 2‖χ(s)‖). Prueba completa en `stageD/ANGULA
 El segundo valor es 126/1681 ≈ 0.07495, en ℤ₄₁. Nada lo supera en búsquedas locales hasta orden 199 ni en clases ciclotómicas con q < 800.
 
 **Qué no alcanzó.** Ver el Cementerio (§4) y `stageD/README.md`.
+
+**Segunda parte (25 dic 2026): atacar la Conjetura C.** Todo en `stageD/ANGULAR.md` (enunciados y pruebas) y `stageD/README.md` (tablas).
+- **[DEMOSTRADO] Lema E y Corolario E1.** 1 − 2‖t‖ ≤ c₀ + c₁cos 2πt con c₁ = 0.4392, y algún χ tiene λ(χ) ≤ −d²/(1 − d) porque Σλ³ = 0.
+  Queda min_χ T ≤ d(1 − c₁/(1 − d)): la Conjetura C vale si d ≤ 0.1698, en todo grupo abeliano. Elemental, sin revisión externa.
+- **[DEMOSTRADO] Lema M.** Si un dilatado de D ⊂ ℤ_p cae en [|D|, p − |D|], T ≤ α − 2.5α² + α/p.
+  **[CONDICIONAL]** Con el Teorema 3.5 de arXiv:1909.07967 (p ≥ 14000, α ≥ 0.313; leído solo en resumen) da T ≤ 0.0682.
+- **[CERTIFICADO] ℤ_p con p ≤ 151.** Ramificación y poda exacta: máximos exactos hasta p = 131 (entre 0.0605 y 0.0702 para p ≥ 43), y para 137 a 151 ningún D pasa 2/25.
+  Las versiones del programa coinciden entre sí y con una enumeración independiente.
+- **[NUMÉRICO] Un armónico alcanza en ℤ_p para 43 ≤ p ≤ 131**, y la búsqueda local no encontró excepciones hasta p = 1009. **[CONJETURA] S:** vale para todo p ≥ 43.
+- **[CONJETURA] Pregunta:** ¿el máximo de min_χ T en ℤ_p tiende a 1/18? Las búsquedas locales hasta p = 1009 dan 1/18 + c/p con c entre 1.06 y 1.47.
+- **Abierto:** ℤ_p con p > 151 y 0.1698 < d < 0.313, justo donde no se conoce la estructura de los conjuntos sin sumas.
 
