@@ -516,4 +516,47 @@ Computation K3 is consistent with this: every near-extremal set that the continu
 - Positive control: the same search for one character alone, with budget 0.02, reaches 0.064–0.072 > v* in all six cases (q = 1, 2, 3; T(2q) or T(3q)). So the search does move; what the theorem controls is the minimum of two characters.
 - Limitation: even with budget 0.26, enough to remove R* entirely, the search stays near R*. It does not find M = (1/3, 2/3), whose min(T(2), T(3)) is 1/6. So these runs say nothing about sets far from 𝓕.
 
-**What is still open.** The structural statement above, that is, sum-free sets far from 𝓕, such as the many-arc maximal sets of Computation K. For those we still only have numerical evidence.
+**What is still open.** The structural statement above, that is, sum-free sets far from 𝓕, such as the many-arc maximal sets of Computation K. For those we still only have numerical evidence. (The eighth part proves it for sets with at most three arcs.)
+
+## Finite unions of arcs: Conjecture K exactly for few arcs (25 Dec 2026, eighth part)
+
+The seventh part reduced Conjecture K to a structural statement: every sum-free R with min_m T_R(m) ≥ v* lies within measure 1.9·10⁻⁴ of 𝓕 = {S_q(R₀)}. This part proves that statement for every set whose part in (0, 1/2) has at most three components and, outside one thin strip, four, in its strongest form. It also shows that finite unions of arcs are enough for the whole conjecture.
+
+**Lemma A (approximation by finite unions of arcs) [DEMOSTRADO].** For every symmetric sum-free measurable R ⊂ 𝕋 and every δ′ > 0 there is a symmetric sum-free finite union of open arcs R′ with μ(R Δ R′) < δ′.
+
+*Proof.* For δ > 0 let f_δ(x) = μ(R ∩ (x − δ, x + δ))/(2δ), which is continuous and even, and let R_δ = {f_δ > 3/4}, an open symmetric set.
+- R_δ is sum-free. Take x, y ∈ R_δ and put A = (R − x) ∩ (−δ, δ) and B = (R − y) ∩ (−δ, δ), so μ(A), μ(B) > 3δ/2.
+  - For |z| < δ, the sets A and z − B meet the interval J = (−δ, δ) ∩ (z − δ, z + δ), of length 2δ − |z|, in measure more than 3δ/2 − |z| each.
+  - So μ(A ∩ (z − B)) > 3δ − 2|z| − (2δ − |z|) = δ − |z| > 0, and r = 1_R ∗ 1_R satisfies r(x + y + z) ≥ μ(A ∩ (z − B)) > 0.
+  - Since R is sum-free, r = 0 almost everywhere on R. Hence R ∩ (x + y − δ, x + y + δ) is null, f_δ(x + y) = 0, and x + y ∉ R_δ.
+- μ(R Δ R_δ) → 0 as δ → 0. By Lebesgue's differentiation theorem f_δ → 1_R almost everywhere, so 1_{R_δ} → 1_R almost everywhere; then use dominated convergence.
+- R_δ is a countable union of disjoint open arcs, closed under x ↦ −x. Keep finitely many of them, still closed under x ↦ −x, carrying all of μ(R_δ) but δ′/2. A subset of a sum-free set is sum-free. ∎
+
+Since |T_R(m) − T_{R′}(m)| ≤ μ(R Δ R′) for every m, the supremum of min_m T over all sum-free sets equals the supremum over sum-free finite unions of arcs. **So Conjecture K holds if and only if, for every k, it holds for the sets whose part in (0, 1/2) is a union of at most k intervals.** The computations of the fifth part, and the one below, are therefore steps of the conjecture itself, not only evidence for it.
+
+**Three new rules for the branch and bound.** `src/kpair.c` (Computation K2) gets three optional rules; with all of them off it gives the same output as before, node for node.
+- (iii) Local closure. Close a box if its inner set I = ∪ ±(max a_i, min b_i) loses at most 0.004 of some S_q(R*), q ≤ Q. Every set of the box contains I, so Corollary K1-local at S_q(R*) applies to every sum-free set of the box, whatever the rest of the box holds.
+- Tightening. Every sum-free set R of the box contains I, so it misses I + I. The bound (ii) is computed on the outer union minus I + I.
+- Canonical boxes. Search only exactly k nonempty disjoint ordered arcs, a₁ < b₁ ≤ a₂ < … < b_k, leaving fewer arcs to the runs with smaller k.
+
+Rule (iii) replaces the slow part of Computation K2 (boxes near R* with a pair shrinking to nothing, which only the bound could close, at width about ε). The canonical boxes remove redundant representations: with k = 3 and pairs allowed inside one another, R* itself is reached on a 4-dimensional family of endpoint vectors, and no run finished.
+Effect, for an exact run (ε = −10⁻¹⁰, so (ii) needs U < v*; WMIN = 10⁻⁸):
+
+| k | rule (iii) | + tightening | + canonical boxes |
+|---|---|---|---|
+| 2 | 722,996 boxes | 146,050 | 46,394 |
+| 3 | not finished in 9 minutes (4 cores) | one slice not finished in 2 minutes | 19.0 million boxes, 11 seconds |
+
+**Computation K6 (Conjecture K exactly for at most three arcs) [CERTIFICADO; floating point, margins 10⁻¹⁰ and 10⁻¹²].** With ε = −10⁻¹⁰, Q = k, the tightening and canonical boxes, the runs for k = 1, 2, 3 leave no box unresolved (`results/circle_k_exact.txt`).
+Every box is closed in one of three ways: no sum-free set in it; U < v*; or rule (iii), where min(T(2q), T(3q)) ≤ v* with equality only at S_q(R*). Hence:
+
+> Every symmetric sum-free R ⊂ 𝕋 whose part in (0, 1/2) is a union of at most three intervals has min_m T_R(m) ≤ v*, with equality only for R*, S₂(R*) and S₃(R*).
+
+This is the structural statement for this class in its strongest form: the only such sets with min T ≥ v* are the members of 𝓕 that have at most three arcs. It upgrades Computation K2, which gave v* + 10⁻⁵ for two arcs and v* + 2·10⁻³ for three.
+- Controls. A different slicing (96 slices instead of 48) gives the same conclusion for k = 3.
+- Negative control without the local rule: with ε = −2·10⁻³ (a false claim), Q = 0 and WMIN = 2·10⁻³, 8848 boxes stay open for k = 2. The worst one contains R* with a short piece next to it. So the tightening and the canonical boxes do not close boxes they should keep.
+- Negative control with the local rule: with ε = −2·10⁻³, Q = 2 and WMIN = 10⁻⁴, 101 million boxes stay open for k = 2. The worst, at U = v* − 3.9·10⁻⁴, holds R* with a gap near 1/4, and its inner set loses exactly 0.0040 of R*, the edge of the local radius. So rule (iii) does not close anything beyond its radius.
+- k = 4 [CERTIFICADO outside one strip]: canonical boxes with four arcs and Q = 4, with slices split again where a run hit its time limit. Every box with a₁ outside [0.12891, 0.12917] is closed, none open (about 9·10⁹ boxes).
+  That strip holds every four-arc representation of R* (a₁ = α and three free junctions, a 3-dimensional family). Its run, split along b₁, had not finished when this was written.
+
+**What is still open.** Conjecture K for unions of more arcs (for four arcs, the strip above), and so, by Lemma A, the conjecture itself. The cost grows fast with k: about 19 million boxes for k = 3 and more than 9·10⁹ for k = 4 for k = 4. A proof for all k needs an idea that does not count arcs.

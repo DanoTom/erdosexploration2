@@ -9,6 +9,7 @@ En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en
 En la quinta parte fuimos por la Conjetura K del círculo: la demostramos para un par de arcos (y de ahí C en ℤ_p para las progresiones aritméticas), la certificamos para dos y tres pares, y vimos que su extremal no es único.
 En la sexta parte probamos una versión estable: R* es un máximo local estricto (alcanza con conservar casi todo R*, agregue lo que se agregue), y K vale en un entorno de todo par de arcos.
 En la séptima parte extendimos eso a todos los extremales S_q(R*): K vale en un entorno de toda la familia S_q(par de arcos), y ahora se deduce de un enunciado puramente estructural.
+En la octava parte mostramos que K se reduce a uniones finitas de arcos, y la probamos exactamente (con sus casos de igualdad) para a lo sumo tres arcos.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -393,7 +394,38 @@ La localización también pasa, porque la función de representación de S_q(R*)
 - Control positivo: la misma búsqueda, maximizando un solo carácter, llega a 0.064–0.072 en los seis casos. La búsqueda sí se mueve; lo que el teorema controla es el mínimo de dos.
 - Límite honesto: aun con presupuesto 0.26 la búsqueda no se aleja de R* (no encuentra M, que tiene min(T(2), T(3)) = 1/6). No dice nada sobre conjuntos lejos de 𝓕.
 
-**Qué falta.** El enunciado de estructura: los conjuntos sin sumas lejos de 𝓕, como los maximales de muchos arcos del Cómputo K. Nada de esto cambia el estado del problema 128.
+**Qué falta.** El enunciado de estructura: los conjuntos sin sumas lejos de 𝓕, como los maximales de muchos arcos del Cómputo K (para a lo sumo tres arcos, hecho en la octava parte). Nada de esto cambia el estado del problema 128.
+
+## Octava parte: uniones finitas de arcos (25 dic 2026)
+
+La séptima parte redujo K a un enunciado de estructura. Acá lo probamos, en su forma más fuerte, para todos los conjuntos con pocas componentes, y mostramos que alcanza con uniones finitas de arcos para la conjetura entera.
+
+| Resultado | Estado |
+|---|---|
+| Lema A: todo conjunto sin sumas se aproxima en medida por uniones finitas de arcos sin sumas. Por lo tanto K vale si y solo si vale para uniones de k arcos, para cada k | [DEMOSTRADO] |
+| Cómputo K6: si la parte de R en (0, 1/2) tiene a lo sumo **tres** componentes, min T ≤ v* **exactamente**, con igualdad solo en R*, S₂(R*) y S₃(R*) | [CERTIFICADO] |
+| Lo mismo con **cuatro** componentes, salvo una franja angosta alrededor de a₁ = α donde la corrida no terminó | [CERTIFICADO] parcial |
+
+**El lema de aproximación.** Sea R_δ el conjunto de puntos donde R ocupa más de 3/4 del intervalo de radio δ. Si x e y están en R_δ, las partes de R cerca de x y de y suman un intervalo entero alrededor de x + y. Como R no tiene sumas, R casi no está ahí, así que x + y no está en R_δ.
+Entonces R_δ es abierto y sin sumas, y se acerca a R cuando δ → 0. Quedándose con finitos de sus arcos sale la aproximación.
+Como T varía a lo sumo lo que varía la medida, la pregunta K es exactamente una pregunta sobre uniones finitas de arcos. Los cómputos por cantidad de arcos dejan de ser solo evidencia: son pasos de la conjetura.
+
+**Tres reglas nuevas para la ramificación y poda** (`kpair.c`; apagadas, el programa da exactamente lo mismo que antes):
+- **Cierre local:** si el conjunto interior de una caja conserva todo S_q(R*) salvo 0.004, el corolario local de la séptima parte cierra la caja, sin importar el resto. Esto elimina la parte lenta del Cómputo K2: R* con un segundo par que se achica hasta desaparecer.
+- **Recorte:** todo conjunto sin sumas de la caja contiene al interior I, así que no toca I + I. La cota se calcula sobre el exterior menos I + I.
+- **Cajas canónicas:** exactamente k arcos disjuntos y ordenados. Sin esto, con tres pares, R* aparece en una familia de dimensión 4 de vectores de extremos (un par dentro de otro) y la búsqueda no termina.
+
+Con dos arcos, las cajas bajan de 723 mil (solo cierre local) a 146 mil (más recorte) y a 46 mil (más cajas canónicas). Con tres arcos, solo la última combinación termina: 19 millones de cajas en 11 segundos.
+
+**El resultado [CERTIFICADO].** Con ε = −10⁻¹⁰ (la cota tiene que dar estrictamente menos que v*), ninguna caja queda abierta para k = 1, 2, 3. Cada caja se cierra porque no tiene conjuntos sin sumas, o porque U < v*, o por el cierre local, que da ≤ v* con igualdad solo en S_q(R*).
+Entonces, entre los conjuntos con a lo sumo tres componentes, **los únicos con min T ≥ v* son R*, S₂(R*) y S₃(R*)**. Es el enunciado de estructura para esta clase, en su forma más fuerte. Mejora el Cómputo K2, que daba v* + 10⁻⁵ para dos arcos y v* + 2·10⁻³ para tres.
+
+**Controles.**
+- Otra partición (96 tajadas) da lo mismo para k = 3.
+- Sin la regla local y con una afirmación falsa (ε = −2·10⁻³), quedan 8848 cajas abiertas, y la peor contiene R* con un pedacito pegado. El recorte y las cajas canónicas no cierran lo que no deben.
+- Con la regla local y la misma afirmación falsa, quedan 101 millones de cajas abiertas. La peor está justo en el borde del radio local (pierde exactamente 0.004 de R*). La regla local no cierra nada fuera de su radio.
+
+**Qué falta.** K para más arcos (con cuatro, la franja a₁ ≈ α) y, por el Lema A, la conjetura entera. El costo crece muy rápido con k, así que para todos los k hace falta una idea que no cuente arcos. Nada de esto cambia el estado del problema 128.
 
 ## Cómo repetirlo
 
@@ -475,5 +507,12 @@ gcc -O2 -o klocal klocal.c -lm && for c in 0.1251 0.1291 0.134; do ./klocal $c 0
 ```
 ```bash
 gcc -O2 -o ksqsearch ksqsearch.c -lm && for q in 1 2 3; do ./ksqsearch $q 3000 0.004 10 $q & ./ksqsearch $q 3000 0.02 10 3 1 & done; wait
+```
+Octava parte, también desde `stageD/src` (el segundo comando tarda unos 15 segundos):
+```bash
+gcc -O2 -o kpair kpair.c -lm && ./kpair 2 -1e-10 64 48 0 1 1e-8 2 0.004 1 1
+```
+```bash
+for id in 0 1 2 3; do ./kpair 3 -1e-10 64 48 $id 4 1e-8 3 0.004 1 1 & done; wait
 ```
 Las salidas guardadas están en `results/`.
