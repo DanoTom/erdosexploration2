@@ -5,6 +5,7 @@
 Después atacamos la conjetura: casos demostrados, un cómputo exhaustivo en ℤ_p hasta p = 151 y una conjetura espectral más fuerte (segunda parte, abajo).
 En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. Encontramos que los casos extremos para p chico son ciclotómicos,
 probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
+En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -109,6 +110,7 @@ Sumar la identidad Σ_{χ≠1} λ(χ)λ(2χ) = −d² (vale porque D ∩ 2D = �
 Para p ≥ 211 son búsquedas locales, así que son cotas inferiores del máximo. Dan 1/18 + c/p con c entre 1.06 y 1.47.
 **Pregunta [CONJETURA]:** ¿el máximo en ℤ_p tiende a 1/18, el valor del tercio medio? La heurística: para p grande, el objeto límite vive en toros,
 donde no hay torsión de orden 5 y por lo tanto no hay pentágono. Eso explicaría por qué ℤ_p queda tan lejos de 2/25.
+**Respuesta (cuarta parte):** no. Los pares ±[u, 2u − 1] con u ≈ p/√60 superan 1/18 + 0.0029 en todo primo 1000 < p ≤ 2000 y se acercan a 5/6 − √15/5 ≈ 0.0587.
 
 **Si alguien sigue.** El hueco 0.1698 < d < 0.313 es justo donde no se conoce la estructura de los conjuntos sin sumas en ℤ_p:
 Deshouillers y Lev escriben que achicar bastante el hueco entre 0.2 y 0.318 "seems to be a rather non-trivial and exciting problem". Pero C pide mucho menos que estructura:
@@ -189,13 +191,71 @@ Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pa
 **Dónde queda S.** Hay tres regímenes:
 - Para p chico, los extremales son multiplicativos, y todas las fallas del armónico único en ℤ_p son ciclotómicas.
 - Para p intermedio, los peores son conjuntos completos, y para 43 ≤ p ≤ 113 todos los maximales cumplen S con holgura en ρ de al menos 0.031.
-- Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan, como heurística, a conjuntos aditivos (tipo Bohr), cerca del tercio medio.
+- Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan, como heurística, a conjuntos aditivos (tipo Bohr). La cuarta parte identifica los de rango uno: pares de intervalos ±(α, 2α), no el tercio medio.
 
 Demostrar S, o C, para p > 179 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
 Ese teorema tiene que usar la aritmética de ℤ_p, porque las mismas desigualdades fallan en ℤ₂⁴ (Clebsch).
 **Si alguien sigue:** (a) probar que un conjunto completo sin sumas en ℤ_p tiene ρ ≥ ρ_req(d), usando D + D = ℤ_p ∖ D;
 (b) separar en un argumento "multiplicativo o aditivo" (Weil para lo primero, rectificación de Lev para lo segundo);
 (c) seguir certificando primos: el tiempo crece ×1.09 por unidad de p (p = 167: 25 millones de nodos).
+La cuarta parte, abajo, siguió (a).
+
+## Cuarta parte: los conjuntos completos y el círculo (25 dic 2026)
+
+La tercera parte dejó a la vista que los conjuntos que más se acercan a romper C y S son **completos**: D + D = ℤ_p ∖ D.
+Acá preguntamos por qué, y cómo son esos conjuntos cuando p es grande.
+
+| Resultado | Estado |
+|---|---|
+| El Lema Q es exactamente lo que dan d, Σλ², Σλ³, Σλ⁴ y una cota de λ_max: nada que use solo esos números prueba más | [DEMOSTRADO] |
+| Con la energía y el λ_max verdaderos, el Lema Q prueba S para todos los 289 304 maximales incompletos, pero no para 1469 de los 250 517 completos | [CERTIFICADO] sobre los conjuntos del Cómputo R |
+| En cada franja de densidad, el D de menor energía es completo | [CERTIFICADO] sobre esos conjuntos |
+| En el círculo, con celdas hasta N = 151, el mejor conjunto sin sumas es siempre **un solo par de intervalos** | [CERTIFICADO] para la discretización |
+| R* = ±(1/√60, 2/√60) ⊂ 𝕋 tiene min_m T = 5/6 − √15/5 ≈ 0.058737 > 1/18 | [DEMOSTRADO] |
+| En ℤ_p, ±[u, 2u − 1] con u ≈ p/√60 tiene min_χ T > 1/18 para todo primo 100 < p ≤ 2000 | [CERTIFICADO] primo por primo |
+| El máximo de min_χ T en ℤ_p **no** tiende a 1/18 | respondido para los primos probados; el límite ≥ 0.0587 es [CONJETURA] |
+| Conjetura K: en el círculo, ningún D sin sumas pasa 5/6 − √15/5 | [CONJETURA] |
+
+**Lema Q en una línea [DEMOSTRADO].** Con M ≥ λ_max y L = −λ_min, cada término de Σ_{r≠0} λ(r)²(M − λ(r))(λ(r) + L) es ≥ 0.
+Desarrollando con Parseval, la identidad cúbica y a = Σ_{r≠0} λ⁴ sale a ≤ MLd(1 − d) − (M − L)d³, que es el Lema Q.
+Y es óptimo: la medida ν = Σ λ(r)² δ_{λ(r)} vive en [−L, M], y cualquier par (media, segundo momento) que cumpla esa desigualdad lo realiza una medida de dos átomos.
+Así que ningún argumento que use solo esos cuatro números da más.
+
+**Cómputo Q: la barrera de cuatro momentos [CERTIFICADO].** `fourmoment.py` aplica el Lema Q a cada maximal del Cómputo R (p ≥ 43, d ≥ 0.17) con su energía y su λ_max verdaderos.
+- Los 289 304 incompletos salen todos (margen mínimo 0.0002).
+- De los 250 517 completos quedan afuera 1469, aunque cumplen S (L − ρ_req·d ≥ 0.0098). Tienen 0.214 ≤ d ≤ 0.298.
+- Son entre 18 y 134 por primo, mientras que los completos pasan de 41 (p = 43) a 76 865 (p = 113).
+- En cada franja de densidad el conjunto de menor energía E/|D|³ es completo: espectro más plano, justo lo que S prohíbe.
+
+La completitud casi no agrega nada del lado de Fourier: dice 1_D ∗ 1_D ≥ 1 fuera de D, donde el promedio es d²p/(1 − d), unos 0.05p.
+Solo puede pesar en los bordes de D + D, y eso es información de posiciones, no de momentos [heurístico].
+El peor caso, p = 59 y |D| = 14, en su mejor dilatado es {8, 20, 21, 22, 23, 26, 27}: un bloque cerca de p/2 y un "satélite" en 8 que le saca 24, 25, 28 y 29.
+
+**El círculo.** Si R ⊂ 𝕋 es simétrico y sin sumas, {x ∈ ℤ_p : x/p ∈ R} también lo es, en todo ℤ_p [DEMOSTRADO]. Son los objetos límite de rango uno.
+`torus.cpp` enumera todos los conjuntos maximales sin sumas hechos de N celdas (N impar, la celda c es el intervalo abierto ((c − 1/2)/N, (c + 1/2)/N)).
+Para N = 31 a 151 (de 17 a 240 898 conjuntos maximales), el que tiene mayor min T es siempre un solo par de intervalos.
+A veces es un dilatado del tercio medio y a veces ±(α, ≈2α) con α ≈ 0.13. Con 0.17 ≤ μ < 0.31, el rango abierto de S, el mayor S es a lo sumo 0.0652.
+
+**Proposición K [DEMOSTRADO].** R* = ±(1/√60, 2/√60) es sin sumas y completo, de medida 1/√15 ≈ 0.258, y su min_m T vale **5/6 − √15/5 ≈ 0.058737**, más que 1/18 ≈ 0.055556.
+*Prueba.* R_α = ±(α, 2α) no tiene sumas si α ≤ 1/6 y es completo si α ≥ 1/8. En ese rango T(1) = 2α − 6α², T(2) = 20α² − 6α + 1/2 y T(3) = 30α² − 6α + 1/3.
+T(2) y T(3) se igualan en α² = 1/60. Para m ≥ 4, la serie de Fourier de 1 − 2‖t‖ y |λ(n)| ≤ 2/(πn) dan T(m) ≥ α − 7ζ(3)/(π³m) ≥ 0.0612. ∎
+En la misma familia, S llega a 0.0679 (α ≈ 0.129), contra 0.0658 del tercio medio [NUMÉRICO].
+
+**Corolario K en ℤ_p [CERTIFICADO].** Para cada primo 100 < p ≤ 2000, uno de los tres conjuntos ±[u, 2u − 1] con u = round(p/√60) + {−1, 0, 1} no tiene sumas y tiene min_χ T > 1/18, contando todos los caracteres.
+- El margen es ≥ 0.0005, y ≥ 0.0029 para p > 1000.
+- En p = 5003, 10007 y 20011 da 0.05871, 0.05872 y 0.05874.
+- El mínimo cae siempre en r = 2 o r = 3, como en el círculo.
+- Nunca supera los máximos exactos del Cómputo Z, y para p = 11, 13, 17, 19, 23 y 43 es el óptimo.
+
+Esto responde la Pregunta de la segunda parte: el máximo **no** es 1/18 + O(1/p). Esperamos que tienda a por lo menos 5/6 − √15/5, pero esa cota para todo p grande es [CONJETURA]: falta escribir el error para los caracteres de cualquier tamaño.
+
+**Dónde queda.** En el límite de rango uno, los extremales de C y de S son pares de intervalos completos, con min T → 0.0587 y S ≈ 0.068: márgenes de 0.021 y 0.012 bajo 2/25.
+Los ciclotómicos de p chico y los satélites de p intermedio son efectos de p finito. Los conjuntos de Bohr de rango ≥ 2 (sin sumas en 𝕋^m) no están cubiertos.
+Probamos una búsqueda local en 𝕋², pero en el círculo esa misma búsqueda erraba el óptimo exacto por 0.01, así que no reportamos nada para m ≥ 2.
+
+**Si alguien sigue:** (a) demostrar la Conjetura K en el círculo; tiene la forma de un problema de optimización sobre uniones de intervalos;
+(b) escribir el error en ℤ_p para el par de intervalos, lo que daría liminf max min T ≥ 5/6 − √15/5;
+(c) estudiar 𝕋² con una herramienta exacta, porque ahí puede aparecer algo que no sea un par de intervalos.
 
 ## Cómo repetirlo
 
@@ -231,5 +291,15 @@ gcc -O2 -o cyc2 cyc2.c -lm && ./cyc2 5 151 48 0.0 && python3 cyc_recheck.py
 ```
 ```bash
 ./bb3 -u -w -g 2/25 -s 3300 167 && g++ -O3 -march=native -o bb2 bb2.cpp && ./bb2 -u -g 2/25 -s 7000 167
+```
+Cuarta parte, también desde `stageD/src` (el primero usa la carpeta `st` de la tercera parte):
+```bash
+python3 fourmoment.py st
+```
+```bash
+g++ -O3 -march=native -o torus torus.cpp && for N in 31 45 61 75 91 105 121 127 151; do ./torus $N; done
+```
+```bash
+python3 rstar.py && gcc -O2 -o intervalpair intervalpair.c -lm && ./intervalpair 100 2000
 ```
 Las salidas guardadas están en `results/`.

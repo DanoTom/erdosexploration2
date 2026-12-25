@@ -119,6 +119,7 @@ For 211 ≤ p ≤ 1009 the best sets found by local search have min_χ T = 1/18 
 Cyclotomic sets give larger values: c = 2.44 at p = 277 and 2.65 at p = 313 (Observation Y), both with d = 1/6.
 The worst sets have no single shape. At their best dilate, some are one block near p/2 (p = 307 to 701), others are one to four small pairs plus blocks above 0.2p (p = 113 to 211), and at p = 1009 three blocks.
 Heuristically, the limit object for large p lives on tori, where there is no 5-torsion and so no pentagon. That would explain why ℤ_p stays well below 2/25.
+**Answer (fourth part).** No: interval pairs ±[u, 2u − 1] with u ≈ p/√60 have min_χ T > 1/18 + 0.0029 for every prime 1000 < p ≤ 2000, and tend to 5/6 − √15/5 ≈ 0.0587 (Corollary K).
 
 ## Attacking Conjecture S (25 Dec 2026, third part)
 
@@ -210,6 +211,57 @@ The number of nodes grows by a factor of about 1.09 per unit of p (6.2 million a
 **Where this leaves Conjecture S.** The picture has three regimes.
 - For small p the extremal sets are multiplicative, and all failures of the one-harmonic bound in ℤ_p are cyclotomic.
 - For moderate p the worst sets are complete. For 43 ≤ p ≤ 113 every maximal set clears S, with slack ρ − ρ_req at least 0.031 and median 0.28; but S asks for up to 1.64 times the bound of Corollary E1.
-- For large p, the local searches and the decline of the cyclotomic records point, heuristically, to additive (Bohr-type) sets near the middle third.
+- For large p, the local searches and the decline of the cyclotomic records point, heuristically, to additive (Bohr-type) sets. The fourth part identifies the rank-one ones: complete interval pairs ±(α, 2α), not the middle third.
 A proof of S, or of C, for p > 179 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
 It would have to see the arithmetic of ℤ_p, because the same inequalities fail in ℤ₂⁴ (Clebsch).
+
+## Complete sets and the circle (25 Dec 2026, fourth part)
+
+The third part found that the sets closest to failing C and S are complete: D + D = ℤ_p ∖ D. This part asks why, and what these sets look like when p is large.
+
+**Lemma Q, short proof and optimality [DEMOSTRADO].** Let M ≥ max(0, λ_max) and L = −λ_min. Every term of Σ_{r≠0} λ(r)²(M − λ(r))(λ(r) + L) is ≥ 0.
+Expanding with Parseval, the cubic identity and a = Σ_{r≠0} λ(r)⁴ gives a ≤ MLd(1 − d) − (M − L)d³, which is Lemma Q.
+Conversely, ν = Σ_{r≠0} λ(r)² δ_{λ(r)} is a measure on [−L, M] with mass d(1 − d), first moment −d³ and second moment a.
+For any numbers with d⁵/(1 − d) ≤ a ≤ MLd(1 − d) − (M − L)d³ there is such a measure with at most two atoms (the region allowed for the mean and the second moment of a measure on an interval is bounded by the parabola and the chord).
+So no argument that uses only d, Σλ², Σλ³, Σλ⁴ and an upper bound for λ_max can prove more than Lemma Q.
+
+**Computation Q (the four-moment barrier) [CERTIFICADO for the sets of Computation R].** `src/fourmoment.py` applies Lemma Q to each maximal set of Computation R with p ≥ 43 and d ≥ 0.17, using its true energy and its true λ_max (`results/zp_four_moment.txt`).
+- For all 289,304 incomplete sets this already proves S (smallest margin 0.0002).
+- For 1469 of the 250,517 complete sets it does not, although S holds for them (L − ρ_req·d ≥ 0.0098). They have 0.214 ≤ d ≤ 0.298.
+- There are between 18 and 134 such sets at each prime, while the number of complete sets grows from 41 (p = 43) to 76,865 (p = 113).
+So for some complete sets S needs information beyond d, the energy and λ_max.
+
+**Why complete sets are the hard case [CERTIFICADO for these sets; the explanation is heuristic].** In every density bin, the smallest energy E/|D|³ among all maximal sets with 59 ≤ p ≤ 113 belongs to a complete set (table in `results/zp_four_moment.txt`).
+Low energy means a flat spectrum, which is exactly what S forbids. Completeness itself adds little on the Fourier side.
+It says 1_D ∗ 1_D ≥ 1 on ℤ_p ∖ (D ∪ {0}), where the average of 1_D ∗ 1_D is about d²p/(1 − d), near 0.05p at d = 0.2. So it can only matter where D + D is thin, at the edges of the sumset: this is information about positions, not moments.
+The complete set with the largest gap in Computation Q is at p = 59, |D| = 14. At its best dilate, D ∩ [1, 29] = {8, 20, 21, 22, 23, 26, 27}: a block near p/2 and one satellite, 8, which removes 28 and 29 (= 8 + 20, 8 + 21) and 24 and 25 (= p − 8 − 27, p − 8 − 26).
+
+**The circle.** If R ⊂ 𝕋 = ℝ/ℤ is symmetric and sum-free, so is D_p = {x ∈ ℤ_p : x/p ∈ R}, because (x + y mod p)/p ≡ x/p + y/p mod 1 [DEMOSTRADO].
+For R a finite union of intervals, T_{D_p}(r) → T_R(r) := ∫_R (1 − 2‖ry‖) dy for each fixed r, by Riemann sums. So sum-free sets in the circle give sum-free sets in every ℤ_p, and they are the natural limit objects of rank one (Bohr sets of one frequency).
+
+**Computation K (cell sets in the circle) [CERTIFICADO for this discretisation, NUMÉRICO for the circle].** For odd N, let cell c be the open interval ((c − 1/2)/N, (c + 1/2)/N).
+A symmetric union of cells c ∈ ±A is sum-free in 𝕋 iff A ∩ (A + A + {−1, 0, 1}) = ∅ in ℤ_N. `src/torus.cpp` lists every maximal such A and computes min_{1≤m≤4N} T and S = c₀μ + c₁ min_m λ (`results/circle_cells.txt`).
+Characters m > 4N do not matter: there T(m) ≥ 0.466μ and λ(m) ≥ −0.08μ, while Corollary E1, which also holds in 𝕋, gives some m with λ(m) ≤ −μ²/(1 − μ) < −0.08μ when μ ≥ 0.17.
+- For N = 31, 45, 61, 75, 91, 105, 121, 127 and 151 there are 17 to 240,898 maximal sets.
+- At every N the set with the largest min T (among μ ≥ 0.17) is a single interval pair: a dilate of the middle third (N = 31, 45, 61, 75, 91, 121) or ±(α, ≈2α) with α ≈ 0.13 (N = 105, 127, 151).
+- With 0.17 ≤ μ < 0.31, the open range of S, the largest S is at most 0.0652, attained by the pair ±(α, ≈2α).
+
+**Proposition K [DEMOSTRADO].** Let R* = ±(1/√60, 2/√60) ⊂ 𝕋. It is symmetric, sum-free and complete, of measure 1/√15 ≈ 0.258, and min_{m≥1} T_{R*}(m) = 5/6 − √15/5 ≈ 0.058737 > 1/18.
+*Proof.* R_α = ±(α, 2α) is sum-free for α ≤ 1/6: R_α + R_α = (−α, α) ∪ ±(2α, 4α) misses R_α because 4α ≤ 1 − 2α. It is complete for α ≥ 1/8, since then ±(2α, 4α) covers (2α, 1 − 2α).
+For 1/8 ≤ α ≤ 1/6 direct integration gives T(1) = 2α − 6α², T(2) = 20α² − 6α + 1/2 and T(3) = 30α² − 6α + 1/3. These meet at α² = 1/60, where T(2) = T(3) = 5/6 − √15/5 and T(1) ≈ 0.158.
+For every m, 1 − 2‖t‖ = 1/2 + (4/π²) Σ_{j odd} cos(2πjt)/j² gives T(m) = α + (4/π²) Σ_{j odd} λ(jm)/j², with λ(n) = (sin 4πnα − sin 2πnα)/(πn), so |λ(n)| ≤ 2/(πn).
+Hence T(m) ≥ α − 7ζ(3)/(π³m), which is at least 0.0612 for m ≥ 4. ∎
+On [1/8, 1/6], T(3) increases, while T(2) decreases up to α = 0.15 and stays below 1/18 after that; so min(T(2), T(3)) is largest at α = 1/√60. A scan of 0.01 ≤ α ≤ 1/6 finds nothing better in the family (`src/rstar.py`, `results/circle_interval_pair.txt`).
+In the same family S peaks at 0.0679 (α ≈ 0.1289), against 0.0658 for the middle third [NUMÉRICO].
+
+**Corollary K (ℤ_p) [CERTIFICADO for the primes tested].** For every prime 100 < p ≤ 2000, one of the three sets ±[u, 2u − 1] with u = round(p/√60) − 1, round(p/√60) or round(p/√60) + 1 is sum-free and has min over all characters of T(χ) > 1/18.
+The margin is at least 0.0005, and at least 0.0029 for p > 1000. At p = 5003, 10007 and 20011 the value is 0.05871, 0.05872 and 0.05874. At every prime tested it is attained at r = 2 or r = 3, as in the circle (`src/intervalpair.c`, `results/zp_interval_pair.txt`).
+These sets never beat the exact maxima of Computation Z, and for p = 11, 13, 17, 19, 23 and 43 they are optimal.
+This answers the Question of the second part: max_D min_χ T(χ) is not 1/18 + O(1/p). It is at least 1/18 + 0.0029 for every prime 1000 < p ≤ 2000, and we expect it to stay at least 5/6 − √15/5 − o(1) for all p.
+That last statement is [CONJETURA]: the error estimate for characters r of every size is not written.
+
+**Conjecture K [CONJETURA].** Every symmetric sum-free measurable R ⊂ 𝕋 has min_{m≥1} T_R(m) ≤ 5/6 − √15/5, with equality for R*. The evidence is Computation K.
+
+**What this changes.** In the rank-one limit, the extremal sets for C and for S are complete interval pairs, with min T → 0.0587 and S ≈ 0.068, margins of 0.021 and 0.012 below 2/25.
+The cyclotomic sets of small p (Observation Y) and the satellites seen at moderate p are finite-p effects on top of this.
+Bohr sets of higher rank (sum-free sets in 𝕋^m, m ≥ 2) are not covered. A local search over cells in 𝕋² was not reliable (in the circle the same search missed the exact optimum by 0.01), so we report nothing for m ≥ 2.

@@ -1,5 +1,5 @@
 // All maximal symmetric sum-free D in Z_p with 1 in D (every D has a dilate containing 1; all quantities below are
-// invariant under dilation). One line per set:  k |2D| complete lambda_min*p minT*p^2 energy
+// invariant under dilation). One line per set:  k |2D| complete lambda_min*p minT*p^2 energy lambda_max*p
 //   k = |D|, |2D| = |D + D|, complete = (D ∪ 2D = Z_p), lambda_min = min over r != 0 of (1/p) sum_{x in D} cos(2 pi r x/p),
 //   minT = min over r != 0 of (1/p) sum_{x in D} (1 - 2||rx/p||)  (printed times p^2, an integer),
 //   energy = #{(a,b,c,e) in D^4 : a + b = c + e},  lambda_max = max over r != 0 of (1/p) sum_{x in D} cos(2 pi r x/p).
