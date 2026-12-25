@@ -18,11 +18,24 @@
 //        are reported as unresolved; Q = 0, RAD = 0.004, TIGHT = 0 and CANON = 0 by default). With SD >= 1 the slices are taken along
 //        coordinate SD instead (1 = b_1, 2 = a_2, ...), and a_1 is restricted to slice s0 of S0, [0.5 s0/S0, 0.5 (s0+1)/S0]: this spreads
 //        one hard slice of a_1 over several processes.
+//   Options after the positional arguments (ninth part): fill=1 turns on rule (iv) below; r=d:j:n (repeatable) restricts coordinate d
+//   (0 = a_1, 1 = b_1, 2 = a_2, ...) to [0.5 j/n, 0.5 (j+1)/n], so that a driver can split a hard job into exact pieces; stats=1 prints
+//   how many boxes fall in each class (near some S_q(R*) or not, with a short gap or not, with a short arc or not).
+//   box=l_0,...,l_{2K-1},h_0,...,h_{2K-1} starts from that box (needs slices = 1); budget=SECONDS stops the search after that much time
+//   and prints every box still waiting on the stack as "BOX l_0,...,h_{2K-1}" with 17 significant digits (exact for doubles). The boxes
+//   explored and the boxes printed partition the starting box exactly, so a driver can continue with them and lose no work.
+//   (iv) (fill=1, needs CANON; ninth part) some gap J = (b_i, a_{i+1}) can be filled: with J_box = (lo b_i, hi a_{i+1}) and O the outer
+//        union, J_box misses O + O, O misses J_box + J_box and J_box - J_box, and ±J_box is sum-free (all with a margin of 1e-12).
+//        Then every R of the box is contained in R ∪ ±J, which is sum-free and has K - 1 arcs, and T is monotone. So rule (iv) is sound
+//        GIVEN the claim for K - 1 arcs (Computation K6), and keeps the equality cases: if J has positive length, min T_R < v*.
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#define KMAX 4
-static double EPS, VSTAR, WMIN = 1e-9, RAD = 0.004, AL; static int M, K, Q = 0, TIGHT = 0, CANON = 0, SD = 0, S0 = 1, s0 = 0;
+#include <string.h>
+#include <time.h>
+#define KMAX 6
+static double EPS, VSTAR, WMIN = 1e-9, RAD = 0.004, AL; static int M, K, Q = 0, TIGHT = 0, CANON = 0, SD = 0, S0 = 1, s0 = 0, FILL = 0, STATS = 0;
+static int NR = 0, RD[32], RJ[32], RN[32]; static double BUDGET = 0, BOX[4 * KMAX]; static int HAVEBOX = 0;   // restrictions r=d:j:n, coordinate d in [0.5 j/n, 0.5 (j+1)/n]
 static double SQ[8][64][2]; static int NSQ[8];   // S_q(R*) ∩ (0, 1/2) as a list of intervals, q = 1..Q
 static double G(double y) { double f = floor(y), u = y - f; return f / 2 + (u <= 0.5 ? u - u * u : u * u - u + 0.5); }
 static double ov(double x, double y, double u, double v) {
@@ -87,9 +100,74 @@ static double lossof(const double *lo, const double *hi, int q, int outer) {   /
     return 2 * (AL - inside);   // S_q(R*) has measure 2 AL, half of it in (0, 1/2)
 }
 static double localloss(const double *lo, const double *hi, int q) { return lossof(lo, hi, q, 0); }
+static int meets(double x, double y, double u, double v) {   // does (x - 1e-12, y + 1e-12) meet (u, v) or (-v, -u), modulo 1?
+    return ov(x - 1e-12, y + 1e-12, u, v) + ov(x - 1e-12, y + 1e-12, -v, -u) > 0; }
+static int fillable(const double *lo, const double *hi) {   // rule (iv): some gap J = (b_i, a_{i+1}) can be filled for every R of the box
+    double oa[KMAX], ob[KMAX]; int n = 0;
+    for (int i = 0; i < K; i++) { double x = lo[2 * i], y = hi[2 * i + 1]; if (y > x) { oa[n] = x; ob[n] = y; n++; } }
+    n = mergeiv(oa, ob, n);
+    for (int g = 0; g + 1 < K; g++) {
+        double jl = lo[2 * g + 1], jh = hi[2 * g + 2];   // J ⊂ (lo b_g, hi a_{g+1}) for every R of the box
+        if (jh <= jl) return 1;   // b_g = a_{g+1} throughout: R already has K - 1 arcs
+        int ok = 1;
+        for (int i = 0; i < n && ok; i++) for (int j = 0; j < n && ok; j++)   // J misses O + O (O symmetric: A_i + A_j, A_i - A_j, negatives)
+            if (meets(oa[i] + oa[j], ob[i] + ob[j], jl, jh) || meets(oa[i] - ob[j], ob[i] - oa[j], jl, jh)) ok = 0;
+        for (int i = 0; i < n && ok; i++)   // O misses J + J and J - J
+            if (meets(2 * jl, 2 * jh, oa[i], ob[i]) || meets(jl - jh, jh - jl, oa[i], ob[i])) ok = 0;
+        if (ok && (meets(2 * jl, 2 * jh, jl, jh) || meets(jl - jh, jh - jl, jl, jh))) ok = 0;   // ±J is sum-free
+        if (ok) return 1;
+    }
+    return 0;
+}
+static long long cls[8];
+static int evalbox(const double *lo, const double *hi, int *bestp, double *midp, double *Uout) {   // 0: split at *bestp; 1 bad order; 2 infeasible; 3 local; 4 filled; 5 bound; 6 unresolved
+    int bad = 0; for (int i = 0; i + 1 < K; i++) if (lo[2 * i] > hi[2 * i + 2]) bad = 1;   // a_1 <= a_2 <= ...
+    if (CANON) for (int i = 0; i < K; i++) {   // a_i < b_i, and b_i <= a_{i+1}
+        if (hi[2 * i + 1] <= lo[2 * i]) bad = 1;
+        if (i + 1 < K && lo[2 * i + 1] > hi[2 * i + 2]) bad = 1;
+    }
+    if (bad) return 1;
+    double ia[KMAX], ib[KMAX]; for (int i = 0; i < K; i++) { ia[i] = hi[2 * i]; ib[i] = lo[2 * i + 1]; }
+    if (STATS) {   // class: bit 0 near some S_q(R*) (outer set loses <= RAD of it), bit 1 a gap shorter than 0.01, bit 2 an arc shorter than 0.01
+        int c = 0; for (int q = 1; q <= (Q > 0 ? Q : K); q++) if (lossof(lo, hi, q, 1) <= RAD) c |= 1;
+        for (int i = 0; i + 1 < K; i++) if (hi[2 * i + 2] - lo[2 * i + 1] <= 0.01) c |= 2;
+        for (int i = 0; i < K; i++) if (hi[2 * i + 1] - lo[2 * i] <= 0.01) c |= 4;
+        cls[c]++;
+    }
+    if (notsumfree(ia, ib)) return 2;
+    int loc = 0; for (int q = 1; q <= Q && !loc; q++) if (localloss(lo, hi, q) <= RAD - 1e-12) loc = 1;
+    if (loc) return 3;
+    if (FILL && fillable(lo, hi)) return 4;
+    double U = upper(lo, hi); if (Uout) *Uout = U;
+    if (U <= VSTAR + EPS) return 5;
+    int best = -1; double w = 0;
+    for (int i = 0; i < K; i++) {
+        if (hi[2 * i + 1] <= lo[2 * i]) continue;
+        for (int d = 2 * i; d < 2 * i + 2; d++) if (hi[d] - lo[d] > w) { w = hi[d] - lo[d]; best = d; }
+    }
+    if (best < 0 || w < WMIN) return 6;
+    *bestp = best; *midp = 0.5 * (lo[best] + hi[best]);
+    return 0;
+}
 int main(int argc, char **argv) {
-    K = atoi(argv[1]); EPS = atof(argv[2]); M = atoi(argv[3]); int S = atoi(argv[4]), id = atoi(argv[5]), np = atoi(argv[6]); if (argc > 7) WMIN = atof(argv[7]); if (argc > 8) Q = atoi(argv[8]); if (argc > 9) RAD = atof(argv[9]); if (argc > 10) TIGHT = atoi(argv[10]); if (argc > 11) CANON = atoi(argv[11]); if (argc > 14) { SD = atoi(argv[12]); S0 = atoi(argv[13]); s0 = atoi(argv[14]); }
+    K = atoi(argv[1]); EPS = atof(argv[2]); M = atoi(argv[3]); int S = atoi(argv[4]), id = atoi(argv[5]), np = atoi(argv[6]); if (argc > 7) WMIN = atof(argv[7]); if (argc > 8) Q = atoi(argv[8]); if (argc > 9) RAD = atof(argv[9]); if (argc > 10) TIGHT = atoi(argv[10]); if (argc > 11) CANON = atoi(argv[11]);
+    int pos = 12;
+    if (argc > 14 && !strchr(argv[12], '=')) { SD = atoi(argv[12]); S0 = atoi(argv[13]); s0 = atoi(argv[14]); pos = 15; }
+    for (int a = pos; a < argc; a++) {
+        if (!strncmp(argv[a], "fill=", 5)) FILL = atoi(argv[a] + 5);
+        else if (!strncmp(argv[a], "stats=", 6)) STATS = atoi(argv[a] + 6);
+        else if (!strncmp(argv[a], "budget=", 7)) BUDGET = atof(argv[a] + 7);
+        else if (!strncmp(argv[a], "box=", 4)) { char *p = argv[a] + 4; int c = 0;
+            while (*p && c < 4 * KMAX) { BOX[c++] = strtod(p, &p); if (*p == ',') p++; else break; }
+            HAVEBOX = c; }
+        else if (!strncmp(argv[a], "r=", 2) && NR < 32 && sscanf(argv[a] + 2, "%d:%d:%d", &RD[NR], &RJ[NR], &RN[NR]) == 3) NR++;
+        else { fprintf(stderr, "bad option %s\n", argv[a]); return 1; }
+    }
     if (K < 1 || K > KMAX) return 1;
+    if (HAVEBOX && HAVEBOX != 4 * K) { fprintf(stderr, "box= needs %d numbers\n", 4 * K); return 1; }
+    if ((HAVEBOX || BUDGET > 0) && S != 1) { fprintf(stderr, "box= and budget= need slices = 1\n"); return 1; }
+    if (FILL && !CANON) { fprintf(stderr, "fill=1 needs CANON = 1\n"); return 1; }
+    for (int r = 0; r < NR; r++) if (RD[r] < 0 || RD[r] >= 2 * K || RN[r] < 1 || RJ[r] < 0 || RJ[r] >= RN[r]) { fprintf(stderr, "bad restriction\n"); return 1; }
     VSTAR = 5.0 / 6 - sqrt(15.0) / 5; AL = 1 / sqrt(60.0);
     if (Q > 7) return 1;
     for (int q = 1; q <= Q; q++) for (int k = 0; k < q; k++) {
@@ -97,35 +175,33 @@ int main(int argc, char **argv) {
         for (int s = 0; s < 2; s++) { double l = I[s][0], h = I[s][1] < 0.5 ? I[s][1] : 0.5; if (h > l) { SQ[q][NSQ[q]][0] = l; SQ[q][NSQ[q]][1] = h; NSQ[q]++; } }
     }
     int D = 2 * K; static double stk[20000][2 * 2 * KMAX];
-    long long nodes = 0, infeas = 0, bound = 0, unres = 0, local = 0; double worstU = 0, wb[2 * 2 * KMAX] = {0};
+    long long nodes = 0, infeas = 0, bound = 0, unres = 0, local = 0, filled = 0; int stopped = 0; clock_t tstart = clock(); double worstU = 0, wb[2 * 2 * KMAX] = {0};
     for (int s = id; s < S; s += np) {
         int sp = 0;
         for (int d = 0; d < D; d++) { stk[0][d] = 0; stk[0][D + d] = 0.5; }
         if (SD > 0) { stk[0][0] = 0.5 * s0 / S0; stk[0][D] = 0.5 * (s0 + 1) / S0; stk[0][SD] = 0.5 * s / S; stk[0][D + SD] = 0.5 * (s + 1) / S; }
         else { stk[0][0] = 0.5 * s / S; stk[0][D] = 0.5 * (s + 1) / S; }
+        int empty = 0;
+        for (int r = 0; r < NR; r++) { double l = 0.5 * RJ[r] / RN[r], h = 0.5 * (RJ[r] + 1) / RN[r]; int d = RD[r];
+            if (l > stk[0][d]) stk[0][d] = l;
+            if (h < stk[0][D + d]) stk[0][D + d] = h;
+            if (stk[0][d] > stk[0][D + d]) empty = 1;
+        }
+        if (HAVEBOX) for (int d = 0; d < 2 * D; d++) stk[0][d] = BOX[d];
+        if (empty) continue;
         sp = 1;
         while (sp) {
+            if (BUDGET > 0 && (nodes & 65535) == 0 && (double)(clock() - tstart) / CLOCKS_PER_SEC > BUDGET) { stopped = sp; break; }
             sp--; double lo[2 * KMAX], hi[2 * KMAX]; for (int d = 0; d < D; d++) { lo[d] = stk[sp][d]; hi[d] = stk[sp][D + d]; }
             nodes++;
-            int bad = 0; for (int i = 0; i + 1 < K; i++) if (lo[2 * i] > hi[2 * i + 2]) bad = 1;   // a_1 <= a_2 <= ...
-            if (CANON) for (int i = 0; i < K; i++) {   // a_i < b_i, and b_i <= a_{i+1}
-                if (hi[2 * i + 1] <= lo[2 * i]) bad = 1;
-                if (i + 1 < K && lo[2 * i + 1] > hi[2 * i + 2]) bad = 1;
-            }
-            if (bad) continue;
-            double ia[KMAX], ib[KMAX]; for (int i = 0; i < K; i++) { ia[i] = hi[2 * i]; ib[i] = lo[2 * i + 1]; }
-            if (notsumfree(ia, ib)) { infeas++; continue; }
-            int loc = 0; for (int q = 1; q <= Q && !loc; q++) if (localloss(lo, hi, q) <= RAD - 1e-12) loc = 1;
-            if (loc) { local++; continue; }
-            double U = upper(lo, hi);
-            if (U <= VSTAR + EPS) { bound++; continue; }
-            int best = -1; double w = 0;
-            for (int i = 0; i < K; i++) {
-                if (hi[2 * i + 1] <= lo[2 * i]) continue;
-                for (int d = 2 * i; d < 2 * i + 2; d++) if (hi[d] - lo[d] > w) { w = hi[d] - lo[d]; best = d; }
-            }
-            if (best < 0 || w < WMIN) { unres++; if (U > worstU) { worstU = U; for (int d = 0; d < D; d++) { wb[d] = lo[d]; wb[D + d] = hi[d]; } } continue; }
-            double mid = 0.5 * (lo[best] + hi[best]);
+            int best; double mid, U;
+            int r = evalbox(lo, hi, &best, &mid, &U);
+            if (r == 1) continue;
+            if (r == 2) { infeas++; continue; }
+            if (r == 3) { local++; continue; }
+            if (r == 4) { filled++; continue; }
+            if (r == 5) { bound++; continue; }
+            if (r == 6) { unres++; if (U > worstU) { worstU = U; for (int d = 0; d < D; d++) { wb[d] = lo[d]; wb[D + d] = hi[d]; } } continue; }
             if (sp + 2 > 20000) { fprintf(stderr, "stack overflow\n"); return 1; }
             for (int h = 0; h < 2; h++) {
                 for (int d = 0; d < D; d++) { stk[sp][d] = lo[d]; stk[sp][D + d] = hi[d]; }
@@ -140,7 +216,12 @@ int main(int argc, char **argv) {
     if (Q > 0) printf(", closed local (q <= %d, radius %.4f) %lld", Q, RAD, local);
     if (TIGHT) printf(", outer minus I+I");
     if (CANON) printf(", canonical (exactly %d disjoint arcs)", K);
+    if (FILL) printf(", closed by filling a gap %lld", filled);
+    for (int r = 0; r < NR; r++) printf(", r=%d:%d:%d", RD[r], RJ[r], RN[r]);
+    if (stopped) printf(", stopped by budget with %d boxes left", stopped);
+    if (STATS) { printf(", classes (near, short gap, short arc)"); for (int c = 0; c < 8; c++) printf(" %d%d%d:%lld", c & 1, (c >> 1) & 1, (c >> 2) & 1, cls[c]); }
     if (unres) { printf(" (worst U - v* = %.3e at", worstU - VSTAR); for (int d = 0; d < D; d++) printf(" [%.5f,%.5f]", wb[d], wb[D + d]); printf(")"); }
     printf("\n");
+    for (int t = 0; t < stopped; t++) { printf("BOX"); for (int d = 0; d < 2 * D; d++) printf("%c%.17g", d ? ',' : ' ', stk[t][d]); printf("\n"); }
     return 0;
 }

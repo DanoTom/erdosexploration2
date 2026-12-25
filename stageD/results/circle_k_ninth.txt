@@ -1,0 +1,68 @@
+# Ninth part (25 Dec 2026): gap filling, where the cost of the exact search lies, competitors far from the family, cost of k = 5.
+# See ANGULAR.md, section 'Ninth part'. kpair: ./kpair k EPS M slices id nproc WMIN Q RAD TIGHT CANON [options]
+
+## Rule (iv), gap filling (fill=1): exact runs with and without it. k = 2 and 3 complete; k = 4 on slices of 1920 of a_1
+K 2 id 0/1 slices 48 EPS -1.0e-10 M 64: nodes 46394, closed infeasible 4522, closed by bound 14381, unresolved 0, closed local (q <= 2, radius 0.0040) 1895, outer minus I+I, canonical (exactly 2 disjoint arcs)
+K 2 id 0/1 slices 48 EPS -1.0e-10 M 64: nodes 32196, closed infeasible 3774, closed by bound 9297, unresolved 0, closed local (q <= 2, radius 0.0040) 1116, outer minus I+I, canonical (exactly 2 disjoint arcs), closed by filling a gap 458
+K 3 id 0/4 slices 48 EPS -1.0e-10 M 64: nodes 4776150, closed infeasible 497267, closed by bound 1330853, unresolved 0, closed local (q <= 3, radius 0.0040) 316125, outer minus I+I, canonical (exactly 3 disjoint arcs), closed by filling a gap 47303
+K 3 id 1/4 slices 48 EPS -1.0e-10 M 64: nodes 1829288, closed infeasible 173600, closed by bound 536845, unresolved 0, closed local (q <= 3, radius 0.0040) 106740, outer minus I+I, canonical (exactly 3 disjoint arcs), closed by filling a gap 13677
+K 3 id 2/4 slices 48 EPS -1.0e-10 M 64: nodes 1978392, closed infeasible 182440, closed by bound 589953, unresolved 0, closed local (q <= 3, radius 0.0040) 116473, outer minus I+I, canonical (exactly 3 disjoint arcs), closed by filling a gap 16068
+K 3 id 3/4 slices 48 EPS -1.0e-10 M 64: nodes 1687780, closed infeasible 166897, closed by bound 497509, unresolved 0, closed local (q <= 3, radius 0.0040) 89538, outer minus I+I, canonical (exactly 3 disjoint arcs), closed by filling a gap 15910
+## k = 3 without the rule: 11613868 + 2188362 + 2680876 + 2376190 = 18859296 boxes (circle_k_exact.txt); with it, the four lines above
+K 4 id 45/1920 slices 1920 EPS -1.0e-10 M 64: nodes 21259789, closed infeasible 2592190, closed by bound 5870708, unresolved 0, closed local (q <= 4, radius 0.0040) 1290744, outer minus I+I, canonical (exactly 4 disjoint arcs), closed by filling a gap 147335, classes (near, short gap, short arc) 000:175487 100:9783 010:3088 110:392 001:2646304 101:2331769 011:1272929 111:14091119
+K 4 id 45/1920 slices 1920 EPS -1.0e-10 M 64: nodes 24869669, closed infeasible 2967024, closed by bound 6726017, unresolved 0, closed local (q <= 4, radius 0.0040) 1549309, outer minus I+I, canonical (exactly 4 disjoint arcs), classes (near, short gap, short arc) 000:175487 100:9783 010:44288 110:6282 001:2646304 101:2331769 011:1927400 111:16535871
+K 4 id 240/1920 slices 1920 EPS -1.0e-10 M 64: nodes 21784505, closed infeasible 2603273, closed by bound 6500130, unresolved 0, closed local (q <= 4, radius 0.0040) 1049566, outer minus I+I, canonical (exactly 4 disjoint arcs), closed by filling a gap 186694, classes (near, short gap, short arc) 000:2051977 100:66311 010:159500 110:16421 001:3424920 101:1312340 011:1926692 111:12273754
+K 4 id 240/1920 slices 1920 EPS -1.0e-10 M 64: nodes 27187431, closed infeasible 3115030, closed by bound 8036020, unresolved 0, closed local (q <= 4, radius 0.0040) 1294039, outer minus I+I, canonical (exactly 4 disjoint arcs), classes (near, short gap, short arc) 000:2068214 100:67123 010:861986 110:82047 001:3441058 101:1313313 011:3377365 111:14827698
+K 4 id 251/1920 slices 1920 EPS -1.0e-10 M 64: nodes 42560213, closed infeasible 4078696, closed by bound 12564905, unresolved 0, closed local (q <= 4, radius 0.0040) 1945712, outer minus I+I, canonical (exactly 4 disjoint arcs), closed by filling a gap 386268, classes (near, short gap, short arc) 000:1933819 100:68620 010:152299 110:25560 001:2836482 101:7238799 011:2210646 111:25789462
+K 4 id 251/1920 slices 1920 EPS -1.0e-10 M 64: nodes 58270847, closed infeasible 4999298, closed by bound 17746065, unresolved 0, closed local (q <= 4, radius 0.0040) 2544331, outer minus I+I, canonical (exactly 4 disjoint arcs), classes (near, short gap, short arc) 000:1953408 100:70193 010:865589 110:1210193 001:2862307 101:7241377 011:3854948 111:36367102
+
+## Diagnostic only, NOT a certificate: the same exact runs with a larger local radius, which is not proved (only 0.004 is)
+k = 3, fill, radius 0.004: 10271610 boxes
+k = 3, fill, radius 0.008: 4955354 boxes
+k = 3, fill, radius 0.016: 3100368 boxes
+k = 3, fill, radius 0.03: 2520164 boxes
+k = 3, fill, radius 0.06: 2266282 boxes
+k = 4, slice 45 of 1920, fill, radius 0.016: 5137913 boxes
+k = 4, slice 45 of 1920, fill, radius 0.06: 3395707 boxes
+k = 4, slice 240 of 1920, fill, radius 0.016: 8612757 boxes
+
+## Growth with k on the same slices of 1920 of a_1 (fill, exact). k = 5 lines are from this session's runs (kpair -O2, 4 processes at once)
+slice 520: k = 3 25905, k = 4 1922481 boxes
+slice 600: k = 3 19825, k = 4 1502847 boxes
+slice 700: k = 3 14731, k = 4 837607 boxes
+slice 800: k = 3 10683, k = 4 525981 boxes
+slice 520: k = 5 134943695 boxes, unresolved 0, 218.97 s
+slice 600: k = 5 106100353 boxes, unresolved 0, 169.53 s
+slice 700: k = 5 50317873 boxes, unresolved 0, 83.941 s
+slice 800: k = 5 27457469 boxes, unresolved 0, 41.576 s
+whole searches (circle_k_exact.txt, without fill): k = 2 46394, k = 3 18859296, k = 4 9991500745 boxes: factors 406 and 530
+speed: kpair -O3 -march=native, one process alone: k = 5 slice 800 in 27.9 s, 9.8e5 boxes per second (identical counts with -O2)
+
+## Knuth's estimator of the tree size (removed from kpair: no use here). k = 3, all 48 slices, exact, fill; true size 10271610
+20000 descents per slice: estimate 4.64e6 (stated standard error 2.0e6); 2000000 descents per slice: 4.48e6 (stated 6.9e5). Heavy tail.
+
+## Computation K7: heuristic search (karcs.c). Each state R gives the sum-free set R1 = R minus (R + R)
+## Plain mode (random starts and S_q(R*) starts), 60 s per run; printed by the first version of karcs.c (distance over q <= 8)
+k 4 M 64 seed 1 start -1: 1015 restarts, 60901015 evaluations; best F - v* = -1.071e-08 (M = 64), checked with m <= 20000: -1.071e-08 (at m = 2); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 2.67e-08; arcs: (0.12910,0.25820)
+k 4 M 64 seed 2 start -1: 1049 restarts, 62941049 evaluations; best F - v* = -1.091e-08 (M = 64), checked with m <= 20000: -1.091e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 3.11e-08; arcs: (0.12910,0.25820)
+k 5 M 64 seed 1 start -1: 866 restarts, 51960866 evaluations; best F - v* = -2.277e-09 (M = 64), checked with m <= 20000: -2.277e-09 (at m = 2); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 4.94e-09; arcs: (0.12910,0.25820)
+k 5 M 64 seed 2 start -1: 907 restarts, 54420907 evaluations; best F - v* = -4.378e-09 (M = 64), checked with m <= 20000: -4.378e-09 (at m = 2); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 2.54e-08; arcs: (0.12910,0.25820)
+k 6 M 64 seed 1 start -1: 766 restarts, 45960766 evaluations; best F - v* = -2.904e-09 (M = 64), checked with m <= 20000: -2.904e-09 (at m = 2); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 1.01e-08; arcs: (0.12910,0.25820)
+k 6 M 64 seed 2 start -1: 819 restarts, 49140819 evaluations; best F - v* = -1.294e-08 (M = 64), checked with m <= 20000: -1.294e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 3.83e-08; arcs: (0.12910,0.25820)
+k 8 M 64 seed 1 start -1: 754 restarts, 45240754 evaluations; best F - v* = -2.132e-08 (M = 64), checked with m <= 20000: -2.132e-08 (at m = 2); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 8.30e-08; arcs: (0.12910,0.25820)
+k 8 M 64 seed 2 start -1: 645 restarts, 38700645 evaluations; best F - v* = -2.081e-08 (M = 64), checked with m <= 20000: -2.081e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 5.11e-08; arcs: (0.12910,0.25820)
+k 10 M 64 seed 1 start -1: 534 restarts, 32040534 evaluations; best F - v* = -4.069e-08 (M = 64), checked with m <= 20000: -4.069e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 9.25e-08; arcs: (0.12910,0.25820)
+k 10 M 64 seed 2 start -1: 505 restarts, 30300505 evaluations; best F - v* = -2.273e-08 (M = 64), checked with m <= 20000: -2.273e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 4.41e-08; arcs: (0.12910,0.25820)
+k 12 M 64 seed 1 start -1: 439 restarts, 26340439 evaluations; best F - v* = -5.433e-08 (M = 64), checked with m <= 20000: -5.433e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 1.07e-07; arcs: (0.12910,0.25820)
+k 12 M 64 seed 2 start -1: 415 restarts, 24900415 evaluations; best F - v* = -5.728e-08 (M = 64), checked with m <= 20000: -5.728e-08 (at m = 3); R1 has measure 0.25820, 1 arcs in (0, 1/2), distance to the family S_q(R*) 1.14e-07; arcs: (0.12910,0.25820)
+## Far mode: only sets at distance >= far from {S_q(R*) : q <= 12}, random starts, 50 s per run
+k 4 M 64 seed 7 start 0 far 0.004: 441 restarts, 26460441 evaluations; best F - v* = -2.985e-04 (M = 64), checked with m <= 20000: -2.985e-04 (at m = 2); R1 has measure 0.25706, 2 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 4.00e-03; arcs: (0.12946,0.24935) (0.25028,0.25891)
+k 4 M 64 seed 7 start 0 far 0.020: 434 restarts, 26040434 evaluations; best F - v* = -4.830e-04 (M = 64), checked with m <= 20000: -4.830e-04 (at m = 8); R1 has measure 0.21649, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.21e-01; arcs: (0.04910,0.05914) (0.15735,0.20646) (0.26560,0.31470)
+k 4 M 64 seed 7 start 0 far 0.050: 427 restarts, 25620427 evaluations; best F - v* = -4.724e-04 (M = 64), checked with m <= 20000: -4.724e-04 (at m = 9); R1 has measure 0.19874, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.74e-01; arcs: (0.06291,0.08009) (0.16228,0.18156) (0.26165,0.32455)
+k 4 M 64 seed 7 start 0 far 0.100: 467 restarts, 28020467 evaluations; best F - v* = -4.753e-04 (M = 64), checked with m <= 20000: -4.753e-04 (at m = 9); R1 has measure 0.19876, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.74e-01; arcs: (0.06289,0.08010) (0.16227,0.18155) (0.26165,0.32455)
+k 4 M 64 seed 7 start 0 far 0.200: 447 restarts, 26820449 evaluations; best F - v* = -4.783e-04 (M = 64), checked with m <= 20000: -4.783e-04 (at m = 8); R1 has measure 0.19878, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.73e-01; arcs: (0.06288,0.08012) (0.16227,0.18154) (0.26166,0.32454)
+k 8 M 64 seed 7 start 0 far 0.004: 327 restarts, 19620327 evaluations; best F - v* = -3.003e-04 (M = 64), checked with m <= 20000: -3.003e-04 (at m = 2); R1 has measure 0.25707, 2 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 4.00e-03; arcs: (0.12946,0.24988) (0.25080,0.25892)
+k 8 M 64 seed 7 start 0 far 0.020: 361 restarts, 21660361 evaluations; best F - v* = -4.834e-04 (M = 64), checked with m <= 20000: -4.834e-04 (at m = 9); R1 has measure 0.21649, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.21e-01; arcs: (0.04910,0.05914) (0.15735,0.20646) (0.26560,0.31470)
+k 8 M 64 seed 7 start 0 far 0.050: 333 restarts, 19980333 evaluations; best F - v* = -4.830e-04 (M = 64), checked with m <= 20000: -4.830e-04 (at m = 9); R1 has measure 0.21649, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.21e-01; arcs: (0.04910,0.05914) (0.15735,0.20646) (0.26560,0.31470)
+k 8 M 64 seed 7 start 0 far 0.100: 362 restarts, 21720362 evaluations; best F - v* = -4.828e-04 (M = 64), checked with m <= 20000: -4.828e-04 (at m = 8); R1 has measure 0.21650, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.21e-01; arcs: (0.04910,0.05914) (0.15735,0.20646) (0.26560,0.31470)
+k 8 M 64 seed 7 start 0 far 0.200: 323 restarts, 19380323 evaluations; best F - v* = -4.737e-04 (M = 64), checked with m <= 20000: -4.737e-04 (at m = 9); R1 has measure 0.19874, 3 arcs in (0, 1/2), distance to the family S_q(R*), q <= 12, 2.74e-01; arcs: (0.06290,0.08009) (0.16228,0.18156) (0.26165,0.32455)

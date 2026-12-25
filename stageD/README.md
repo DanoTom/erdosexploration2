@@ -10,6 +10,7 @@ En la quinta parte fuimos por la Conjetura K del círculo: la demostramos para u
 En la sexta parte probamos una versión estable: R* es un máximo local estricto (alcanza con conservar casi todo R*, agregue lo que se agregue), y K vale en un entorno de todo par de arcos.
 En la séptima parte extendimos eso a todos los extremales S_q(R*): K vale en un entorno de toda la familia S_q(par de arcos), y ahora se deduce de un enunciado puramente estructural.
 En la octava parte mostramos que K se reduce a uniones finitas de arcos, y la probamos exactamente (con sus casos de igualdad) para a lo sumo cuatro arcos.
+En la novena parte vimos dónde se va el costo, buscamos contraejemplos con hasta 12 arcos (no hay) y encontramos competidores lejos de la familia, a solo 5·10⁻⁴ de v*. También dejamos lista la corrida de cinco arcos para una PC.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -427,6 +428,49 @@ Entonces, entre los conjuntos con a lo sumo cuatro componentes, **los únicos co
 
 **Qué falta.** K para cinco arcos o más y, por el Lema A, la conjetura entera. El costo crece muy rápido con k (unas 500 veces de tres a cuatro arcos), así que para todos los k hace falta una idea que no cuente arcos. Nada de esto cambia el estado del problema 128.
 
+## Novena parte: dónde está el costo, y competidores lejos de la familia (25 dic 2026)
+
+Con cuatro arcos ya resuelto, el siguiente paso por fuerza bruta es cinco. Antes de gastar una semana de máquina miramos de dónde sale el costo, y buscamos contraejemplos con más arcos.
+
+| Resultado | Estado |
+|---|---|
+| Lema F: rellenar un hueco entre dos arcos mantiene "sin sumas" si se cumplen cuatro condiciones de sumas; con eso, k arcos se reduce a k − 1 | [DEMOSTRADO] |
+| Regla (iv) en `kpair.c`: con ella, tres arcos baja de 19 a 10 millones de cajas; cuatro arcos, solo 1.2 a 1.4 veces | [CERTIFICADO] para k = 3 |
+| Cómputo K7: ninguna búsqueda con 4 a 12 arcos pasa v*; todas terminan en R* | [NUMÉRICO] |
+| Lejos de toda la familia S_q(R*) hay conjuntos de tres arcos a solo 4.8·10⁻⁴ de v* | [NUMÉRICO] |
+
+**Rellenar huecos.** T es monotónico: si agrando R, T no baja. Si el hueco entre dos arcos vecinos se puede rellenar sin romper "sin sumas", el conjunto relleno tiene un arco menos, y el resultado para k − 1 arcos ya alcanza.
+El Lema F da las condiciones: el hueco J no toca R + R, R no toca J + J ni J − J, y ±J es sin sumas. Para cinco arcos, la regla se apoya en el resultado certificado de cuatro.
+
+**Dónde está el costo.** Clasificando las cajas, dos tercios de las de una tajada cara de cuatro arcos están cerca de algún S_q(R*), con un arco cortito y un hueco chico. Es la "cáscara" entre el radio local 0.004 y la zona donde la cota ya cierra.
+Si pudiéramos demostrar un radio local más grande, la cáscara sería más fina. Lo medimos como diagnóstico, **sin certificar nada**, porque solo el radio 0.004 está demostrado: con radio 0.016 a 0.06, cuatro arcos baja entre 2.5 y 6 veces. Ayuda, pero no cambia el panorama.
+
+**Búsqueda heurística (`karcs.c`).** Sirve un truco: para cualquier R simétrico, R₁ = R ∖ (R + R) es siempre sin sumas, porque R₁ + R₁ ⊂ R + R y R₁ no toca R + R.
+Así cada punto de la búsqueda es un conjunto sin sumas genuino. Movemos los 2k extremos con recocido simulado y miramos min T de R₁.
+- Con 4, 5, 6, 8, 10 y 12 arcos, todas las corridas terminan en R*, por debajo de v* por 10⁻⁹ a 10⁻⁷. **Ningún contraejemplo.**
+- Prohibiendo acercarse a menos de δ de toda la familia S_q(R*), con δ = 0.004 lo mejor es R* con un hueco cerca de 1/4, 3·10⁻⁴ abajo de v* (el borde de la bola).
+- Con δ de 0.02 a 0.2 aparecen **competidores**, a distancia 0.22–0.27 de toda la familia y solo **4.8·10⁻⁴ por debajo de v***. Por ejemplo A = ±(0.0491, 0.0591) ∪ ±(0.1574, 0.2065) ∪ ±(0.2656, 0.3147).
+  - Están balanceados en tres o cuatro frecuencias a la vez (m = 2, 8 y 9 para A).
+  - Sus arcos tienen largos distintos, así que no son S_q de ningún par de arcos.
+  - Tienen tres arcos, así que el Cómputo K6 los cubre: no contradicen nada.
+
+**Qué significan los competidores.**
+- *Para una demostración:* cualquier argumento de estabilidad del tipo "lejos de la familia, min T ≤ v* − c" tiene c ≤ 4.8·10⁻⁴. El margen existe, pero es chico.
+- *Para la búsqueda exacta:* la zona cara de cuatro arcos (a₁ < 1/8, el 70 % de las cajas) es justo donde viven A y B, además de S₂, S₃ y S₄ de R*. Ahí la cota tiene 5·10⁻⁴ de margen y ningún radio local ayuda.
+
+**Cinco arcos.** De tres a cuatro arcos el total creció 530 veces, y en tajadas sueltas de cuatro a cinco creció como de tres a cuatro. Calculamos unas 5·10¹² cajas, con un factor 3 de incertidumbre: alrededor de una semana en una PC de 12 hilos.
+(El estimador de Knuth no sirve acá: aun con dos millones de bajadas por tajada dio un cuarto del tamaño real de tres arcos.)
+
+**La corrida en una PC.**
+- `kpair` puede detenerse al agotar un presupuesto de tiempo e imprimir las cajas que le faltan, y retomar desde cualquiera de ellas.
+- `local/kpair_runner.py` reparte el trabajo en paralelo y anota todo en un registro que se puede cortar y retomar, sin perder ni repetir trabajo. Lo probamos: una tajada de cinco arcos cortada a mitad de camino y retomada da exactamente las mismas 27 457 469 cajas que una sola corrida.
+- Las instrucciones están en `local/LEEME.md`.
+
+**Qué falta.**
+- Correr cinco arcos.
+- Entender analíticamente a los competidores: ¿son aislados o forman una familia, y cuánto se acercan a v*?
+- La Conjetura K misma. Nada de esto cambia el estado del problema 128.
+
 ## Cómo repetirlo
 
 Desde `stageD/src`, con `numpy`, `scipy` (y `clarabel` para los intentos de prueba):
@@ -516,4 +560,11 @@ gcc -O2 -o kpair kpair.c -lm && ./kpair 2 -1e-10 64 48 0 1 1e-8 2 0.004 1 1
 for id in 0 1 2 3; do ./kpair 3 -1e-10 64 48 $id 4 1e-8 3 0.004 1 1 & done; wait
 ```
 Los comandos de cuatro arcos están al principio de cada bloque de `results/circle_k_exact.txt` (en total, unas dos horas en cuatro procesos).
+Novena parte, desde `stageD/src`: la regla de rellenar con tres arcos (unos 4 segundos), y la búsqueda lejos de la familia (50 segundos).
+```bash
+gcc -O3 -march=native -o kpair kpair.c -lm && for id in 0 1 2 3; do ./kpair 3 -1e-10 64 48 $id 4 1e-8 3 0.004 1 1 fill=1 & done; wait
+```
+```bash
+gcc -O3 -march=native -o karcs karcs.c -lm && ./karcs 4 64 50 7 0 0.05
+```
 Las salidas guardadas están en `results/`.

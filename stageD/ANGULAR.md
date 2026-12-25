@@ -560,4 +560,67 @@ This is the structural statement for this class in its strongest form: the only 
   One of those, a₁ ∈ [0.12891, 0.12917], hit it again: it holds every four-arc representation of R* (a₁ = α and three free junctions, a 3-dimensional family). It was split into 96 slices of b₁ (new optional arguments of `kpair.c`).
   The 229 runs together cover every canonical box and close all of them, about 10¹⁰ boxes in all, none open. For k = 4 the only cross-check is this re-splitting of the hard slices; no second slicing of the whole run was made.
 
-**What is still open.** Conjecture K for unions of five or more arcs, and so, by Lemma A, the conjecture itself. The cost grows fast with k: about 19 million boxes for k = 3 and 10¹⁰ for k = 4, a factor of about 500. A proof for all k needs an idea that does not count arcs.
+**What is still open.** Conjecture K for unions of five or more arcs, and so, by Lemma A, the conjecture itself (the ninth part prepares five arcs). The cost grows fast with k: about 19 million boxes for k = 3 and 10¹⁰ for k = 4, a factor of about 500. A proof for all k needs an idea that does not count arcs.
+
+## Ninth part: gap filling, where the cost lies, and competitors far from the family (25 Dec 2026)
+
+The eighth part settled Conjecture K for at most four arcs, by a branch and bound whose cost grew about 500 times per extra arc. This part looks at where that cost comes from, adds one more rule, searches heuristically for counterexamples with many arcs, and prepares the five-arc run for a home computer. Outputs are in `results/circle_k_ninth.txt`.
+
+**Lemma F (filling a gap) [DEMOSTRADO].** Let R ⊂ 𝕋 be a symmetric sum-free finite union of open arcs, and J ⊂ (0, 1/2) an open interval such that:
+- J misses R + R;
+- R misses J + J and J − J;
+- ±J is sum-free.
+
+Then R ∪ ±J is sum-free.
+
+*Proof.* (R ∪ ±J) + (R ∪ ±J) is the union of R + R, R ± J and ±J ± J. We check each against R and ±J; everything is open, so "misses" means disjoint.
+- R misses R + R by hypothesis.
+- R meets R + J only if J meets R − R = R + R. The same holds for R − J, by symmetry.
+- R misses ±J ± J: this is the second hypothesis and its negative.
+- J meets R + R: excluded.
+- J meets R + J only if R meets J − J. J meets R − J only if R meets J + J.
+- J meets ±J ± J: excluded, since ±J is sum-free.
+- The same holds for −J by symmetry. ∎
+
+If J = (b_i, a_{i+1}) is the gap between two consecutive arcs of R, then R ∪ ±J has one arc fewer in (0, 1/2), and T_R(m) ≤ T_{R∪±J}(m) for every m. So the claim for k − 1 arcs gives min T_R ≤ v*. If J has positive length, then at a frequency where T_{R∪±J} = v* we have T_R < v* strictly, so the equality cases stay those of k − 1 arcs.
+
+**Rule (iv) in `kpair.c` (`fill=1`).** Close a box if, for some i, the largest possible gap J = (lo b_i, hi a_{i+1}) satisfies the hypotheses of Lemma F with the outer union in place of R, with a margin of 10⁻¹². It is sound **given Computation K6 for k − 1 arcs**: for k = 5 it uses the certified result for four.
+- Effect: k = 2 goes from 46,394 to 32,196 boxes, and k = 3 from 18.9 to 10.3 million (4 seconds; a second certification of K6 for three arcs, now resting on the one for two).
+- For k = 4 the gain is only 1.2 to 1.4 times on the slices tried.
+
+**Where the cost lies.** `stats=1` sorts the boxes by three features: whether the outer set covers some S_q(R*) up to 0.004, whether some gap is shorter than 0.01, and whether some arc is shorter than 0.01. On a costly four-arc slice (a₁ ≈ 0.012), 66% of the boxes have all three. They are near some S_q(R*), with a short arc and a short gap, in the shell between the local radius and the region where the bound (ii) closes boxes.
+- A larger local radius would thin that shell. The same exact runs with radius 0.016 and 0.06 take 2.5 to 6 times fewer boxes for k = 4.
+- This is a diagnostic only: only the radius 0.004 is proved, and the runs with larger radii certify nothing. The gain is real but modest, because the rest of the cost lies elsewhere (next item).
+
+**Computation K7 (heuristic search over k arcs) [NUMÉRICO].** `src/karcs.c` anneals the 2k endpoints of R = ∪ ±(a_i, b_i), scoring each state by R₁ = R ∖ (R + R).
+- R₁ is always sum-free: R₁ + R₁ ⊂ R + R, which R₁ misses. So every state is a genuine sum-free set, with no penalty term.
+- The score is min(μ(R₁)/2, min_{m≤64} T_{R₁}(m)), and the best set is checked again with m ≤ 20,000.
+- Plain mode, k = 4, 5, 6, 8, 10, 12, two seeds of 60 s each (random starts and starts at S_q(R*)): every run ends at R*, between 2·10⁻⁹ and 6·10⁻⁸ below v*. No counterexample.
+- Far mode: only sets at distance at least δ from {S_q(R*) : q ≤ 12} (in measure of the symmetric difference), from random starts.
+  - For δ = 0.004 the best set is R* with a gap near 1/4, on the boundary of the ball, 3.0·10⁻⁴ below v*. This matches the negative control of the eighth part.
+  - For every δ from 0.02 to 0.2, with k = 4 and 8, the search finds sets far from the whole family, **only 4.7–4.8·10⁻⁴ below v***.
+    - A = ±(0.0491, 0.0591) ∪ ±(0.1574, 0.2065) ∪ ±(0.2656, 0.3147), at distance 0.22, with T(2), T(8) and T(9) all within 5·10⁻⁶ of the minimum v* − 4.8·10⁻⁴.
+    - B = ±(0.0629, 0.0801) ∪ ±(0.1623, 0.1816) ∪ ±(0.2617, 0.3246), at distance 0.27, balanced at m = 2, 5, 8 and 9.
+  - Both have three arcs, so K6 covers them, consistently. Their arcs have different lengths, so neither is S_q of a pair of arcs: they are outside 𝓕.
+
+**What the competitors mean.**
+- *For a proof.* The structural statement of the seventh part is still consistent with everything found, but it is tight in a new way. Away from 𝓕, min T can come within 5·10⁻⁴ of v* at sets of a different shape, balanced at three or four frequencies at once. A stability argument of the form "far from 𝓕, min T ≤ v* − c" can have c at most about 4.8·10⁻⁴. A reduction from k to k − 1 arcs has to keep that margin.
+- *For the search.* The costly region a₁ < 1/8 of the four-arc search (70% of its boxes) is where A and B live (a₁ ≈ 0.049 and 0.063), together with S₂(R*), S₃(R*) and S₄(R*). Near A and B the bound must prove U < v* with only 5·10⁻⁴ to spare, far from the family, so no local radius helps there.
+
+**The cost of five arcs.**
+- From k = 3 to 4 the whole search grew 530 times, and on four slices of 1920 the growth from 4 to 5 arcs (52–71 times) was like that from 3 to 4 (49–76 times).
+- Assuming the whole search grows about as before, k = 5 needs about 5·10¹² boxes, uncertain by a factor of 3 either way.
+- At about 10⁶ boxes per second per process, that is roughly a week on a 12-thread desktop.
+- Knuth's random-descent estimator of the tree size does not help here: with 2·10⁶ descents per slice it still gave a quarter of the true size for k = 3. The tail is too heavy.
+
+**A driver for long runs.** `kpair.c` gets two more options.
+- `budget=SECONDS` stops the search and prints the boxes still on the stack, with 17 significant digits. `box=...` restarts from one of them. The boxes explored and the boxes printed partition the starting box exactly. Checked: a slice stopped after 0.5 s and continued from its 19 boxes gives 1,922,481 boxes, the same as one run.
+- `local/kpair_runner.py` runs the jobs in parallel and keeps an append-only log, so a run can be paused and resumed, and verifies coverage at the end.
+  - Checked by stopping a five-arc slice mid-run and resuming: the total is exactly 27,457,469 boxes, as in one run.
+  - Its self-test compares exact box counts with reference runs. `local/LEEME.md` has the instructions, in Spanish.
+- Since both builds give identical counts, the spot checks of a home run can compare exact numbers.
+
+**What is still open.**
+- Five arcs: the run is prepared but not done.
+- An analytic understanding of the competitors A and B: are they isolated, or part of a family, and how close does that family come to v*?
+- Conjecture K itself.
