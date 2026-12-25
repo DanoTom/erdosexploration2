@@ -263,8 +263,105 @@ That last statement is [CONJETURA]: the error estimate for characters r of every
 **Computation Z, extended again [CERTIFICADO].** `bb3 -u -w` proves p = 181 (85 million nodes), and `bb2 -u` confirms p = 173 (86 million nodes).
 So Conjecture C holds in ℤ_p for every prime p ≤ 181, and for every p ≤ 173 two versions of the program agree (`results/zp_threshold_157_plus.txt`).
 
-**Conjecture K [CONJETURA].** Every symmetric sum-free measurable R ⊂ 𝕋 has min_{m≥1} T_R(m) ≤ 5/6 − √15/5, with equality for R*. The evidence is Computation K.
+**Conjecture K [CONJETURA].** Every symmetric sum-free measurable R ⊂ 𝕋 has min_{m≥1} T_R(m) ≤ 5/6 − √15/5, with equality for R*. The evidence is Computation K. Partial results and a sharper statement are in the fifth part below.
 
 **What this changes.** In the rank-one limit, the extremal sets for C and for S are complete interval pairs, with min T → 0.0587 and S ≈ 0.068, margins of 0.021 and 0.012 below 2/25.
 The cyclotomic sets of small p (Observation Y) and the satellites seen at moderate p are finite-p effects on top of this.
 Bohr sets of higher rank (sum-free sets in 𝕋^m, m ≥ 2) are not covered. A local search over cells in 𝕋² was not reliable (in the circle the same search missed the exact optimum by 0.01), so we report nothing for m ≥ 2.
+
+## Conjecture K: partial results (25 Dec 2026, fifth part)
+
+Notation: T_R(m) = ∫_R (1 − 2‖my‖) dy, μ = μ(R), v* = 5/6 − √15/5 ≈ 0.058737, R_a = ±(a, 2a), and M = (1/3, 2/3), the middle third.
+For a symmetric R, T_R(m) = μ/2 + (4/π²) Σ_{j odd} λ_R(jm)/j², with λ_R(n) = ∫_R cos(2πny) dy.
+
+**Lemma K0 [DEMOSTRADO].** Let R ⊂ 𝕋 be symmetric and measurable.
+- (a) If R ⊂ R′, then T_R(m) ≤ T_{R′}(m) for every m, because 1 − 2‖t‖ ≥ 0. So Conjecture K only needs maximal sum-free sets.
+- (b) min_m T_R(m) ≤ μ/2. For irrational y the averages (1/n) Σ_{m≤n} (1 − 2‖my‖) tend to ∫₀¹ (1 − 2‖t‖) dt = 1/2 (Weyl), so by dominated convergence (1/n) Σ_{m≤n} T_R(m) → μ/2. Hence Conjecture K holds when μ ≤ 2v* ≈ 0.1175.
+- (c) For q ≥ 1 let S_q(R) = {x : qx ∈ R}. If R is sum-free, so is S_q(R), since q(x + y) = qx + qy. It has the same measure, and with g = gcd(m, q):
+  T_{S_q(R)}(m) = μ/2 if q/g is even, and T_{S_q(R)}(m) = (1 − (g/q)²) μ/2 + (g/q)² T_R(m/g) if q/g is odd. In particular T_{S_q(R)}(m) = T_R(m/q) when q | m.
+
+*Proof of (c).* 1_{S_q(R)}(x) = 1_R(qx), so λ_{S_q(R)}(n) is λ_R(n/q) when q | n and 0 otherwise. In the series for T(m), q | jm holds exactly when (q/g) | j. For odd j this needs q/g odd, and then j = (q/g)k with k odd. ∎
+
+Two consequences, both [DEMOSTRADO]:
+- **The extremal set is not unique.** By (b), each value in (c) is at least min_m T_R(m). So min_m T_{S_q(R)}(m) = min_m T_R(m), and every S_q(R*) attains v*. S_q(R*) consists of q pairs of arcs.
+- **The witness character can be arbitrarily large.** For q ≥ 2 and m < q, T_{S_q(R*)}(m) ≥ (8/9) μ(R*)/2 ≈ 0.115. So no argument that only looks at a bounded set of characters can prove Conjecture K.
+
+`src/preimage.py` checks the formula in (c) on R* by direct integration (error ≤ 10⁻¹⁵ for q ≤ 12, m < 200).
+
+**Theorem K1 (one pair of arcs) [DEMOSTRADO].** Let R = ±(a, b) with 0 ≤ a < b ≤ 1/2 be sum-free. Then min_m T_R(m) ≤ v*, with equality only if R = R* up to a null set.
+This covers every symmetric sum-free set that is a union of at most two arcs.
+
+*Proof.* Step 1 (shape).
+- (a, b) − (a, b) = (a − b, b − a) meets (a, b) unless b ≤ 2a.
+- If a < 1/3 < b, the open set (2a, 2b) ⊂ R + R contains 2/3, and so does −(a, b) ⊂ R.
+
+So either a ≥ 1/3, or b ≤ min(2a, 1/3).
+
+Step 2 (reduction).
+- If a ≥ 1/3, then R ⊂ M and T_R(1) ≤ T_M(1) = 2∫_{1/3}^{1/2} (1 − 2t) dt = 1/18.
+- If a > 1/6 and b ≤ 1/3, then R ⊂ ±(1/6, 1/3) = S_2(M), so T_R(2) ≤ T_M(1) = 1/18 by Lemma K0.
+- Otherwise a ≤ 1/6 and b ≤ 2a, so R ⊂ R_a.
+
+Step 3 (the family R_a, 0 < a ≤ 1/6).
+- For 1/12 ≤ a ≤ 1/6 we have 3a ≤ 1/2 ≤ 6a ≤ 1, and integration gives T(3) = 30a² − 6a + 1/3. On [1/12, 1/8] this is at most max(1/24, 5/96) = 5/96 < v*.
+- On [1/8, 1/6], T(3) increases strictly (derivative 60a − 6 > 0). T(2) = 20a² − 6a + 1/2 decreases strictly up to a = 0.15 and is at most 1/18 on [0.15, 1/6]. Both equal v* at 1/√60 ∈ (1/8, 0.15). So min(T(2), T(3)) ≤ v*, with equality only at a = 1/√60.
+- For 0 < a < 1/12, let j = ⌈1/(12a)⌉ ≥ 2, so that g = ja ∈ [1/12, 1/6). Substituting u = jt in ∫_a^{2a} (1 − 2‖jmt‖) dt gives T_{R_a}(jm) = T_{R_g}(m)/j, so min_m T_{R_a}(m) ≤ v*/2.
+
+Step 4 (equality). If μ(R_a ∖ R) > 0, then T_R(m) < T_{R_a}(m) for every m, since 1 − 2‖my‖ > 0 for almost every y. With Steps 2 and 3, equality forces R = R_a with a = 1/√60. ∎
+
+A grid check covers all 240,200 sum-free pairs with endpoints in (1/2400)ℤ and m < 400. Its largest min T is 0.058681, at the grid point next to R* (`src/k1check.py`).
+It also checks the dilation step on 2000 values of a < 1/12.
+
+**Corollary K1 in ℤ_p [DEMOSTRADO for p > 181; CERTIFICADO for p ≤ 1000].** Let p be prime and let D = ±P ⊂ ℤ_p be symmetric and sum-free, with P an arithmetic progression. Then:
+- some character has T(χ) ≤ 2/25, which is Conjecture C for these D;
+- if a dilate of D is ±[u, w] with 1 ≤ u ≤ w ≤ (p − 1)/2 and u ≥ p/12, then min_χ T(χ) ≤ v* + (p + 2)/p², which is < 0.0645 for p > 181.
+
+*Proof for p > 181.* A progression is a dilate of an interval, and min_χ T is the same for all dilates. Since 0 ∉ D, we may take D = ±[u, w] with 1 ≤ u ≤ w ≤ (p − 1)/2.
+
+Sum-freeness gives two conditions:
+- If w ≥ 2u, then u + u ∈ D. So w ≤ 2u − 1.
+- If 3u ≤ p ≤ 3w, then p = s + t + v with s, t, v ∈ [u, w], so s + t ≡ −v. So 3w < p or 3u > p.
+
+Let Mid_p = {x : p/3 < x < 2p/3}. There are three cases:
+- (i) If 3u > p, then D ⊂ Mid_p and T_D(1) ≤ T_{Mid_p}(1).
+- (ii) If 3w < p and 2u − 1 > (p − 1)/3, then 2D ⊂ Mid_p, so T_D(2) = T_{2D}(1) ≤ T_{Mid_p}(1).
+- (iii) Otherwise D ⊂ D_u = ±[u, 2u − 1] with u ≤ (p + 2)/6.
+
+The function 1 − 2‖·‖ is 2-Lipschitz, so each term (1/p)(1 − 2‖rs/p‖) differs from the integral of 1 − 2‖ry‖ over [s/p, (s + 1)/p] by at most r/p².
+- In cases (i) and (ii) this gives T_{Mid_p}(1) ≤ 1/18 + 1/(3p) + 2/p² < 0.0575.
+- In case (iii), put a = u/p. If a < 1/12, then d ≤ 2u/p < 1/6 and Corollary E1 gives C.
+- Otherwise in case (iii), T_{D_u}(r) ≤ T_{R_a}(r) + 2ur/p² ≤ T_{R_a}(r) + r(p + 2)/(3p²), with 1/12 ≤ a ≤ (p + 2)/(6p) < 0.1685. Here T_{R_a}(r) means the integral, even when R_a is not sum-free.
+- Step 3 of Theorem K1 gives min(T_{R_a}(2), T_{R_a}(3)) ≤ v* on [1/12, 1/6]. On (1/6, 0.1685] the formula for T(2) still holds (it is valid up to a = 1/4) and gives at most 0.0569. So min_χ T ≤ v* + (p + 2)/p². ∎
+
+`src/apcheck.c` computes min_χ T exactly in integers for every sum-free ±[u, w] and every prime 5 ≤ p ≤ 1000, 2,068,738 sets in all. Neither bullet fails.
+It also confirms the characterization "w ≤ 2u − 1 and (3w < p or 3u > p)" against a direct test. The largest min_χ T is 2/25 at p = 5 (the pentagon), 0.0597 for 183 ≤ p ≤ 400 and 0.0591 for 401 ≤ p ≤ 1000.
+The class is small, but the proof works for every p, without a computer for p > 181.
+
+**Computation K2 (two and three pairs of arcs) [CERTIFICADO; floating point, rounding errors below 10⁻¹²].** `src/kpair.c` is a branch and bound over the endpoints of R = ∪_{i≤k} ±(a_i, b_i), with a_i, b_i ∈ [0, 1/2], where pair i is empty if b_i ≤ a_i, and a₁ ≤ … ≤ a_k.
+A box of endpoints is closed in either of two ways:
+- (i) The set ∪ ±(max a_i, min b_i), which lies inside every set of the box, is not sum-free.
+- (ii) U = min(μ_out/2, min_{m≤64} T_out(m)) ≤ v* + ε. Here μ_out and T_out are computed on the merged union ∪ ±(min a_i, max b_i), which contains every set of the box (Lemma K0 (a) and (b)).
+
+The results:
+- k = 1, ε = 10⁻⁶: 528 boxes, none open, as Theorem K1 predicts.
+- k = 2, ε = 10⁻⁵: 511 million boxes, none open. So every symmetric sum-free set whose part in (0, 1/2) is a union of at most two intervals has min_m T ≤ v* + 10⁻⁵.
+- k = 3, ε = 2·10⁻³: 3.25 billion boxes, none open (12 minutes on four cores). So with at most three intervals in (0, 1/2), min_m T ≤ v* + 0.002.
+- Negative control: with ε = −2·10⁻³ (a false claim, since R* reaches v*) and no box narrower than 2·10⁻³, open boxes remain in each of the 32 slices with a₁ < 1/3 and in none of the others. The worst of them contain R* with a short second pair. So the program does not close boxes it should keep.
+
+Almost all the work is spent near R* with a second pair that can shrink to nothing. Such boxes can only be closed by the bound, which needs width about ε. That is why we stopped at ε = 10⁻⁵ for k = 2, where 10⁻⁶ would take about 50 times longer.
+A first version added T over overlapping pairs and so could never close boxes where two pairs overlap. The merged union fixes that.
+
+**Computation K3 (continuous refinement) [NUMÉRICO].** We took every maximal cell set of Computation K with min T ≥ 0.040 at N = 121 (391 sets), and with min T ≥ 0.045 at N = 151 (160 sets).
+Each was turned into a union of intervals and its endpoints optimized: Nelder–Mead on min_{m≤200} T minus a penalty for sums, from three starts (`src/krefine.py`, using `src/torus_dump.cpp`).
+None goes above v*. The best are R* (to 10⁻⁶), S₂(R*) = ±(α/2, α) ∪ ±(1/2 − α, 1/2 − α/2) with α = 1/√60 (to 3·10⁻⁵), and S₃(R*) (to 4·10⁻⁴). These are exactly the extremal sets of Lemma K0.
+
+**Conjecture K, restated [CONJETURA].** Every symmetric sum-free measurable R ⊂ 𝕋 has min_m T_R(m) ≤ v*, with equality exactly for R* and its preimages S_q(R*), q ≥ 1, up to null sets.
+Status:
+- [DEMOSTRADO] for one pair of arcs (Theorem K1) and for μ ≤ 0.1175 (Lemma K0).
+- [CERTIFICADO] to within 10⁻⁵ for two pairs and to within 2·10⁻³ for three (Computation K2).
+- [DEMOSTRADO] for every set contained in some S_q(M), since then T(q) ≤ 1/18 by Lemma K0.
+
+**What is missing.** A general proof has to handle sets with many arcs, and by Lemma K0 (c) it cannot rely on a bounded set of characters.
+A natural route is structural. Show that a maximal sum-free set with 0.1175 < μ ≤ 1/3 is, up to some S_q, close to a union of few arcs, and then prove a stability version of Theorem K1.
+Near μ = 1/3 the containment in some S_q(M) would be enough. Lev ("On sum-free subsets of the torus group", Funct. Approx. 37 (2007)) is cited as describing sum-free subsets of 𝕋 of measure above an absolute constant α₀ < 1/3. We could not read the paper, so we use nothing from it.
+Nothing here changes the status of Problem 128. In ℤ_p the new proved case is the progressions (Corollary K1); the complete sets of intermediate p are still open.

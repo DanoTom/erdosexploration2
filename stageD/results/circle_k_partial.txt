@@ -1,0 +1,114 @@
+# Conjecture K, fifth part (25 Dec 2026). v* = 5/6 - sqrt(15)/5 = 0.058736664. See ANGULAR.md, section 'Conjecture K: partial results'.
+
+## Theorem K1, grid check (python3 k1check.py)
+sum-free pairs on the grid: 240200; largest min_{m<400} T = 0.058681 at (0.12917, 0.25833); v* = 0.058737
+dilation step, 2000 values of a < 1/12: violations 0
+
+## Lemma K0 (c), preimages of R* (python3 preimage.py)
+max |T_{S_q}(m) - formula| over q <= 12, m < 200: 9.71e-16
+q =  1:  1 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = nan
+q =  2:  2 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1291
+q =  3:  3 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1213
+q =  4:  4 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1291
+q =  5:  5 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1263
+q =  6:  6 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1213
+q =  7:  7 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1277
+q =  8:  8 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1291
+q =  9:  9 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1213
+q = 10: 10 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1263
+q = 11: 11 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1285
+q = 12: 12 pairs of arcs, min_m T = 0.058736664 (v* = 0.058736664), min over m < q = 0.1213
+
+## Corollary K1 in Z_p (./apcheck lo hi): every sum-free ±[u,w], every prime in range, exact min over all characters
+primes 5..181: 17777 sum-free sets ±[u,w]; sum-free formula mismatches 0; (a) min T > 2/25: 0 (largest min T 0.080000); (b) violations 0, largest min T - bound = -0.005562 at p=167 [22,43]
+primes 183..400: 133690 sum-free sets ±[u,w]; sum-free formula mismatches 0; (a) min T > 2/25: 0 (largest min T 0.059695); (b) violations 0, largest min T - bound = -0.002585 at p=353 [46,91]
+primes 401..1000: 1917271 sum-free sets ±[u,w]; sum-free formula mismatches 0; (a) min T > 2/25: 0 (largest min T 0.059142); (b) violations 0, largest min T - bound = -0.000827 at p=997 [129,257]
+
+## Computation K2 (./kpair K EPS 64 slices id nproc [WMIN]); each line is one process, the union of all its slices
+K 1 id 0/1 slices 48 EPS 1.0e-06 M 64: nodes 528, closed infeasible 138, closed by bound 150, unresolved 0
+K 2 id 0/1 slices 48 EPS 1.0e-03 M 64: nodes 582554, closed infeasible 156233, closed by bound 132054, unresolved 0
+K 2 id 0/1 slices 48 EPS 1.0e-04 M 64: nodes 9866280, closed infeasible 2389295, closed by bound 2528882, unresolved 0
+K 2 id 0/2 slices 480 EPS 1.0e-05 M 64: nodes 7310840, closed infeasible 1886620, closed by bound 1756349, unresolved 0
+K 2 id 1/2 slices 480 EPS 1.0e-05 M 64: nodes 503484430, closed infeasible 123168958, closed by bound 128378772, unresolved 0
+K 3 id 0/1 slices 48 EPS 1.0e-02 M 64: nodes 61410884, closed infeasible 16525755, closed by bound 13686956, unresolved 0
+K 3 id 0/4 slices 960 EPS 2.0e-03 M 64: nodes 791788298, closed infeasible 216658765, closed by bound 176398056, unresolved 0
+K 3 id 1/4 slices 960 EPS 2.0e-03 M 64: nodes 799812288, closed infeasible 221046777, closed by bound 175498343, unresolved 0
+K 3 id 2/4 slices 960 EPS 2.0e-03 M 64: nodes 812291570, closed infeasible 221365836, closed by bound 181177195, unresolved 0
+K 3 id 3/4 slices 960 EPS 2.0e-03 M 64: nodes 843239868, closed infeasible 229666484, closed by bound 187160337, unresolved 0
+# wall time (4 processes): real	12m2.204s
+
+## Negative control: ./kpair 2 -2e-3 64 48 s 48 2e-3 for each slice s (a false claim; boxes narrower than 2e-3 are left open)
+K 2 id 0/48 slices 48 EPS -2.0e-03 M 64: nodes 13903, closed infeasible 2726, closed by bound 2418, unresolved 1808 (worst U - v* = 8.607e-03 at [0.00260,0.00391] [0.00391,0.00586] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 1/48 slices 48 EPS -2.0e-03 M 64: nodes 14245, closed infeasible 2730, closed by bound 2509, unresolved 1884 (worst U - v* = 8.404e-03 at [0.01042,0.01172] [0.01172,0.01367] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 2/48 slices 48 EPS -2.0e-03 M 64: nodes 16225, closed infeasible 3432, closed by bound 2759, unresolved 1915 (worst U - v* = 8.099e-03 at [0.02214,0.02344] [0.02344,0.02539] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 3/48 slices 48 EPS -2.0e-03 M 64: nodes 12865, closed infeasible 2543, closed by bound 2257, unresolved 1625 (worst U - v* = 7.793e-03 at [0.03385,0.03516] [0.03516,0.03711] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 4/48 slices 48 EPS -2.0e-03 M 64: nodes 13803, closed infeasible 2734, closed by bound 2467, unresolved 1693 (worst U - v* = 7.550e-03 at [0.04167,0.04297] [0.04297,0.04492] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 5/48 slices 48 EPS -2.0e-03 M 64: nodes 17659, closed infeasible 3956, closed by bound 3093, unresolved 1757 (worst U - v* = 7.092e-03 at [0.05339,0.05469] [0.05469,0.05664] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 6/48 slices 48 EPS -2.0e-03 M 64: nodes 15601, closed infeasible 3175, closed by bound 2909, unresolved 1695 (worst U - v* = 6.635e-03 at [0.06510,0.06641] [0.06641,0.06836] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 7/48 slices 48 EPS -2.0e-03 M 64: nodes 16049, closed infeasible 3363, closed by bound 3034, unresolved 1620 (worst U - v* = 6.329e-03 at [0.07292,0.07422] [0.07422,0.07617] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 8/48 slices 48 EPS -2.0e-03 M 64: nodes 16025, closed infeasible 3558, closed by bound 2915, unresolved 1504 (worst U - v* = 5.872e-03 at [0.08464,0.08594] [0.08594,0.08789] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 9/48 slices 48 EPS -2.0e-03 M 64: nodes 12117, closed infeasible 2558, closed by bound 2255, unresolved 1208 (worst U - v* = 5.414e-03 at [0.09635,0.09766] [0.09766,0.09961] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 10/48 slices 48 EPS -2.0e-03 M 64: nodes 13831, closed infeasible 2981, closed by bound 2584, unresolved 1300 (worst U - v* = 5.109e-03 at [0.10417,0.10547] [0.10547,0.10742] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 11/48 slices 48 EPS -2.0e-03 M 64: nodes 42187, closed infeasible 11877, closed by bound 7451, unresolved 1679 (worst U - v* = 4.651e-03 at [0.11589,0.11719] [0.11719,0.11914] [0.12695,0.12891] [0.25781,0.25977])
+K 2 id 12/48 slices 48 EPS -2.0e-03 M 64: nodes 345411, closed infeasible 49981, closed by bound 39485, unresolved 80615 (worst U - v* = 6.613e-03 at [0.13021,0.13151] [0.26172,0.26367] [0.47852,0.48047] [0.48047,0.48242])
+K 2 id 13/48 slices 48 EPS -2.0e-03 M 64: nodes 55863, closed infeasible 12045, closed by bound 10833, unresolved 4343 (worst U - v* = 4.111e-03 at [0.13542,0.13672] [0.27344,0.27539] [0.49609,0.49805] [0.49805,0.50000])
+K 2 id 14/48 slices 48 EPS -2.0e-03 M 64: nodes 43827, closed infeasible 11760, closed by bound 8501, unresolved 1471 (worst U - v* = 2.264e-03 at [0.14714,0.14844] [0.14844,0.15039] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 15/48 slices 48 EPS -2.0e-03 M 64: nodes 142169, closed infeasible 39979, closed by bound 18973, unresolved 11374 (worst U - v* = 5.881e-03 at [0.16536,0.16667] [0.33203,0.33398] [0.49609,0.49805] [0.49805,0.50000])
+K 2 id 16/48 slices 48 EPS -2.0e-03 M 64: nodes 48897, closed infeasible 9323, closed by bound 12673, unresolved 2071 (worst U - v* = 5.006e-03 at [0.16667,0.16797] [0.33203,0.33398] [0.49609,0.49805] [0.49805,0.50000])
+K 2 id 17/48 slices 48 EPS -2.0e-03 M 64: nodes 9027, closed infeasible 2079, closed by bound 1948, unresolved 435 (worst U - v* = 1.857e-03 at [0.17839,0.17969] [0.17969,0.18164] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 18/48 slices 48 EPS -2.0e-03 M 64: nodes 5407, closed infeasible 1116, closed by bound 1152, unresolved 367 (worst U - v* = 1.704e-03 at [0.19010,0.19141] [0.19141,0.19336] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 19/48 slices 48 EPS -2.0e-03 M 64: nodes 4301, closed infeasible 870, closed by bound 899, unresolved 369 (worst U - v* = 1.603e-03 at [0.19792,0.19922] [0.19922,0.20117] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 20/48 slices 48 EPS -2.0e-03 M 64: nodes 4373, closed infeasible 916, closed by bound 886, unresolved 372 (worst U - v* = 1.450e-03 at [0.20964,0.21094] [0.21094,0.21289] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 21/48 slices 48 EPS -2.0e-03 M 64: nodes 3527, closed infeasible 698, closed by bound 737, unresolved 316 (worst U - v* = 1.297e-03 at [0.22135,0.22266] [0.22266,0.22461] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 22/48 slices 48 EPS -2.0e-03 M 64: nodes 3847, closed infeasible 764, closed by bound 808, unresolved 332 (worst U - v* = 1.196e-03 at [0.22917,0.23047] [0.23047,0.23242] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 23/48 slices 48 EPS -2.0e-03 M 64: nodes 3711, closed infeasible 779, closed by bound 736, unresolved 321 (worst U - v* = 1.043e-03 at [0.24089,0.24219] [0.24219,0.24414] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 24/48 slices 48 EPS -2.0e-03 M 64: nodes 2689, closed infeasible 520, closed by bound 532, unresolved 280 (worst U - v* = 8.904e-04 at [0.25260,0.25391] [0.25391,0.25586] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 25/48 slices 48 EPS -2.0e-03 M 64: nodes 2539, closed infeasible 465, closed by bound 523, unresolved 280 (worst U - v* = 7.887e-04 at [0.26042,0.26172] [0.26172,0.26367] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 26/48 slices 48 EPS -2.0e-03 M 64: nodes 2695, closed infeasible 535, closed by bound 540, unresolved 271 (worst U - v* = 6.361e-04 at [0.27214,0.27344] [0.27344,0.27539] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 27/48 slices 48 EPS -2.0e-03 M 64: nodes 2083, closed infeasible 386, closed by bound 424, unresolved 230 (worst U - v* = 4.835e-04 at [0.28385,0.28516] [0.28516,0.28711] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 28/48 slices 48 EPS -2.0e-03 M 64: nodes 2017, closed infeasible 357, closed by bound 424, unresolved 222 (worst U - v* = 3.818e-04 at [0.29167,0.29297] [0.29297,0.29492] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 29/48 slices 48 EPS -2.0e-03 M 64: nodes 2185, closed infeasible 421, closed by bound 438, unresolved 228 (worst U - v* = 2.292e-04 at [0.30339,0.30469] [0.30469,0.30664] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 30/48 slices 48 EPS -2.0e-03 M 64: nodes 1649, closed infeasible 300, closed by bound 328, unresolved 192 (worst U - v* = 7.664e-05 at [0.31510,0.31641] [0.31641,0.31836] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 31/48 slices 48 EPS -2.0e-03 M 64: nodes 312885, closed infeasible 81077, closed by bound 75030, unresolved 194 (worst U - v* = -2.508e-05 at [0.32292,0.32422] [0.32422,0.32617] [0.33203,0.33398] [0.49805,0.50000])
+K 2 id 32/48 slices 48 EPS -2.0e-03 M 64: nodes 2537, closed infeasible 0, closed by bound 617, unresolved 0
+K 2 id 33/48 slices 48 EPS -2.0e-03 M 64: nodes 717, closed infeasible 0, closed by bound 184, unresolved 0
+K 2 id 34/48 slices 48 EPS -2.0e-03 M 64: nodes 121, closed infeasible 0, closed by bound 30, unresolved 0
+K 2 id 35/48 slices 48 EPS -2.0e-03 M 64: nodes 121, closed infeasible 0, closed by bound 30, unresolved 0
+K 2 id 36/48 slices 48 EPS -2.0e-03 M 64: nodes 99, closed infeasible 0, closed by bound 25, unresolved 0
+K 2 id 37/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 38/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 39/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 40/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 41/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 42/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 43/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 44/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 45/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 46/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+K 2 id 47/48 slices 48 EPS -2.0e-03 M 64: nodes 19, closed infeasible 0, closed by bound 5, unresolved 0
+
+## Computation K3, continuous refinement (python3 krefine.py N FILE); N=151 was split in two files of 86 and 74 sets (min T of cells >= 0.045)
+N=121: 391 cell sets refined; best refined values (min T, overlap, cell value, #pairs, intervals):
+  0.058737  ov=0.0e+00  cells 0.05304  1 pairs  (0.12910,0.25820)
+  0.058737  ov=0.0e+00  cells 0.04935  1 pairs  (0.12910,0.25820)
+  0.058737  ov=0.0e+00  cells 0.05268  1 pairs  (0.12910,0.25820)
+  0.058728  ov=0.0e+00  cells 0.04402  2 pairs  (0.06456,0.12909) (0.37089,0.43546)
+  0.058715  ov=0.0e+00  cells 0.04702  2 pairs  (0.06456,0.12913) (0.37087,0.43544)
+  0.058715  ov=0.0e+00  cells 0.04743  2 pairs  (0.06453,0.12907) (0.37088,0.43541)
+  refined sets with min T > 5/6 - sqrt15/5 + 1e-6 and overlap < 1e-9: 0
+N=151: 86 cell sets refined; best refined values (min T, overlap, cell value, #pairs, intervals):
+  0.058708  ov=0.0e+00  cells 0.04632  2 pairs  (0.06453,0.12906) (0.37087,0.43540)
+  0.058690  ov=0.0e+00  cells 0.04861  2 pairs  (0.06460,0.12909) (0.37091,0.43546)
+  0.058601  ov=0.0e+00  cells 0.04598  2 pairs  (0.06457,0.12915) (0.37105,0.43543)
+  0.058507  ov=0.0e+00  cells 0.04703  2 pairs  (0.06438,0.12876) (0.37068,0.43505)
+  0.058355  ov=0.0e+00  cells 0.04779  3 pairs  (0.04339,0.08590) (0.24745,0.29017) (0.37627,0.41966)
+  0.058250  ov=0.0e+00  cells 0.04716  3 pairs  (0.04331,0.08631) (0.24718,0.29009) (0.37641,0.41929)
+  refined sets with min T > 5/6 - sqrt15/5 + 1e-6 and overlap < 1e-9: 0
+N=151: 74 cell sets refined; best refined values (min T, overlap, cell value, #pairs, intervals):
+  0.058737  ov=0.0e+00  cells 0.05523  1 pairs  (0.12910,0.25820)
+  0.058737  ov=0.0e+00  cells 0.05028  1 pairs  (0.12910,0.25820)
+  0.058737  ov=0.0e+00  cells 0.04879  1 pairs  (0.12910,0.25820)
+  0.058737  ov=0.0e+00  cells 0.05353  1 pairs  (0.12910,0.25820)
+  0.058732  ov=0.0e+00  cells 0.04672  3 pairs  (0.12910,0.13527) (0.13527,0.25652) (0.25653,0.25821)
+  0.058682  ov=0.0e+00  cells 0.04711  2 pairs  (0.06458,0.12916) (0.37089,0.43542)
+  refined sets with min T > 5/6 - sqrt15/5 + 1e-6 and overlap < 1e-9: 0

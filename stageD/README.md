@@ -6,6 +6,7 @@ Después atacamos la conjetura: casos demostrados, un cómputo exhaustivo en ℤ
 En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. Encontramos que los casos extremos para p chico son ciclotómicos,
 probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
 En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio. También extendimos C hasta p = 181.
+En la quinta parte fuimos por la Conjetura K del círculo: la demostramos para un par de arcos (y de ahí C en ℤ_p para las progresiones aritméticas), la certificamos para dos y tres pares, y vimos que su extremal no es único.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -254,9 +255,78 @@ Esto responde la Pregunta de la segunda parte: el máximo **no** es 1/18 + O(1/p
 Los ciclotómicos de p chico y los satélites de p intermedio son efectos de p finito. Los conjuntos de Bohr de rango ≥ 2 (sin sumas en 𝕋^m) no están cubiertos.
 Probamos una búsqueda local en 𝕋², pero en el círculo esa misma búsqueda erraba el óptimo exacto por 0.01, así que no reportamos nada para m ≥ 2.
 
-**Si alguien sigue:** (a) demostrar la Conjetura K en el círculo; tiene la forma de un problema de optimización sobre uniones de intervalos;
+**Si alguien sigue:** (a) demostrar la Conjetura K en el círculo; tiene la forma de un problema de optimización sobre uniones de intervalos (casos hechos en la quinta parte);
 (b) escribir el error en ℤ_p para el par de intervalos, lo que daría liminf max min T ≥ 5/6 − √15/5;
 (c) estudiar 𝕋² con una herramienta exacta, porque ahí puede aparecer algo que no sea un par de intervalos.
+
+## Quinta parte: la Conjetura K (25 dic 2026)
+
+La cuarta parte terminó con una conjetura en el círculo. Para todo R ⊂ 𝕋 simétrico, medible y sin sumas:
+min_m T_R(m) ≤ v* = 5/6 − √15/5 ≈ 0.058737, con T_R(m) = ∫_R (1 − 2‖my‖) dy.
+Fuimos a demostrarla. No salió entera, pero salieron casos y una sorpresa.
+
+| Resultado | Estado |
+|---|---|
+| K vale para todo R que sea **un par de arcos** ±(a, b), con igualdad solo en R* (Teorema K1) | [DEMOSTRADO] |
+| K vale si μ ≤ 2v* ≈ 0.1175, y si R está dentro de una preimagen S_q del tercio medio | [DEMOSTRADO] |
+| El extremal **no es único**: toda preimagen S_q(R*) = {x : qx ∈ R*} también da v*, y su carácter testigo es ≥ q | [DEMOSTRADO] |
+| En ℤ_p, **la Conjetura C vale para todo D = ±P con P progresión aritmética**, en todo primo p | [DEMOSTRADO] para p > 181, [CERTIFICADO] para p ≤ 1000 |
+| K vale hasta 10⁻⁵ para dos pares de arcos y hasta 2·10⁻³ para tres | [CERTIFICADO] (ramificación y poda) |
+| Refinando en continuo los mejores conjuntos de celdas (N = 121 y 151) nada pasa v*; lo mejor es R*, S₂(R*) y S₃(R*) | [NUMÉRICO] |
+| K en general | [CONJETURA], ahora con igualdad exactamente en R* y sus S_q(R*) |
+
+**Tres hechos básicos [DEMOSTRADO].**
+1. T es monótona: si R ⊂ R′, entonces T_R(m) ≤ T_{R′}(m), porque 1 − 2‖t‖ ≥ 0.
+2. Promediando en m (Weyl), min_m T_R(m) ≤ μ/2. Así K es gratis para μ ≤ 0.1175.
+3. La preimagen S_q(R) = {x : qx ∈ R} también es sin sumas, con la misma medida y el mismo min_m T. La fórmula exacta: con g = mcd(m, q), T_{S_q}(m) es μ/2 si q/g es par, y (1 − (g/q)²)μ/2 + (g/q)² T_R(m/g) si q/g es impar.
+
+El tercer hecho tiene dos consecuencias:
+- R* tiene infinitos "gemelos" extremales, S_q(R*), con q pares de arcos cada uno.
+- En S_q(R*), los caracteres m < q dan T ≥ 0.115. Ninguna prueba que mire una cantidad acotada de caracteres puede demostrar K.
+
+**Teorema K1 [DEMOSTRADO].** Si ±(a, b) ⊂ 𝕋 es sin sumas, entonces min_m T ≤ v*, con igualdad solo para R* = ±(1/√60, 2/√60).
+
+*Idea de la prueba.* Ser sin sumas obliga a a ≥ 1/3, o a b ≤ min(2a, 1/3). Hay tres casos:
+- Si a ≥ 1/3, R está dentro del tercio medio y T(1) ≤ 1/18.
+- Si 1/6 < a y b ≤ 1/3, R está dentro de S₂(tercio medio) y T(2) ≤ 1/18.
+- Si no, R ⊂ ±(a, 2a). Para 1/8 ≤ a ≤ 1/6 vale la Proposición K. Para 1/12 ≤ a ≤ 1/8, T(3) ≤ 5/96. Para a < 1/12, el cambio de variable u = jt da T_{R_a}(jm) = T_{R_{ja}}(m)/j con ja ∈ [1/12, 1/6).
+
+La prueba completa está en `ANGULAR.md`. Una grilla de 240 200 pares la confirma: el máximo, 0.058681, cae en el punto de la grilla vecino a R*.
+
+**Corolario K1 en ℤ_p [DEMOSTRADO para p > 181].** Sea D = ±P ⊂ ℤ_p sin sumas, con P una progresión aritmética. Por dilatación D = ±[u, w], y hay tres casos:
+- D cae dentro del tercio medio de ℤ_p;
+- 2D cae dentro del tercio medio de ℤ_p;
+- D ⊂ ±[u, 2u − 1].
+
+Comparando con sumas de Riemann (error ≤ r/p² por término), en todos los casos min_χ T ≤ 2/25.
+Si además u ≥ p/12, sale min_χ T ≤ v* + (p + 2)/p²; los D con u < p/12 tienen d < 1/6 y los cubre el Corolario E1.
+`apcheck.c` lo verifica exacto, con enteros, en todos los primos 5 ≤ p ≤ 1000: son 2 068 738 conjuntos y ninguno falla. Es una clase chica, pero vale en todo p.
+
+**Cómputo K2: dos y tres pares [CERTIFICADO].** `kpair.c` divide el espacio de extremos en cajas y cierra una caja en dos situaciones:
+- el conjunto más chico de la caja ya tiene sumas;
+- una cota superior válida para toda la caja ya es ≤ v* + ε. La cota usa la monotonía y el promedio μ/2, sobre la unión exterior fusionada.
+
+| pares | ε | cajas | abiertas |
+|---|---|---|---|
+| 1 | 10⁻⁶ | 528 | 0 |
+| 2 | 10⁻⁵ | 511 millones | 0 |
+| 3 | 2·10⁻³ | 3250 millones | 0 |
+
+- Control negativo: pedirle una afirmación falsa (ε = −0.002) deja cajas abiertas en las 32 franjas con a₁ < 1/3, alrededor de R*.
+- Una primera versión sumaba T de pares superpuestos y nunca cerraba esas cajas; se corrigió fusionando la unión.
+- Casi todo el trabajo está cerca de R* con un segundo par que se achica a cero, por eso ε no baja más.
+
+**Cómputo K3: refinamiento continuo [NUMÉRICO].** Tomamos los mejores conjuntos de celdas: 391 en N = 121 y 160 en N = 151.
+Optimizamos sus extremos con Nelder–Mead, penalizando las sumas. Nada pasa v*.
+Lo mejor es R*, S₂(R*) = ±(α/2, α) ∪ ±(1/2 − α, 1/2 − α/2) y S₃(R*), con α = 1/√60: justamente los gemelos del tercer hecho.
+
+**Dónde queda K.** Está demostrada para un par de arcos y para medida chica. Está certificada, con margen chico, para dos y tres pares.
+Falta un teorema de estructura: que todo conjunto sin sumas maximal con 0.1175 < μ ≤ 1/3 esté cerca, módulo algún S_q, de pocos arcos.
+Lev (Funct. Approx. 37, 2007) aparece citado como un teorema de estructura para medida mayor que una constante α₀ < 1/3. No lo pudimos leer, así que no usamos nada de él.
+Nada de esto cambia el estado del problema 128.
+
+**Si alguien sigue:** (a) una versión estable del Teorema K1 (si R está cerca de un par de arcos, min T ≤ v*); (b) leer a Lev y ver si su α₀ es explícito;
+(c) la Conjetura C en ℤ_p para uniones de dos progresiones de la misma diferencia, con el Cómputo K2 y el error de Riemann, como en el Corolario K1.
 
 ## Cómo repetirlo
 
@@ -302,5 +372,24 @@ g++ -O3 -march=native -o torus torus.cpp && for N in 31 45 61 75 91 105 121 127 
 ```
 ```bash
 python3 rstar.py && gcc -O2 -o intervalpair intervalpair.c -lm && ./intervalpair 100 2000
+```
+Quinta parte, también desde `stageD/src`:
+```bash
+python3 k1check.py && python3 preimage.py
+```
+```bash
+gcc -O2 -o apcheck apcheck.c -lm && ./apcheck 5 181 && ./apcheck 183 400
+```
+```bash
+gcc -O2 -o kpair kpair.c -lm && ./kpair 1 1e-6 64 48 0 1 && ./kpair 2 1e-4 64 48 0 1
+```
+```bash
+for id in 0 1; do ./kpair 2 1e-5 64 480 $id 2 & done; wait
+```
+```bash
+for id in 0 1 2 3; do ./kpair 3 2e-3 64 960 $id 4 & done; wait
+```
+```bash
+g++ -O3 -march=native -o torus_dump torus_dump.cpp && ./torus_dump 121 4 0.040 | grep '^D' > dump_121.txt && python3 krefine.py 121
 ```
 Las salidas guardadas están en `results/`.
