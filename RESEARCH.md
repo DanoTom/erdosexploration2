@@ -263,7 +263,7 @@ El segundo valor es 126/1681 ≈ 0.07495, en ℤ₄₁. Nada lo supera en búsqu
 - **[DEMOSTRADO] Lema Q en una línea y óptimo:** Σ_{r≠0} λ²(M − λ)(λ + L) ≥ 0. Ningún argumento con solo d, Σλ², Σλ³, Σλ⁴ y una cota de λ_max da más.
 - **[CERTIFICADO] Cómputo Q.** Con energía y λ_max verdaderos, el Lema Q prueba S para los 289 304 maximales incompletos y falla en 1469 de los 250 517 completos (18 a 134 por primo).
   En cada franja de densidad, el de menor energía es completo.
-- **[CERTIFICADO para la discretización] Cómputo K.** En el círculo, con N ≤ 151 celdas, el mejor conjunto sin sumas es siempre un solo par de intervalos.
+- **[CERTIFICADO para la discretización] Cómputo K.** En el círculo, con N ≤ 181 celdas, el mejor conjunto sin sumas es siempre un solo par de intervalos.
 - **[DEMOSTRADO] Proposición K.** R* = ±(1/√60, 2/√60) ⊂ 𝕋 es sin sumas y completo, y min_m T = 5/6 − √15/5 ≈ 0.058737 (en m = 2 y 3).
 - **[CERTIFICADO] Corolario K.** ±[u, 2u − 1], u ≈ p/√60, tiene min_χ T > 1/18 en todo primo 100 < p ≤ 2000 (margen ≥ 0.0029 si p > 1000). Responde que no a la Pregunta de la segunda parte.
 - **[CONJETURA] Conjetura K:** en el círculo ningún conjunto sin sumas pasa 5/6 − √15/5. Para p grande, rango uno, los márgenes bajo 2/25 serían 0.021 (C) y 0.012 (S).

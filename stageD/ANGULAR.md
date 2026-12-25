@@ -242,9 +242,9 @@ For R a finite union of intervals, T_{D_p}(r) → T_R(r) := ∫_R (1 − 2‖ry�
 **Computation K (cell sets in the circle) [CERTIFICADO for this discretisation, NUMÉRICO for the circle].** For odd N, let cell c be the open interval ((c − 1/2)/N, (c + 1/2)/N).
 A symmetric union of cells c ∈ ±A is sum-free in 𝕋 iff A ∩ (A + A + {−1, 0, 1}) = ∅ in ℤ_N. `src/torus.cpp` lists every maximal such A and computes min_{1≤m≤4N} T and S = c₀μ + c₁ min_m λ (`results/circle_cells.txt`).
 Characters m > 4N do not matter: there T(m) ≥ 0.466μ and λ(m) ≥ −0.08μ, while Corollary E1, which also holds in 𝕋, gives some m with λ(m) ≤ −μ²/(1 − μ) < −0.08μ when μ ≥ 0.17.
-- For N = 31, 45, 61, 75, 91, 105, 121, 127 and 151 there are 17 to 240,898 maximal sets.
-- At every N the set with the largest min T (among μ ≥ 0.17) is a single interval pair: a dilate of the middle third (N = 31, 45, 61, 75, 91, 121) or ±(α, ≈2α) with α ≈ 0.13 (N = 105, 127, 151).
-- With 0.17 ≤ μ < 0.31, the open range of S, the largest S is at most 0.0652, attained by the pair ±(α, ≈2α).
+- For N = 31, 45, 61, 75, 91, 105, 121, 127, 151 and 181 there are 17 to 1,881,989 maximal sets.
+- At every N the set with the largest min T (among μ ≥ 0.17) is a single interval pair: a dilate of the middle third (N = 31, 45, 61, 75, 91, 121) or ±(α, ≈2α) with α ≈ 0.13 (N = 105, 127, 151, 181).
+- With 0.17 ≤ μ < 0.31, the open range of S, the largest S is at most 0.0665, attained by the pair ±(α, ≈2α) at N = 181.
 
 **Proposition K [DEMOSTRADO].** Let R* = ±(1/√60, 2/√60) ⊂ 𝕋. It is symmetric, sum-free and complete, of measure 1/√15 ≈ 0.258, and min_{m≥1} T_{R*}(m) = 5/6 − √15/5 ≈ 0.058737 > 1/18.
 *Proof.* R_α = ±(α, 2α) is sum-free for α ≤ 1/6: R_α + R_α = (−α, α) ∪ ±(2α, 4α) misses R_α because 4α ≤ 1 − 2α. It is complete for α ≥ 1/8, since then ±(2α, 4α) covers (2α, 1 − 2α).

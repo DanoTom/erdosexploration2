@@ -210,7 +210,7 @@ Acá preguntamos por qué, y cómo son esos conjuntos cuando p es grande.
 | El Lema Q es exactamente lo que dan d, Σλ², Σλ³, Σλ⁴ y una cota de λ_max: nada que use solo esos números prueba más | [DEMOSTRADO] |
 | Con la energía y el λ_max verdaderos, el Lema Q prueba S para todos los 289 304 maximales incompletos, pero no para 1469 de los 250 517 completos | [CERTIFICADO] sobre los conjuntos del Cómputo R |
 | En cada franja de densidad, el D de menor energía es completo | [CERTIFICADO] sobre esos conjuntos |
-| En el círculo, con celdas hasta N = 151, el mejor conjunto sin sumas es siempre **un solo par de intervalos** | [CERTIFICADO] para la discretización |
+| En el círculo, con celdas hasta N = 181, el mejor conjunto sin sumas es siempre **un solo par de intervalos** | [CERTIFICADO] para la discretización |
 | R* = ±(1/√60, 2/√60) ⊂ 𝕋 tiene min_m T = 5/6 − √15/5 ≈ 0.058737 > 1/18 | [DEMOSTRADO] |
 | En ℤ_p, ±[u, 2u − 1] con u ≈ p/√60 tiene min_χ T > 1/18 para todo primo 100 < p ≤ 2000 | [CERTIFICADO] primo por primo |
 | El máximo de min_χ T en ℤ_p **no** tiende a 1/18 | respondido para los primos probados; el límite ≥ 0.0587 es [CONJETURA] |
@@ -233,8 +233,8 @@ El peor caso, p = 59 y |D| = 14, en su mejor dilatado es {8, 20, 21, 22, 23, 26,
 
 **El círculo.** Si R ⊂ 𝕋 es simétrico y sin sumas, {x ∈ ℤ_p : x/p ∈ R} también lo es, en todo ℤ_p [DEMOSTRADO]. Son los objetos límite de rango uno.
 `torus.cpp` enumera todos los conjuntos maximales sin sumas hechos de N celdas (N impar, la celda c es el intervalo abierto ((c − 1/2)/N, (c + 1/2)/N)).
-Para N = 31 a 151 (de 17 a 240 898 conjuntos maximales), el que tiene mayor min T es siempre un solo par de intervalos.
-A veces es un dilatado del tercio medio y a veces ±(α, ≈2α) con α ≈ 0.13. Con 0.17 ≤ μ < 0.31, el rango abierto de S, el mayor S es a lo sumo 0.0652.
+Para N = 31 a 181 (de 17 a 1 881 989 conjuntos maximales), el que tiene mayor min T es siempre un solo par de intervalos.
+A veces es un dilatado del tercio medio y a veces ±(α, ≈2α) con α ≈ 0.13. Con 0.17 ≤ μ < 0.31, el rango abierto de S, el mayor S es a lo sumo 0.0665.
 
 **Proposición K [DEMOSTRADO].** R* = ±(1/√60, 2/√60) es sin sumas y completo, de medida 1/√15 ≈ 0.258, y su min_m T vale **5/6 − √15/5 ≈ 0.058737**, más que 1/18 ≈ 0.055556.
 *Prueba.* R_α = ±(α, 2α) no tiene sumas si α ≤ 1/6 y es completo si α ≥ 1/8. En ese rango T(1) = 2α − 6α², T(2) = 20α² − 6α + 1/2 y T(3) = 30α² − 6α + 1/3.
@@ -297,7 +297,7 @@ Cuarta parte, también desde `stageD/src` (el primero usa la carpeta `st` de la 
 python3 fourmoment.py st
 ```
 ```bash
-g++ -O3 -march=native -o torus torus.cpp && for N in 31 45 61 75 91 105 121 127 151; do ./torus $N; done
+g++ -O3 -march=native -o torus torus.cpp && for N in 31 45 61 75 91 105 121 127 151 181; do ./torus $N; done
 ```
 ```bash
 python3 rstar.py && gcc -O2 -o intervalpair intervalpair.c -lm && ./intervalpair 100 2000
