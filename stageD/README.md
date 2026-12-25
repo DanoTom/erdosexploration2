@@ -5,7 +5,7 @@
 Después atacamos la conjetura: casos demostrados, un cómputo exhaustivo en ℤ_p hasta p = 151 y una conjetura espectral más fuerte (segunda parte, abajo).
 En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. Encontramos que los casos extremos para p chico son ciclotómicos,
 probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
-En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio.
+En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio. También extendimos C hasta p = 181.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -131,8 +131,8 @@ El Corolario E1 da ρ ≥ d/(1 − d), y S pide hasta 1.64 veces eso (en d ≈ 0
 | Observación Y: los extremales para p chico son ciclotómicos | [CERTIFICADO] las igualdades |
 | Lema Y (Weil): si D no tiene sumas y es unión de coclases de H ≤ ℤ_p^*, entonces \|H\| < √p (1 − d)/d | [DEMOSTRADO] |
 | La ventana no ayuda: E1 más el hecho de ventana sube el umbral solo de 0.1698 a ≈ 0.176 | [NUMÉRICO], descartado |
-| Conjetura C en ℤ_p para todo p ≤ 179 | [CERTIFICADO]; hasta 167 con dos versiones del programa |
-| Conjetura S para p > 179 y 0.1698 < d < 0.313 | sigue abierta |
+| Conjetura C en ℤ_p para todo p ≤ 181 | [CERTIFICADO]; hasta 173 con dos versiones del programa (181 y el cruce de 173 son de la cuarta parte) |
+| Conjetura S para p > 181 y 0.1698 < d < 0.313 | sigue abierta |
 
 **Lema P [DEMOSTRADO].** En cualquier dilatado, D ∩ [1, (p − 1)/2] es un conjunto de enteros sin sumas, así que su i-ésimo elemento es ≥ 2i − 1.
 Como el coseno decrece, Σ_{s∈D} cos(2πs/p) es a lo sumo lo que da {±1, ±3, …, ±(k − 1)}, que vale sin(2πk/p)/sin(2π/p).
@@ -186,14 +186,14 @@ Con la identidad cúbica, si D no tiene sumas entonces |H| < √p (1 − d)/d. P
 la estructura multiplicativa en un conjunto sin sumas denso solo puede venir de subgrupos de orden O(√p). Es una cota de sanidad; los récords desaparecen mucho antes.
 
 **Cómputo exhaustivo extendido [CERTIFICADO].** La Conjetura C vale en ℤ_p para todo primo p ≤ 179.
-Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pasa floor(0.08p²)/p². Para p = 173 y 179 lo prueba `bb3` (41 y 69 millones de nodos); la corrida de `bb2` para 173 no había terminado al escribir esto (`results/zp_threshold_157_plus.txt`).
+Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pasa floor(0.08p²)/p². Para p = 173 y 179 lo prueba `bb3` (41 y 69 millones de nodos); la corrida de `bb2` para 173 terminó en la cuarta parte (86 millones), y `bb3` probó también p = 181 (85 millones) (`results/zp_threshold_157_plus.txt`).
 
 **Dónde queda S.** Hay tres regímenes:
 - Para p chico, los extremales son multiplicativos, y todas las fallas del armónico único en ℤ_p son ciclotómicas.
 - Para p intermedio, los peores son conjuntos completos, y para 43 ≤ p ≤ 113 todos los maximales cumplen S con holgura en ρ de al menos 0.031.
 - Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan, como heurística, a conjuntos aditivos (tipo Bohr). La cuarta parte identifica los de rango uno: pares de intervalos ±(α, 2α), no el tercio medio.
 
-Demostrar S, o C, para p > 179 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
+Demostrar S, o C, para p > 181 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
 Ese teorema tiene que usar la aritmética de ℤ_p, porque las mismas desigualdades fallan en ℤ₂⁴ (Clebsch).
 **Si alguien sigue:** (a) probar que un conjunto completo sin sumas en ℤ_p tiene ρ ≥ ρ_req(d), usando D + D = ℤ_p ∖ D;
 (b) separar en un argumento "multiplicativo o aditivo" (Weil para lo primero, rectificación de Lev para lo segundo);
@@ -215,6 +215,7 @@ Acá preguntamos por qué, y cómo son esos conjuntos cuando p es grande.
 | En ℤ_p, ±[u, 2u − 1] con u ≈ p/√60 tiene min_χ T > 1/18 para todo primo 100 < p ≤ 2000 | [CERTIFICADO] primo por primo |
 | El máximo de min_χ T en ℤ_p **no** tiende a 1/18 | respondido para los primos probados; el límite ≥ 0.0587 es [CONJETURA] |
 | Conjetura K: en el círculo, ningún D sin sumas pasa 5/6 − √15/5 | [CONJETURA] |
+| Conjetura C en ℤ_p para todo p ≤ 181 (con las dos versiones del programa hasta 173) | [CERTIFICADO] |
 
 **Lema Q en una línea [DEMOSTRADO].** Con M ≥ λ_max y L = −λ_min, cada término de Σ_{r≠0} λ(r)²(M − λ(r))(λ(r) + L) es ≥ 0.
 Desarrollando con Parseval, la identidad cúbica y a = Σ_{r≠0} λ⁴ sale a ≤ MLd(1 − d) − (M − L)d³, que es el Lema Q.

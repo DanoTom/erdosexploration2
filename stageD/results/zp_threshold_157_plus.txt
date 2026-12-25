@@ -6,7 +6,9 @@ group 163 n=163 nodes 17937877 complete nothing above 2125/26569 = 0.079980
 group 167 n=167 nodes 24656891 complete nothing above 2231/27889 = 0.079996
 group 173 n=173 nodes 41077091 complete nothing above 2394/29929 = 0.079989
 group 179 n=179 nodes 69171425 complete nothing above 2563/32041 = 0.079991
+group 181 n=181 nodes 85372945 complete nothing above 2620/32761 = 0.079973
 ## bb2 -u -g 2/25 -s <secs> p  (second version of the program, with different bounds)
 group 157 n=157 nodes 19856149 complete nothing above 1971/24649 = 0.079963
 group 163 n=163 nodes 28249205 complete nothing above 2125/26569 = 0.079980
 group 167 n=167 nodes 49111759 complete nothing above 2231/27889 = 0.079996
+group 173 n=173 nodes 86383225 complete nothing above 2394/29929 = 0.079989

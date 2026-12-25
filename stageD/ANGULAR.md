@@ -88,7 +88,7 @@ We read that statement only through a summary of the paper, not verbatim, so it 
 As α − (5/2)α² decreases for α ≥ 1/5, Lemma M gives T ≤ 0.313 − 2.5·0.313² + 0.34/14000 < 0.0682. ∎
 Deshouillers and Lev (arXiv:0705.4536, Theorem 1) give the same containment for |D| > 0.318p, but only for p sufficiently large, with no explicit bound.
 
-**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151 (extended to p ≤ 179 in the third part).
+**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151 (extended to p ≤ 181 in the third and fourth parts).
 The search (`src/bb.cpp`, `bb2.cpp`, `bb3.cpp`) is a branch and bound in integer arithmetic over symmetric sum-free D with 1 ∈ D.
 That is no loss: every nonempty D has a dilate containing 1, and min_χ T is invariant under dilation.
 For p ≤ 131 it computes the exact maximum of min_χ T; for 137 ≤ p ≤ 151 it proves that no D exceeds 2/25. The values are in `README.md`.
@@ -205,14 +205,14 @@ For d ≥ 0.17 this gives |H| < 4.9√p, so multiplicative structure in a dense 
 The records above have 4 ≤ |H| ≤ 46, against bounds between 8 and 89. Lemma Y is only a sanity bound: the records disappear much sooner than it requires.
 
 **Computation Z, extended [CERTIFICADO].** Conjecture C holds in ℤ_p for every prime p ≤ 179.
-For p = 157, 163 and 167 both `bb3 -u -w` and `bb2 -u` prove that no D exceeds floor(0.08p²)/p²; for p = 173 and 179, `bb3 -u -w` does (41 and 69 million nodes), and the `bb2` run for 173 had not finished when this was written (`results/zp_threshold_157_plus.txt`).
+For p = 157, 163 and 167 both `bb3 -u -w` and `bb2 -u` prove that no D exceeds floor(0.08p²)/p²; for p = 173 and 179, `bb3 -u -w` does (41 and 69 million nodes); the `bb2` run for 173 finished in the fourth part (`results/zp_threshold_157_plus.txt`).
 The number of nodes grows by a factor of about 1.09 per unit of p (6.2 million at p = 151, 24.7 million at p = 167).
 
 **Where this leaves Conjecture S.** The picture has three regimes.
 - For small p the extremal sets are multiplicative, and all failures of the one-harmonic bound in ℤ_p are cyclotomic.
 - For moderate p the worst sets are complete. For 43 ≤ p ≤ 113 every maximal set clears S, with slack ρ − ρ_req at least 0.031 and median 0.28; but S asks for up to 1.64 times the bound of Corollary E1.
 - For large p, the local searches and the decline of the cyclotomic records point, heuristically, to additive (Bohr-type) sets. The fourth part identifies the rank-one ones: complete interval pairs ±(α, 2α), not the middle third.
-A proof of S, or of C, for p > 179 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
+A proof of S, or of C, for p > 181 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
 It would have to see the arithmetic of ℤ_p, because the same inequalities fail in ℤ₂⁴ (Clebsch).
 
 ## Complete sets and the circle (25 Dec 2026, fourth part)
@@ -259,6 +259,9 @@ The margin is at least 0.0005, and at least 0.0029 for p > 1000. At p = 5003, 10
 These sets never beat the exact maxima of Computation Z, and for p = 11, 13, 17, 19, 23 and 43 they are optimal.
 This answers the Question of the second part: max_D min_χ T(χ) is not 1/18 + O(1/p). It is at least 1/18 + 0.0029 for every prime 1000 < p ≤ 2000, and we expect it to stay at least 5/6 − √15/5 − o(1) for all p.
 That last statement is [CONJETURA]: the error estimate for characters r of every size is not written.
+
+**Computation Z, extended again [CERTIFICADO].** `bb3 -u -w` proves p = 181 (85 million nodes), and `bb2 -u` confirms p = 173 (86 million nodes).
+So Conjecture C holds in ℤ_p for every prime p ≤ 181, and for every p ≤ 173 two versions of the program agree (`results/zp_threshold_157_plus.txt`).
 
 **Conjecture K [CONJETURA].** Every symmetric sum-free measurable R ⊂ 𝕋 has min_{m≥1} T_R(m) ≤ 5/6 − √15/5, with equality for R*. The evidence is Computation K.
 
