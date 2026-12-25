@@ -4,7 +4,7 @@
 **Qué salió.** Un lema elemental para una familia natural de grafos, una conjetura limpia de análisis de Fourier que lo completaría, y evidencia exacta a su favor.
 Después atacamos la conjetura: casos demostrados, un cómputo exhaustivo en ℤ_p hasta p = 151 y una conjetura espectral más fuerte (segunda parte, abajo).
 En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. Encontramos que los casos extremos para p chico son ciclotómicos,
-probamos dos lemas parciales y certificamos C hasta p = 173. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
+probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -124,13 +124,13 @@ El Corolario E1 da ρ ≥ d/(1 − d), y S pide hasta 1.64 veces eso (en d ≈ 0
 | Resultado | Estado |
 |---|---|
 | Lema P: los coeficientes positivos de un D sin sumas están acotados, Σ_{s∈D} cos(2πrs/p) ≤ sin(2πk/p)/sin(2π/p) | [DEMOSTRADO], óptimo |
-| Lema Q: si \|D + D\| es chico, vale S (por ejemplo \|D + D\| ≤ 2.91\|D\| en d = 0.2) | [DEMOSTRADO], vacío para d ≥ 0.255 |
+| Lema Q: si \|D + D\| es chico, vale S (por ejemplo \|D + D\| ≤ 2.91\|D\| en d = 0.2) | [DEMOSTRADO], casi vacío para d ≥ 0.255 |
 | Cómputo R: todos los D maximales en ℤ_p para 20 primos hasta 113 (548 683 conjuntos) | [CERTIFICADO] los máximos, [NUMÉRICO] los patrones |
 | Observación Y: los extremales para p chico son ciclotómicos | [CERTIFICADO] las igualdades |
 | Lema Y (Weil): si D no tiene sumas y es unión de coclases de H ≤ ℤ_p^*, entonces \|H\| < √p (1 − d)/d | [DEMOSTRADO] |
 | La ventana no ayuda: E1 más el hecho de ventana sube el umbral solo de 0.1698 a ≈ 0.176 | [NUMÉRICO], descartado |
-| Conjetura C en ℤ_p para todo p ≤ 173 | [CERTIFICADO]; hasta 167 con dos versiones del programa |
-| Conjetura S para p > 173 y 0.1698 < d < 0.313 | sigue abierta |
+| Conjetura C en ℤ_p para todo p ≤ 179 | [CERTIFICADO]; hasta 167 con dos versiones del programa |
+| Conjetura S para p > 179 y 0.1698 < d < 0.313 | sigue abierta |
 
 **Lema P [DEMOSTRADO].** En cualquier dilatado, D ∩ [1, (p − 1)/2] es un conjunto de enteros sin sumas, así que su i-ésimo elemento es ≥ 2i − 1.
 Como el coseno decrece, Σ_{s∈D} cos(2πs/p) es a lo sumo lo que da {±1, ±3, …, ±(k − 1)}, que vale sin(2πk/p)/sin(2π/p).
@@ -138,7 +138,7 @@ Ese conjunto no tiene sumas para todo k par ≤ (p + 1)/3, así que la cota es e
 
 **Lema Q [DEMOSTRADO].** Usa Parseval, la identidad cúbica, el Lema P y la energía aditiva (≥ k⁴/|D + D| por Cauchy–Schwarz).
 Prueba S cuando el doblaje σ = |D + D|/|D| es chico: σ ≤ 4.87, 3.29, 2.91, 2.43, 2.04 en d = 0.17, 0.19, 0.2, 0.22, 0.25 (redondeado hacia abajo, p ≥ 43).
-Por Cauchy–Davenport σ ≥ 2, así que no dice nada para d ≥ 0.255. Y no sirve justo para los conjuntos **completos** (D ∪ (D + D) = ℤ_p), que tienen el σ más grande posible, (1 − d)/d.
+Para d ≥ 0.255 el umbral baja de 2, y Cauchy–Davenport da σ ≥ 2 − 1/k, así que ahí casi no cubre nada. Y no sirve justo para los conjuntos **completos** (D ∪ (D + D) = ℤ_p), que tienen el σ más grande posible, (1 − d)/d.
 
 **Cómputo R [CERTIFICADO / NUMÉRICO].** `src/zpstats.cpp` lista todos los D maximales con 1 ∈ D para p = 13, 29, 41 y los 17 primos entre 43 y 113.
 Alcanza con los maximales porque T crece con D. Resumen en `results/zp_maximal_profile.txt` (`src/profile.py`):
@@ -172,7 +172,7 @@ con índice ≤ 48, decidiendo la ausencia de sumas con números ciclotómicos (
   - p = 5: el pentágono (ahí H = {±1}, el caso trivial).
   - p = 13: los residuos cúbicos.
   - p = 29: dos coclases del subgrupo de orden 4.
-  - p = 41: los residuos cuárticos.
+  - p = 41: una coclase de los residuos cuárticos.
   También lo es el récord 0.0773, los residuos quínticos de ℤ₁₀₁.
 - Para 151 < p ≤ 2000 (índice ≤ 48) los récords ciclotómicos bajan. Lo más alto es min_χ T = 0.0644 y c₀d + c₁λ_min = 0.0720, ambos de los residuos sextos en p = 277 (d = 1/6).
   Con d ≥ 0.17 hay solo hasta p = 281, y después de p = 929 no hay ninguno con d ≥ 0.12.
@@ -183,15 +183,15 @@ con índice ≤ 48, decidiendo la ausencia de sumas con números ciclotómicos (
 Con la identidad cúbica, si D no tiene sumas entonces |H| < √p (1 − d)/d. Para d ≥ 0.17 eso es |H| < 4.9√p:
 la estructura multiplicativa en un conjunto sin sumas denso solo puede venir de subgrupos de orden O(√p). Es una cota de sanidad; los récords desaparecen mucho antes.
 
-**Cómputo exhaustivo extendido [CERTIFICADO].** La Conjetura C vale en ℤ_p para todo primo p ≤ 173.
-Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pasa floor(0.08p²)/p². Para p = 173 lo prueba `bb3` (41 millones de nodos); la corrida de `bb2` no terminó (`results/zp_threshold_157_plus.txt`).
+**Cómputo exhaustivo extendido [CERTIFICADO].** La Conjetura C vale en ℤ_p para todo primo p ≤ 179.
+Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pasa floor(0.08p²)/p². Para p = 173 y 179 lo prueba `bb3` (41 y 69 millones de nodos); la corrida de `bb2` para 173 no había terminado al escribir esto (`results/zp_threshold_157_plus.txt`).
 
 **Dónde queda S.** Hay tres regímenes:
-- Para p chico, los extremales son multiplicativos, y todas las fallas del armónico único son ciclotómicas.
-- Para p intermedio, los peores son conjuntos completos, y todos los maximales cumplen S con holgura en ρ de al menos 0.031.
-- Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan a conjuntos aditivos (tipo Bohr), cerca del tercio medio.
+- Para p chico, los extremales son multiplicativos, y todas las fallas del armónico único en ℤ_p son ciclotómicas.
+- Para p intermedio, los peores son conjuntos completos, y para 43 ≤ p ≤ 113 todos los maximales cumplen S con holgura en ρ de al menos 0.031.
+- Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan, como heurística, a conjuntos aditivos (tipo Bohr), cerca del tercio medio.
 
-Demostrar S, o C, para p > 173 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
+Demostrar S, o C, para p > 179 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
 Ese teorema tiene que usar la aritmética de ℤ_p, porque las mismas desigualdades fallan en ℤ₂⁴ (Clebsch).
 **Si alguien sigue:** (a) probar que un conjunto completo sin sumas en ℤ_p tiene ρ ≥ ρ_req(d), usando D + D = ℤ_p ∖ D;
 (b) separar en un argumento "multiplicativo o aditivo" (Weil para lo primero, rectificación de Lev para lo segundo);

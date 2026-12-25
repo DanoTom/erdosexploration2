@@ -88,7 +88,7 @@ We read that statement only through a summary of the paper, not verbatim, so it 
 As α − (5/2)α² decreases for α ≥ 1/5, Lemma M gives T ≤ 0.313 − 2.5·0.313² + 0.34/14000 < 0.0682. ∎
 Deshouillers and Lev (arXiv:0705.4536, Theorem 1) give the same containment for |D| > 0.318p, but only for p sufficiently large, with no explicit bound.
 
-**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151 (extended to p ≤ 173 in the third part).
+**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151 (extended to p ≤ 179 in the third part).
 The search (`src/bb.cpp`, `bb2.cpp`, `bb3.cpp`) is a branch and bound in integer arithmetic over symmetric sum-free D with 1 ∈ D.
 That is no loss: every nonempty D has a dilate containing 1, and min_χ T is invariant under dilation.
 For p ≤ 131 it computes the exact maximum of min_χ T; for 137 ≤ p ≤ 151 it proves that no D exceeds 2/25. The values are in `README.md`.
@@ -123,7 +123,7 @@ Heuristically, the limit object for large p lives on tori, where there is no 5-t
 ## Attacking Conjecture S (25 Dec 2026, third part)
 
 Notation in ℤ_p as above: d = |D|/p, λ(r) = (1/p) Σ_{s∈D} cos(2πrs/p), L = −min_{r≠0} λ(r) and ρ = L/d.
-Since T(r) ≤ c₀d + c₁λ(r) (Lemma E), Conjecture S holds for D exactly when ρ ≥ ρ_req(d) := (c₀ − 0.08/d)/c₁.
+Conjecture S asks for c₀d + c₁λ_min ≤ 2/25, which implies C through Lemma E. It holds for D exactly when ρ ≥ ρ_req(d) := (c₀ − 0.08/d)/c₁.
 Corollary E1 gives ρ ≥ d/(1 − d). S needs up to 1.64 times that (at d ≈ 0.25), so the whole question is how negative the most negative coefficient must be.
 
 **Lemma P (positive coefficients) [DEMOSTRADO].** Let D ⊂ ℤ_p be symmetric and sum-free with k = |D|. For every r ≠ 0,
@@ -144,7 +144,7 @@ So a ≤ (M + L)P₃ + Ld³, and P₃ + d³ = N₃ ≤ L(d(1 − d) − P₃/M) 
 Putting it into the first, a ≤ MLd(1 − d) − Md³ + Ld³, which is L ≥ F(M); for M = 0 directly a ≤ N₄ ≤ Ld³.
 F is monotone in M with limit d²/(1 − d), the bound of Corollary E1. If F decreases, F(M) ≥ F(M₀). If it increases, F(M₀) ≤ d²/(1 − d) ≤ L. ∎
 Lemma Q proves S when |D + D| ≤ σ*(d)|D|, with σ* = 4.87, 3.29, 2.91, 2.43, 2.14, 2.04 at d = 0.17, 0.19, 0.20, 0.22, 0.24, 0.25 (rounded down; p ≥ 43).
-By Cauchy–Davenport σ ≥ 2 − 1/k, so it says nothing for d ≥ 0.255. It is useless for complete sets, D ∪ (D + D) = ℤ_p, which have the largest possible σ = (1 − d)/d.
+For d ≥ 0.255 we have σ* < 2, while σ ≥ 2 − 1/k by Cauchy–Davenport, so there the condition is almost empty. It is useless for complete sets, D ∪ (D + D) = ℤ_p, which have the largest possible σ = (1 − d)/d.
 
 **Computation R (all maximal sets for p ≤ 113) [CERTIFICADO for the counts and maxima, NUMÉRICO for the patterns].**
 `src/zpstats.cpp` lists every maximal symmetric sum-free D ⊂ ℤ_p with 1 ∈ D for p = 13, 29, 41 and all 17 primes 43 ≤ p ≤ 113: 548,683 sets in total.
@@ -185,7 +185,7 @@ D = ⋃_{c∈C} g^c H is sum-free iff #{u ∈ g^{j−i}H : 1 + u ∈ g^{l−i}H}
   - p = 5: the pentagon, where H = {±1} is the trivial case.
   - p = 13: the cubic residues, up to dilation.
   - p = 29: two cosets of the subgroup of order 4.
-  - p = 41: the quartic residues.
+  - p = 41: a coset of the quartic residues.
   So is the record 0.0773 of Observation O, the quintic residues in ℤ₁₀₁.
 - For 151 < p ≤ 2000 (still with e ≤ 48) the cyclotomic records fall. The largest are min_χ T = 0.0644 and c₀d + c₁λ_min = 0.0720, both from the sextic residues at p = 277 (d = 1/6).
   Sets with d ≥ 0.17 occur only up to p = 281, and beyond p = 929 there are none with d ≥ 0.12.
@@ -203,13 +203,13 @@ Sum-freeness gives 0 = Σ_a Â(a)²Â(−a) = k³ + Σ_{a≠0} Â(a)²Â(−a), 
 For d ≥ 0.17 this gives |H| < 4.9√p, so multiplicative structure in a dense sum-free set can only come from a subgroup of order O(√p).
 The records above have 4 ≤ |H| ≤ 46, against bounds between 8 and 89. Lemma Y is only a sanity bound: the records disappear much sooner than it requires.
 
-**Computation Z, extended [CERTIFICADO].** Conjecture C holds in ℤ_p for every prime p ≤ 173.
-For p = 157, 163 and 167 both `bb3 -u -w` and `bb2 -u` prove that no D exceeds floor(0.08p²)/p²; for p = 173, `bb3 -u -w` does (41 million nodes), and the `bb2` run is not finished (`results/zp_threshold_157_plus.txt`).
+**Computation Z, extended [CERTIFICADO].** Conjecture C holds in ℤ_p for every prime p ≤ 179.
+For p = 157, 163 and 167 both `bb3 -u -w` and `bb2 -u` prove that no D exceeds floor(0.08p²)/p²; for p = 173 and 179, `bb3 -u -w` does (41 and 69 million nodes), and the `bb2` run for 173 had not finished when this was written (`results/zp_threshold_157_plus.txt`).
 The number of nodes grows by a factor of about 1.09 per unit of p (6.2 million at p = 151, 24.7 million at p = 167).
 
 **Where this leaves Conjecture S.** The picture has three regimes.
-- For small p the extremal sets are multiplicative, and all failures of the one-harmonic bound are cyclotomic.
-- For moderate p the worst sets are complete. Every maximal set clears S, with slack ρ − ρ_req at least 0.031 and median 0.28; but S asks for up to 1.64 times the bound of Corollary E1.
-- For large p, the local searches and the decline of the cyclotomic records point to additive (Bohr-type) sets near the middle third.
-A proof of S, or of C, for p > 173 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
+- For small p the extremal sets are multiplicative, and all failures of the one-harmonic bound in ℤ_p are cyclotomic.
+- For moderate p the worst sets are complete. For 43 ≤ p ≤ 113 every maximal set clears S, with slack ρ − ρ_req at least 0.031 and median 0.28; but S asks for up to 1.64 times the bound of Corollary E1.
+- For large p, the local searches and the decline of the cyclotomic records point, heuristically, to additive (Bohr-type) sets near the middle third.
+A proof of S, or of C, for p > 179 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
 It would have to see the arithmetic of ℤ_p, because the same inequalities fail in ℤ₂⁴ (Clebsch).
