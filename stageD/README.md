@@ -3,6 +3,8 @@
 **Qué se buscaba.** Una idea estructural nueva, no lineal, después de que las álgebras de banderas no bajaron la constante general (Etapa C).
 **Qué salió.** Un lema elemental para una familia natural de grafos, una conjetura limpia de análisis de Fourier que lo completaría, y evidencia exacta a su favor.
 Después atacamos la conjetura: casos demostrados, un cómputo exhaustivo en ℤ_p hasta p = 151 y una conjetura espectral más fuerte (segunda parte, abajo).
+En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. Encontramos que los casos extremos para p chico son ciclotómicos,
+probamos dos lemas parciales y certificamos C hasta p = 173. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -112,6 +114,88 @@ donde no hay torsión de orden 5 y por lo tanto no hay pentágono. Eso explicar�
 Deshouillers y Lev escriben que achicar bastante el hueco entre 0.2 y 0.318 "seems to be a rather non-trivial and exciting problem". Pero C pide mucho menos que estructura:
 solo que algún dilatado deje a D lejos del 0 en promedio. Dos caminos: (1) probar S con una cota inferior para ρ que use Cauchy–Davenport;
 (2) mostrar que para p grande alcanza con sumas finitas de armónicos y estudiar el problema límite en toros.
+La tercera parte, abajo, siguió el camino (1).
+
+## Tercera parte: ir por la Conjetura S (25 dic 2026)
+
+Notación: ρ = −λ_min/d. La Conjetura S vale para D exactamente cuando ρ ≥ ρ_req(d) = (c₀ − 0.08/d)/c₁.
+El Corolario E1 da ρ ≥ d/(1 − d), y S pide hasta 1.64 veces eso (en d ≈ 0.25). Todo se reduce a cuán negativo tiene que ser el coeficiente de Fourier más negativo.
+
+| Resultado | Estado |
+|---|---|
+| Lema P: los coeficientes positivos de un D sin sumas están acotados, Σ_{s∈D} cos(2πrs/p) ≤ sin(2πk/p)/sin(2π/p) | [DEMOSTRADO], óptimo |
+| Lema Q: si \|D + D\| es chico, vale S (por ejemplo \|D + D\| ≤ 2.91\|D\| en d = 0.2) | [DEMOSTRADO], vacío para d ≥ 0.255 |
+| Cómputo R: todos los D maximales en ℤ_p para 20 primos hasta 113 (548 683 conjuntos) | [CERTIFICADO] los máximos, [NUMÉRICO] los patrones |
+| Observación Y: los extremales para p chico son ciclotómicos | [CERTIFICADO] las igualdades |
+| Lema Y (Weil): si D no tiene sumas y es unión de coclases de H ≤ ℤ_p^*, entonces \|H\| < √p (1 − d)/d | [DEMOSTRADO] |
+| La ventana no ayuda: E1 más el hecho de ventana sube el umbral solo de 0.1698 a ≈ 0.176 | [NUMÉRICO], descartado |
+| Conjetura C en ℤ_p para todo p ≤ 173 | [CERTIFICADO]; hasta 167 con dos versiones del programa |
+| Conjetura S para p > 173 y 0.1698 < d < 0.313 | sigue abierta |
+
+**Lema P [DEMOSTRADO].** En cualquier dilatado, D ∩ [1, (p − 1)/2] es un conjunto de enteros sin sumas, así que su i-ésimo elemento es ≥ 2i − 1.
+Como el coseno decrece, Σ_{s∈D} cos(2πs/p) es a lo sumo lo que da {±1, ±3, …, ±(k − 1)}, que vale sin(2πk/p)/sin(2π/p).
+Ese conjunto no tiene sumas para todo k par ≤ (p + 1)/3, así que la cota es exacta. En d = 0.2 da λ < 0.76d.
+
+**Lema Q [DEMOSTRADO].** Usa Parseval, la identidad cúbica, el Lema P y la energía aditiva (≥ k⁴/|D + D| por Cauchy–Schwarz).
+Prueba S cuando el doblaje σ = |D + D|/|D| es chico: σ ≤ 4.87, 3.29, 2.91, 2.43, 2.04 en d = 0.17, 0.19, 0.2, 0.22, 0.25 (redondeado hacia abajo, p ≥ 43).
+Por Cauchy–Davenport σ ≥ 2, así que no dice nada para d ≥ 0.255. Y no sirve justo para los conjuntos **completos** (D ∪ (D + D) = ℤ_p), que tienen el σ más grande posible, (1 − d)/d.
+
+**Cómputo R [CERTIFICADO / NUMÉRICO].** `src/zpstats.cpp` lista todos los D maximales con 1 ∈ D para p = 13, 29, 41 y los 17 primos entre 43 y 113.
+Alcanza con los maximales porque T crece con D. Resumen en `results/zp_maximal_profile.txt` (`src/profile.py`):
+- El máximo de min_χ T coincide con el cómputo exhaustivo en los 20 primos: tercer control independiente.
+- En cada uno de esos primos, tanto min_χ T como c₀d + c₁λ_min alcanzan su máximo en un conjunto **completo**.
+  Entre los maximales no completos, min_χ T ≤ 0.0613, y c₀d + c₁λ_min ≤ 0.0710 si d ≥ 0.17.
+- Ningún conjunto viola los Lemas P y Q.
+- El ρ real está muy por encima de lo demostrable: ρ ≥ 1.96d siempre, y ρ ≥ 2.28d sin los residuos quínticos de ℤ₁₀₁. Es al menos 1.57 veces la cota de E1.
+  La holgura ρ − ρ_req tiene mediana 0.28. La mínima es 0.031 (residuos quínticos, d = 0.198), y la siguiente 0.041 (p = 59).
+
+| d | 0.17–0.19 | 0.19–0.21 | 0.21–0.23 | 0.23–0.25 | 0.25–0.27 | 0.27–0.29 | 0.29–0.31 | 0.31–0.34 |
+|---|---|---|---|---|---|---|---|---|
+| ρ mínimo encontrado (59 ≤ p ≤ 113) | 0.432 | 0.388 | 0.501 | 0.550 | 0.638 | 0.681 | 0.773 | 0.817 |
+| ρ_req en los bordes | 0.205–0.318 | 0.318–0.409 | 0.409–0.485 | 0.485–0.548 | 0.548–0.602 | 0.602–0.648 | 0.648–0.689 | 0.689–0.741 |
+| d/(1 − d), lo que da E1 | 0.205 | 0.235 | 0.266 | 0.299 | 0.333 | 0.370 | 0.408 | 0.449 |
+
+**Qué hay en la literatura.** Leímos las secciones 2 y 3 de Deshouillers y Lev (arXiv:0705.4536) en su versión HTML.
+Su coeficiente grande sale de las mismas dos identidades (Parseval y la cúbica): el "standard argument" da max |Â(z)| > α²p/(1 − α), lo mismo que E1.
+Su Lema 1 agrega un efecto de discretitud (un espectro plano necesitaría un número no entero de coeficientes iguales), que en α = 0.318 sube la cota de 0.148p a 0.152p.
+Después la rectificación de Lev convierte el coeficiente en un semicírculo con muchos elementos. Para 0.17 < d < 0.313 no conocemos nada más fuerte.
+Así que S, en ese rango, es un enunciado nuevo de concentración de Fourier: el coeficiente más negativo tiene que ser entre 1.46 y 1.64 veces la cota cúbica.
+
+**La ventana no ayuda [NUMÉRICO].** Tomar el carácter de E1 y sumar el hecho de ventana es un programa lineal (`src/winlp.py`).
+Sube el umbral de E1 solo hasta ≈ 0.176 (0.1764 en p = 1009). En p = 157 y 307 no agrega ningún tamaño de D, y en 211 y 401 agrega uno.
+
+**Observación Y: los extremales para p chico son ciclotómicos [CERTIFICADO las igualdades].** Sea H un subgrupo de ℤ_p^* con |H| ≥ 3, y D una unión de coclases de H.
+Entonces T y λ son constantes en las coclases de H, y el mínimo sobre χ se toma sobre pocas clases. `src/cyc2.c` lista todos los D simétricos sin sumas de esa forma
+con índice ≤ 48, decidiendo la ausencia de sumas con números ciclotómicos (`results/zp_cyclotomic.txt`, revisado por fuerza bruta con `src/cyc_recheck.py`).
+- El máximo exacto de min_χ T en ℤ_p lo alcanza un conjunto ciclotómico en p = 13, 29, 41, 71, 73, 97, 101 y 113, con |H| = 4, 4, 10, 14, 4, 4, 20 y 8.
+- Los cuatro primos donde un armónico no alcanza son todos ciclotómicos:
+  - p = 5: el pentágono (ahí H = {±1}, el caso trivial).
+  - p = 13: los residuos cúbicos.
+  - p = 29: dos coclases del subgrupo de orden 4.
+  - p = 41: los residuos cuárticos.
+  También lo es el récord 0.0773, los residuos quínticos de ℤ₁₀₁.
+- Para 151 < p ≤ 2000 (índice ≤ 48) los récords ciclotómicos bajan. Lo más alto es min_χ T = 0.0644 y c₀d + c₁λ_min = 0.0720, ambos de los residuos sextos en p = 277 (d = 1/6).
+  Con d ≥ 0.17 hay solo hasta p = 281, y después de p = 929 no hay ninguno con d ≥ 0.12.
+- Esto corrige dos notas de la segunda parte. La búsqueda local no había pasado de 0.0701 en seis primos entre 211 y 1009, pero los residuos sextos dan 0.0720 en p = 277.
+  Y en la Pregunta, 1/18 + c/p llega a c = 2.44 (p = 277) y 2.65 (p = 313), no solo 1.06–1.47. Los dos tienen d = 1/6, donde E1 ya alcanza.
+
+**Lema Y (Weil) [DEMOSTRADO].** Los períodos de Gauss de H tienen módulo < √p, así que los coeficientes de una unión de m coclases son < m√p.
+Con la identidad cúbica, si D no tiene sumas entonces |H| < √p (1 − d)/d. Para d ≥ 0.17 eso es |H| < 4.9√p:
+la estructura multiplicativa en un conjunto sin sumas denso solo puede venir de subgrupos de orden O(√p). Es una cota de sanidad; los récords desaparecen mucho antes.
+
+**Cómputo exhaustivo extendido [CERTIFICADO].** La Conjetura C vale en ℤ_p para todo primo p ≤ 173.
+Para p = 157, 163 y 167, `bb3 -u -w` y `bb2 -u` prueban los dos que ningún D pasa floor(0.08p²)/p². Para p = 173 lo prueba `bb3` (41 millones de nodos); la corrida de `bb2` no terminó (`results/zp_threshold_157_plus.txt`).
+
+**Dónde queda S.** Hay tres regímenes:
+- Para p chico, los extremales son multiplicativos, y todas las fallas del armónico único son ciclotómicas.
+- Para p intermedio, los peores son conjuntos completos, y todos los maximales cumplen S con holgura en ρ de al menos 0.031.
+- Para p grande, las búsquedas locales y la caída de los récords ciclotómicos apuntan a conjuntos aditivos (tipo Bohr), cerca del tercio medio.
+
+Demostrar S, o C, para p > 173 y 0.1698 < d < 0.313 necesita un teorema de concentración de Fourier para conjuntos sin sumas en ℤ_p que no está en lo que leímos.
+Ese teorema tiene que usar la aritmética de ℤ_p, porque las mismas desigualdades fallan en ℤ₂⁴ (Clebsch).
+**Si alguien sigue:** (a) probar que un conjunto completo sin sumas en ℤ_p tiene ρ ≥ ρ_req(d), usando D + D = ℤ_p ∖ D;
+(b) separar en un argumento "multiplicativo o aditivo" (Weil para lo primero, rectificación de Lev para lo segundo);
+(c) seguir certificando primos: el tiempo crece ×1.09 por unidad de p (p = 167: 25 millones de nodos).
 
 ## Cómo repetirlo
 
@@ -137,5 +221,15 @@ g++ -O3 -march=native -o bbk bbk.cpp && ./bbk -u 101
 ```
 ```bash
 g++ -O3 -march=native -o ls2 ls2.cpp && ./ls2 0.3334 50 7 211 | python3 recheck_zp.py
+```
+Tercera parte, también desde `stageD/src`:
+```bash
+g++ -O3 -march=native -o zpstats zpstats.cpp && mkdir -p st && for p in 13 29 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 113; do ./zpstats $p > st/st_$p.txt; done && python3 profile.py st ../results/zp_exact_max.txt
+```
+```bash
+gcc -O2 -o cyc2 cyc2.c -lm && ./cyc2 5 151 48 0.0 && python3 cyc_recheck.py
+```
+```bash
+./bb3 -u -w -g 2/25 -s 3300 167 && g++ -O3 -march=native -o bb2 bb2.cpp && ./bb2 -u -g 2/25 -s 7000 167
 ```
 Las salidas guardadas están en `results/`.

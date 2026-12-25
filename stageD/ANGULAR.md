@@ -88,7 +88,7 @@ We read that statement only through a summary of the paper, not verbatim, so it 
 As α − (5/2)α² decreases for α ≥ 1/5, Lemma M gives T ≤ 0.313 − 2.5·0.313² + 0.34/14000 < 0.0682. ∎
 Deshouillers and Lev (arXiv:0705.4536, Theorem 1) give the same containment for |D| > 0.318p, but only for p sufficiently large, with no explicit bound.
 
-**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151.
+**Computation Z [CERTIFICADO by exhaustive search].** Conjecture C holds in ℤ_p for every prime p ≤ 151 (extended to p ≤ 173 in the third part).
 The search (`src/bb.cpp`, `bb2.cpp`, `bb3.cpp`) is a branch and bound in integer arithmetic over symmetric sum-free D with 1 ∈ D.
 That is no loss: every nonempty D has a dilate containing 1, and min_χ T is invariant under dilation.
 For p ≤ 131 it computes the exact maximum of min_χ T; for 137 ≤ p ≤ 151 it proves that no D exceeds 2/25. The values are in `README.md`.
@@ -101,7 +101,7 @@ Then every symmetric sum-free D ⊂ ℤ_p has a character with c₀d + c₁λ(χ
 For these p, Conjecture C follows from the most negative Fourier coefficient alone (Lemma E).
 The search is `src/bbk.cpp`, the same branch and bound with cosine weights in floating point, rounded to 10⁻⁶; the margin is at least 0.0026.
 It uses the optimal c₁ = 0.4392836; with c₁ = 0.4392 the values move by less than 10⁻⁴.
-A local search (`src/lsk.cpp`) for 211 ≤ p ≤ 1009 found nothing above 0.0701. This suggests a purely spectral target:
+A local search (`src/lsk.cpp`) at six primes 211 ≤ p ≤ 1009 found nothing above 0.0701 (the sextic residues at p = 277 give 0.0720; see Observation Y). This suggests a purely spectral target:
 
 **Conjecture S [CONJETURA].** For every prime p ≥ 43 and every symmetric sum-free D ⊂ ℤ_p, c₀d + c₁λ_min ≤ 2/25.
 
@@ -116,5 +116,100 @@ Corollary E1 is the case d ≤ 0.1698 of S.
 **Question [CONJETURA].** Is max_D min_χ T(χ) = 1/18 + O(1/p) in ℤ_p? The middle third gives 1/18 + O(1/p), so the limit would be 1/18.
 For 43 ≤ p ≤ 131 the exact maxima lie between 0.0605 and 0.0702, with no clear trend yet.
 For 211 ≤ p ≤ 1009 the best sets found by local search have min_χ T = 1/18 + c/p with 1.06 ≤ c ≤ 1.47; these are only lower bounds for the maximum.
+Cyclotomic sets give larger values: c = 2.44 at p = 277 and 2.65 at p = 313 (Observation Y), both with d = 1/6.
 The worst sets have no single shape. At their best dilate, some are one block near p/2 (p = 307 to 701), others are one to four small pairs plus blocks above 0.2p (p = 113 to 211), and at p = 1009 three blocks.
 Heuristically, the limit object for large p lives on tori, where there is no 5-torsion and so no pentagon. That would explain why ℤ_p stays well below 2/25.
+
+## Attacking Conjecture S (25 Dec 2026, third part)
+
+Notation in ℤ_p as above: d = |D|/p, λ(r) = (1/p) Σ_{s∈D} cos(2πrs/p), L = −min_{r≠0} λ(r) and ρ = L/d.
+Since T(r) ≤ c₀d + c₁λ(r) (Lemma E), Conjecture S holds for D exactly when ρ ≥ ρ_req(d) := (c₀ − 0.08/d)/c₁.
+Corollary E1 gives ρ ≥ d/(1 − d). S needs up to 1.64 times that (at d ≈ 0.25), so the whole question is how negative the most negative coefficient must be.
+
+**Lemma P (positive coefficients) [DEMOSTRADO].** Let D ⊂ ℤ_p be symmetric and sum-free with k = |D|. For every r ≠ 0,
+Σ_{s∈D} cos(2πrs/p) ≤ sin(2πk/p)/sin(2π/p).
+Equality holds for D = {±1, ±3, …, ±(k − 1)} and r = 1, which is sum-free for every even k ≤ (p + 1)/3.
+*Proof.* rD is again symmetric and sum-free, so take r = 1. Let A be the set of s ∈ D with 1 ≤ s ≤ (p − 1)/2, so |A| = k/2.
+If i + j = l in ℤ with i, j, l ∈ A, the same holds mod p, which is impossible. So A is a sum-free set of integers, and |A ∩ [1, w]| ≤ ⌈w/2⌉ for every w.
+Hence the i-th smallest element of A is at least 2i − 1. As cos(2πx/p) decreases on [0, p/2] and 2i − 1 ≤ k − 1 < p/2,
+Σ_{s∈D} cos(2πs/p) = 2 Σ_{a∈A} cos(2πa/p) ≤ 2 Σ_{i=1}^{k/2} cos(2π(2i − 1)/p) = sin(2πk/p)/sin(2π/p). ∎
+So λ(r) ≤ M₀ := sin(2πd)/(p sin(2π/p)), which for p ≥ 43 is at most 1.0036 · sin(2πd)/(2π); for example M₀ < 0.76d at d = 0.2.
+
+**Lemma Q (small doubling) [DEMOSTRADO].** Let σ = |D + D|/|D| and a = d³/σ − d⁴. Then L ≥ max(d²/(1 − d), F(M₀)), where F(M) = (a + Md³)/(d³ + Md(1 − d)).
+*Proof.* All sums are over r ≠ 0. Let P_j be the sum of λ^j over the r with λ(r) > 0, and N_j the sum of |λ|^j over the r with λ(r) < 0.
+Parseval gives P₂ + N₂ = d(1 − d), and sum-freeness gives P₃ − N₃ = −d³.
+By Cauchy–Schwarz the additive energy is at least k⁴/|D + D|, that is Σ_{all r} λ⁴ ≥ d³/σ, so P₄ + N₄ ≥ a.
+Let M = max(0, max_{r≠0} λ) ≤ M₀. Then P₄ ≤ MP₃, N₄ ≤ LN₃, P₃ ≤ MP₂ and N₃ ≤ LN₂.
+So a ≤ (M + L)P₃ + Ld³, and P₃ + d³ = N₃ ≤ L(d(1 − d) − P₃/M) when M > 0. The second gives P₃ ≤ M(Ld(1 − d) − d³)/(M + L).
+Putting it into the first, a ≤ MLd(1 − d) − Md³ + Ld³, which is L ≥ F(M); for M = 0 directly a ≤ N₄ ≤ Ld³.
+F is monotone in M with limit d²/(1 − d), the bound of Corollary E1. If F decreases, F(M) ≥ F(M₀). If it increases, F(M₀) ≤ d²/(1 − d) ≤ L. ∎
+Lemma Q proves S when |D + D| ≤ σ*(d)|D|, with σ* = 4.87, 3.29, 2.91, 2.43, 2.14, 2.04 at d = 0.17, 0.19, 0.20, 0.22, 0.24, 0.25 (rounded down; p ≥ 43).
+By Cauchy–Davenport σ ≥ 2 − 1/k, so it says nothing for d ≥ 0.255. It is useless for complete sets, D ∪ (D + D) = ℤ_p, which have the largest possible σ = (1 − d)/d.
+
+**Computation R (all maximal sets for p ≤ 113) [CERTIFICADO for the counts and maxima, NUMÉRICO for the patterns].**
+`src/zpstats.cpp` lists every maximal symmetric sum-free D ⊂ ℤ_p with 1 ∈ D for p = 13, 29, 41 and all 17 primes 43 ≤ p ≤ 113: 548,683 sets in total.
+Maximal sets suffice for Conjecture C, because T(χ) can only grow when D grows. For each set it records |D|, |D + D|, completeness, λ_min, λ_max, min_χ T and the additive energy.
+`src/profile.py` summarizes them in `results/zp_maximal_profile.txt`:
+- The maximum of min_χ T agrees with Computation Z at all 20 primes, a third independent check.
+- At every one of these primes, both min_χ T and c₀d + c₁λ_min are largest on a complete set. Over the maximal sets that are not complete,
+  min_χ T ≤ 0.0613, and c₀d + c₁λ_min ≤ 0.0710 when d ≥ 0.17.
+- No set violates Lemma P or Lemma Q; the smallest slack in Lemma Q is 0.028.
+- The smallest ρ, by density (for 59 ≤ p ≤ 113; full table in the results file):
+
+| d | 0.17–0.19 | 0.19–0.21 | 0.21–0.23 | 0.23–0.25 | 0.25–0.27 | 0.27–0.29 | 0.29–0.31 | 0.31–0.34 |
+|---|---|---|---|---|---|---|---|---|
+| smallest ρ found | 0.432 | 0.388 | 0.501 | 0.550 | 0.638 | 0.681 | 0.773 | 0.817 |
+| ρ_req at the ends of the bin | 0.205–0.318 | 0.318–0.409 | 0.409–0.485 | 0.485–0.548 | 0.548–0.602 | 0.602–0.648 | 0.648–0.689 | 0.689–0.741 |
+| d/(1 − d) (Corollary E1) | 0.205 | 0.235 | 0.266 | 0.299 | 0.333 | 0.370 | 0.408 | 0.449 |
+
+Over all these sets with p ≥ 43 and d ≥ 0.17, ρ ≥ 1.96d, and ρ ≥ 2.28d once the quintic residues in ℤ₁₀₁ are set aside. Also ρ is at least 1.57 times the bound d/(1 − d) of Corollary E1.
+The slack ρ − ρ_req(d) has median 0.28. Its minimum is 0.031, for the quintic residues (d = 0.198, ρ = 0.388); the next is 0.041, at p = 59.
+
+**What the literature gives.** Deshouillers and Lev (arXiv:0705.4536, Sections 2 and 3, read in the HTML version) obtain their large Fourier coefficient from the same two identities,
+Parseval and Σ Â³ = −k³. Their "standard argument" gives max |Â(z)| > α²p/(1 − α).
+Their Lemma 1 adds a discreteness effect. A perfectly flat spectrum would need ((1 − α)/α)³/2 equal coefficients, counting ±z once, and that number is not an integer.
+At α = 0.318 it raises the bound from 0.148p to 0.152p. Lev's lemma on points on arcs then turns the coefficient into a half-circle holding many elements.
+We know no stronger lower bound in the range 0.17 < d < 0.313. So S there is a new statement about Fourier concentration of sum-free sets in ℤ_p:
+the most negative coefficient must be 1.46 to 1.64 times the cubic bound (for 0.2 ≤ d ≤ 0.313).
+
+**A negative result: windows do not help [NUMÉRICO].** Take the character of Corollary E1 and add the window fact |aD ∩ [−w, w]| ≤ 2⌈w/2⌉.
+The largest possible T(a) is then a linear program over the distribution of |as|, s ∈ D (`src/winlp.py`).
+It moves the E1 threshold from d ≤ 0.1698 only to about 0.176 (0.1764 at p = 1009). For p = 157 and p = 307 it adds no admissible size |D| at all, and for p = 211 and p = 401 it adds one.
+
+**Observation Y (the extremal sets for small p are cyclotomic) [CERTIFICADO for the equalities, NUMÉRICO otherwise].**
+Let H be a subgroup of ℤ_p^* with |H| ≥ 3, of index e, and let D be a union of cosets of H. Then T and λ are constant on the cosets of H, so min_χ T is a minimum over only e classes.
+`src/cyc2.c` lists every symmetric sum-free D of this form with e ≤ 48. It decides sum-freeness with cyclotomic numbers:
+D = ⋃_{c∈C} g^c H is sum-free iff #{u ∈ g^{j−i}H : 1 + u ∈ g^{l−i}H} = 0 for all i, j, l ∈ C. Results: `results/zp_cyclotomic.txt`.
+- The exact maximum of min_χ T in ℤ_p is attained by such a set for p = 13, 29, 41, 71, 73, 97, 101 and 113 (|H| = 4, 4, 10, 14, 4, 4, 20, 8).
+- The four primes where one harmonic is not enough are all of this kind:
+  - p = 5: the pentagon, where H = {±1} is the trivial case.
+  - p = 13: the cubic residues, up to dilation.
+  - p = 29: two cosets of the subgroup of order 4.
+  - p = 41: the quartic residues.
+  So is the record 0.0773 of Observation O, the quintic residues in ℤ₁₀₁.
+- For 151 < p ≤ 2000 (still with e ≤ 48) the cyclotomic records fall. The largest are min_χ T = 0.0644 and c₀d + c₁λ_min = 0.0720, both from the sextic residues at p = 277 (d = 1/6).
+  Sets with d ≥ 0.17 occur only up to p = 281, and beyond p = 929 there are none with d ≥ 0.12.
+
+`src/cyc_recheck.py` rechecks the records by brute force. They sharpen two remarks above.
+First, the value 0.0701 found by local search at six primes between 211 and 1009 is not the maximum of c₀d + c₁λ_min in that range: the sextic residues give 0.0720 at p = 277.
+Second, in the Question, min_χ T = 1/18 + c/p reaches c = 2.44 (p = 277) and c = 2.65 (p = 313), against 1.06–1.47 from the local search.
+Both sets have d = 1/6 < 0.1698, where Corollary E1 already applies.
+
+**Lemma Y (Weil) [DEMOSTRADO].** Let D ⊂ ℤ_p be sum-free with k = |D| = dp, and suppose D is a union of m cosets of a subgroup H of ℤ_p^*. Then |H| < √p (1 − d)/d.
+*Proof.* Write Â(a) = Σ_{x∈D} exp(2πiax/p), and let e be the index of H. For a ≠ 0 the Gauss period η = Σ_{x∈H} exp(2πiax/p) equals (1/e) Σ_χ χ̄(a) G(χ).
+The sum runs over the characters χ of ℤ_p^* with χ^e = 1, and G(χ) = Σ_{x≠0} χ(x) exp(2πix/p) is −1 for the trivial χ and has modulus √p otherwise.
+So |η| ≤ (1 + (e − 1)√p)/e < √p, and |Â(a)| < m√p.
+Sum-freeness gives 0 = Σ_a Â(a)²Â(−a) = k³ + Σ_{a≠0} Â(a)²Â(−a), so k³ < m√p Σ_{a≠0} |Â(a)|² = m√p (pk − k²). With k = m|H| this is |H| < √p (p − k)/k. ∎
+For d ≥ 0.17 this gives |H| < 4.9√p, so multiplicative structure in a dense sum-free set can only come from a subgroup of order O(√p).
+The records above have 4 ≤ |H| ≤ 46, against bounds between 8 and 89. Lemma Y is only a sanity bound: the records disappear much sooner than it requires.
+
+**Computation Z, extended [CERTIFICADO].** Conjecture C holds in ℤ_p for every prime p ≤ 173.
+For p = 157, 163 and 167 both `bb3 -u -w` and `bb2 -u` prove that no D exceeds floor(0.08p²)/p²; for p = 173, `bb3 -u -w` does (41 million nodes), and the `bb2` run is not finished (`results/zp_threshold_157_plus.txt`).
+The number of nodes grows by a factor of about 1.09 per unit of p (6.2 million at p = 151, 24.7 million at p = 167).
+
+**Where this leaves Conjecture S.** The picture has three regimes.
+- For small p the extremal sets are multiplicative, and all failures of the one-harmonic bound are cyclotomic.
+- For moderate p the worst sets are complete. Every maximal set clears S, with slack ρ − ρ_req at least 0.031 and median 0.28; but S asks for up to 1.64 times the bound of Corollary E1.
+- For large p, the local searches and the decline of the cyclotomic records point to additive (Bohr-type) sets near the middle third.
+A proof of S, or of C, for p > 173 and 0.1698 < d < 0.313 needs a Fourier-concentration theorem for sum-free sets in ℤ_p that is not in the literature we read.
+It would have to see the arithmetic of ℤ_p, because the same inequalities fail in ℤ₂⁴ (Clebsch).
