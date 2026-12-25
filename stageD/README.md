@@ -7,6 +7,7 @@ En la tercera parte fuimos por esa conjetura espectral (S). No la demostramos. E
 probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una cota de concentración de Fourier que no está en la literatura que leímos.
 En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio. También extendimos C hasta p = 181.
 En la quinta parte fuimos por la Conjetura K del círculo: la demostramos para un par de arcos (y de ahí C en ℤ_p para las progresiones aritméticas), la certificamos para dos y tres pares, y vimos que su extremal no es único.
+En la sexta parte probamos una versión estable: R* es un máximo local estricto (alcanza con conservar casi todo R*, agregue lo que se agregue), y K vale en un entorno de todo par de arcos.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -325,8 +326,39 @@ Falta un teorema de estructura: que todo conjunto sin sumas maximal con 0.1175 <
 Lev (Funct. Approx. 37, 2007) aparece citado como un teorema de estructura para medida mayor que una constante α₀ < 1/3. No lo pudimos leer, así que no usamos nada de él.
 Nada de esto cambia el estado del problema 128.
 
-**Si alguien sigue:** (a) una versión estable del Teorema K1 (si R está cerca de un par de arcos, min T ≤ v*); (b) leer a Lev y ver si su α₀ es explícito;
+**Si alguien sigue:** (a) una versión estable del Teorema K1 (si R está cerca de un par de arcos, min T ≤ v*; hecha en la sexta parte); (b) leer a Lev y ver si su α₀ es explícito;
 (c) la Conjetura C en ℤ_p para uniones de dos progresiones de la misma diferencia, con el Cómputo K2 y el error de Riemann, como en el Corolario K1.
+
+## Sexta parte: una versión estable del Teorema K1 (25 dic 2026)
+
+El Teorema K1 dice que ningún par de arcos sin sumas pasa v*. La pregunta ahora es si eso sobrevive cuando R está solo **cerca** de un par de arcos. Sobrevive, y de forma fuerte.
+
+| Resultado | Estado |
+|---|---|
+| Teorema K1⁺: si R ∩ (0, 1/2) va de c a lo sumo hasta 2c + 0.02, con 1/8 < c ≤ 0.14, entonces min(T(2), T(3)) ≤ v*, con cualquier cantidad de pedazos | [DEMOSTRADO] |
+| R* es un **máximo local estricto**: si R conserva todo R* salvo medida 0.004, min T ≤ v*, agregue lo que agregue | [DEMOSTRADO] |
+| Un par de arcos con min T ≥ v* − η está a distancia ≤ 20η de R* | [DEMOSTRADO] |
+| K vale en un entorno de medida 1.9·10⁻⁴ de **todo** par de arcos sin sumas | [DEMOSTRADO] |
+| Control discretizado de K1⁺: todos los 2²⁰ conjuntos de celdas, en 15 valores de c | [CERTIFICADO] para la discretización |
+
+**La idea.** Cerca de R* = ±(α, 2α) solo hay una restricción que importa: la parte baja L (justo arriba de c) sumada consigo misma no puede caer en la parte alta H (justo arriba de 2c).
+Usando puntos de L muy cerca de c sale algo concreto: **cada pedazo de H tiene que estar pagado por un agujero de L**, corrido en c (H ⊂ c + huecos).
+Mover masa de un agujero de abajo a su lugar de arriba sube T(3) en ≈ 0.32 por unidad, y baja T(2) en ≈ 0.45.
+En el par de arcos óptimo, T(2) y T(3) están en equilibrio. Para subir T(3) hasta v* hay que pagar más en T(2) de lo que se gana, así que el mínimo de los dos no pasa v*.
+La cuenta es una desigualdad lineal en c, que se verifica en los dos extremos del intervalo (márgenes 0.102 y 0.036).
+
+**Por qué alcanza con conservar R*.** R* es completo. Su función de representación r = 1_{R*} ∗ 1_{R*} solo se anula en los bordes de los arcos.
+Un punto agregado x necesita que cada par y, x − y de R* pierda uno de los dos, y eso cuesta r(x)/2. Así, si R pierde a lo sumo 0.004 de R*, todo lo agregado queda pegado a los bordes, y ahí entra el Teorema K1⁺.
+
+**Para los demás pares de arcos.** Si un par de arcos tiene min T cerca de v*, está cerca de R* (con constante 20; numéricamente es 3.1). Para cualquier R cerca en medida de un par de arcos R₀ hay dos casos:
+- min T_{R₀} queda bajo v* con margen, y alcanza;
+- R₀ está cerca de R*, y entonces R conserva casi todo R*.
+
+**Control [CERTIFICADO para la discretización].** `klocal.c` parte las franjas baja y alta en 20 celdas y prueba todos los L, con H máximo. En 15 valores de c el máximo de min(T(2), T(3)) es v* − 4.6·10⁻⁷, en la versión de celdas de R*.
+Fuera de las hipótesis (λ = 0.05, c = 0.11 o 0.12) tampoco pasa v*: el teorema parece valer en un rango mucho mayor.
+
+**Qué falta.** Los entornos de los otros extremales S_q(R*), q ≥ 2, y los conjuntos lejos de todo par de arcos, como los maximales de muchos arcos del Cómputo K. Para esos solo hay evidencia numérica.
+Nada de esto cambia el estado del problema 128.
 
 ## Cómo repetirlo
 
@@ -391,5 +423,12 @@ for id in 0 1 2 3; do ./kpair 3 2e-3 64 960 $id 4 & done; wait
 ```
 ```bash
 g++ -O3 -march=native -o torus_dump torus_dump.cpp && ./torus_dump 121 4 0.040 | grep '^D' > dump_121.txt && python3 krefine.py 121
+```
+Sexta parte, también desde `stageD/src`:
+```bash
+python3 kstab.py
+```
+```bash
+gcc -O2 -o klocal klocal.c -lm && for c in 0.1251 0.127 0.1291 0.132 0.14; do ./klocal $c 0.02 20 64; done
 ```
 Las salidas guardadas están en `results/`.

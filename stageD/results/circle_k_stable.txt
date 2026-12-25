@@ -1,0 +1,34 @@
+# Stable version of Theorem K1 (sixth part, 25 Dec 2026). v* = 5/6 - sqrt(15)/5 = 0.0587367. See ANGULAR.md, section 'A stable version of Theorem K1'.
+
+## python3 kstab.py: ratio condition of Theorem K1+, representation function of R*, constant of Lemma K1-near
+(a) ratio condition: smallest value 0.03640 at c = 0.12910, lambda = 0.0200 (must be > 0)
+    the condition holds for lambda up to 0.02152, uniformly in c
+(b) r(x) against the piecewise formula on [0, 1/2] minus R*: max error 4.4e-06 (grid 1/200000); 8*al - 1 = 0.03280
+(c) 7380 sum-free pairs with 1e-6 < v* - min T <= 0.003: largest mu(R* minus R0)/(v* - min T) = 3.06 at a = 0.13205, b = 0.25670, eta = 2.91e-03 (bound used: 20)
+
+## ./klocal c 0.02 20 64 for c in (1/8, 0.14]: every L (2^20), H as large as allowed; Theorem K1+ says max min(T2,T3) <= v*
+c 0.12510 lambda 0.0200 n 20: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, L = 0xffff0), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12600 lambda 0.0200 n 20: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, L = 0xffff8), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12700 lambda 0.0200 n 20: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, L = 0xffffc), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12800 lambda 0.0200 n 20: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, L = 0xffffe), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12850 lambda 0.0200 n 20: max min(T2,T3) = 0.0584050 (minus v* -3.32e-04, L = 0xffffe), max min_{m<=64} T = 0.0584050 (minus v* -3.32e-04)
+c 0.12900 lambda 0.0200 n 20: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, L = 0xfffff), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12905 lambda 0.0200 n 20: max min(T2,T3) = 0.0586504 (minus v* -8.63e-05, L = 0xfffff), max min_{m<=64} T = 0.0586504 (minus v* -8.63e-05)
+c 0.12910 lambda 0.0200 n 20: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, L = 0xfffff), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12950 lambda 0.0200 n 20: max min(T2,T3) = 0.0584050 (minus v* -3.32e-04, L = 0xfffff), max min_{m<=64} T = 0.0584050 (minus v* -3.32e-04)
+c 0.13000 lambda 0.0200 n 20: max min(T2,T3) = 0.0580000 (minus v* -7.37e-04, L = 0xfffff), max min_{m<=64} T = 0.0580000 (minus v* -7.37e-04)
+c 0.13100 lambda 0.0200 n 20: max min(T2,T3) = 0.0572200 (minus v* -1.52e-03, L = 0xfffff), max min_{m<=64} T = 0.0572200 (minus v* -1.52e-03)
+c 0.13200 lambda 0.0200 n 20: max min(T2,T3) = 0.0564800 (minus v* -2.26e-03, L = 0xfffff), max min_{m<=64} T = 0.0564800 (minus v* -2.26e-03)
+c 0.13400 lambda 0.0200 n 20: max min(T2,T3) = 0.0551200 (minus v* -3.62e-03, L = 0xfffff), max min_{m<=64} T = 0.0551200 (minus v* -3.62e-03)
+c 0.13700 lambda 0.0200 n 20: max min(T2,T3) = 0.0533800 (minus v* -5.36e-03, L = 0xfffff), max min_{m<=64} T = 0.0533800 (minus v* -5.36e-03)
+c 0.14000 lambda 0.0200 n 20: max min(T2,T3) = 0.0520000 (minus v* -6.74e-03, L = 0xfffff), max min_{m<=64} T = 0.0520000 (minus v* -6.74e-03)
+
+## finer cells (n = 24) and probes outside the hypotheses (lambda = 0.05, c = 0.11, 0.12, 0.15)
+c 0.11000 lambda 0.0500 n 20: max min(T2,T3) = 0.0580000 (minus v* -7.37e-04, L = 0xfff00), max min_{m<=64} T = 0.0580000 (minus v* -7.37e-04)
+c 0.12000 lambda 0.0500 n 20: max min(T2,T3) = 0.0580000 (minus v* -7.37e-04, L = 0xffff0), max min_{m<=64} T = 0.0580000 (minus v* -7.37e-04)
+c 0.12510 lambda 0.0200 n 24: max min(T2,T3) = 0.0585974 (minus v* -1.39e-04, L = 0xffffe0), max min_{m<=64} T = 0.0585974 (minus v* -1.39e-04)
+c 0.12700 lambda 0.0200 n 24: max min(T2,T3) = 0.0584050 (minus v* -3.32e-04, L = 0xfffff8), max min_{m<=64} T = 0.0584050 (minus v* -3.32e-04)
+c 0.12910 lambda 0.0200 n 24: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, L = 0xffffff), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12910 lambda 0.0215 n 22: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, L = 0x3fffff), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12910 lambda 0.0500 n 20: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, L = 0xfffff), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.15000 lambda 0.0300 n 20: max min(T2,T3) = 0.0545000 (minus v* -4.24e-03, L = 0xffc00), max min_{m<=64} T = 0.0545000 (minus v* -4.24e-03)

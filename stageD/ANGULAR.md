@@ -362,6 +362,82 @@ Status:
 - [DEMOSTRADO] for every set contained in some S_q(M), since then T(q) ≤ 1/18 by Lemma K0.
 
 **What is missing.** A general proof has to handle sets with many arcs, and by Lemma K0 (c) it cannot rely on a bounded set of characters.
-A natural route is structural. Show that a maximal sum-free set with 0.1175 < μ ≤ 1/3 is, up to some S_q, close to a union of few arcs, and then prove a stability version of Theorem K1.
+A natural route is structural. Show that a maximal sum-free set with 0.1175 < μ ≤ 1/3 is, up to some S_q, close to a union of few arcs, and then prove a stability version of Theorem K1. (The stability version is now in the sixth part.)
 Near μ = 1/3 the containment in some S_q(M) would be enough. Lev ("On sum-free subsets of the torus group", Funct. Approx. 37 (2007)) is cited as describing sum-free subsets of 𝕋 of measure above an absolute constant α₀ < 1/3. We could not read the paper, so we use nothing from it.
 Nothing here changes the status of Problem 128. In ℤ_p the new proved case is the progressions (Corollary K1); the complete sets of intermediate p are still open.
+
+## A stable version of Theorem K1 (25 Dec 2026, sixth part)
+
+Notation as in the fifth part, with α = 1/√60, g_m(t) = 1 − 2‖mt‖ and τ_m(c) = T_{R_c}(m) = 2∫_c^{2c} g_m.
+For a symmetric R put E = R ∩ (0, 1/2), and let c and d be the essential infimum and supremum of E.
+The question is whether Theorem K1 survives when R is only close to a pair of arcs. It does, in two senses, both proved below:
+- near R* we only need R to keep almost all of R*, with no condition on what is added;
+- near every other sum-free pair of arcs we need closeness in measure.
+
+**Theorem K1⁺ [DEMOSTRADO].** Let R ⊂ 𝕋 be symmetric and sum-free, with 1/8 < c ≤ 0.14 and d ≤ 2c + 0.02. Then min(T_R(2), T_R(3)) ≤ v*, with equality only for R = R* up to a null set.
+So inside ±(c, 2c + 0.02), no sum-free set beats the best pair of arcs, however many pieces it has.
+
+*Proof.* If d ≤ 2c, then R ⊂ R_c and Theorem K1 applies. So assume 0 < λ := d − 2c ≤ 0.02.
+
+Step 1 (the real line).
+- E ⊂ (c, d) ⊂ (0, 0.3). If x, y, z ∈ E and x + y = z in ℝ, the same holds in 𝕋, so sum-freeness forbids this for almost all x, y.
+- Such a solution needs z ≥ 2c and x, y ≤ z − c ≤ d − c.
+- Put Lo = (c, d − c) and Hi = (2c, d); they are disjoint because d < 3c. Put L = E ∩ Lo and H = E ∩ Hi.
+- The only constraint left is that x + y ∉ H for almost all x, y ∈ L.
+
+Step 2 (the holes pay for H). Let G = Lo ∖ L. Then H ⊂ c + G up to a null set.
+- For almost every x ∈ L, μ(H ∩ (x + L)) = 0. Since c is the essential infimum of E and E ∩ (c, c + λ) ⊂ L, such x exist arbitrarily close to c.
+- For such an x, x + Lo ⊃ (x + c, d), so μ(H ∖ (x + G)) ≤ x − c.
+- As x → c, μ((x + G) Δ (c + G)) → 0.
+
+Step 3 (comparison with R_c).
+- E ∩ (c, 2c) ⊂ (c, 2c) ∖ G, and g_m ≥ 0. So T_R(m) ≤ τ_m(c) − 2∫_G g_m + 2∫_H g_m ≤ τ_m(c) + 2∫_{H′} δ_m, where H′ = H − c ⊂ G and δ_m(t) = g_m(t + c) − g_m(t).
+- On Lo ⊂ (1/8, 0.16) we have g₂(t) = 1 − 4t and g₃(t) = 1 − 6t. On Hi ⊂ (1/4, 0.3) we have g₂ = 4t − 1 and g₃ = 6t − 1.
+- So δ₂(t) = 8t + 4c − 2 ≤ −m₂ and δ₃(t) = 12t + 6c − 2 ≤ M₃, with m₂ = 2 − 12c − 8λ > 0 and M₃ = 18c − 2 + 12λ > 0.
+- With η = μ(H′): T₂ ≤ τ₂(c) − 2m₂η and T₃ ≤ τ₃(c) + 2M₃η.
+
+Step 4 (two cases). Put σ = α + c. By the formulas of Proposition K, valid for 1/8 ≤ c ≤ 1/6, τ₂(c) − v* = (α − c)(6 − 20σ) and v* − τ₃(c) = (α − c)(30σ − 6).
+- If c ≥ α, then T₂ ≤ τ₂(c) ≤ v*, because τ₂ decreases on [1/8, 0.15]. Equality needs c = α, η = 0 and E ⊇ (c, 2c) almost everywhere, that is R = R*.
+- If c < α, then τ₃(c) < v*. If moreover T₃ ≥ v*, then 2M₃η ≥ v* − τ₃(c) > 0, and T₂ ≤ τ₂(c) − (m₂/M₃)(v* − τ₃(c)) = v* + (α − c)[(6 − 20σ) − (m₂/M₃)(30σ − 6)].
+- The bracket is negative when m₂(30σ − 6) − M₃(6 − 20σ) > 0. This expression is linear in c (the c² terms cancel) and decreases in λ. At λ = 0.02 it is 0.102 at c = 1/8 and 0.036 at c = α. So min(T₂, T₃) < v* when c < α. ∎
+
+The condition still holds up to λ ≈ 0.0215 (`src/kstab.py`). The numerical check below suggests the theorem is true on a much larger range.
+
+**Corollary K1-local (R* is a strict local maximum) [DEMOSTRADO].** Let R be symmetric and sum-free with μ(R* ∖ R) ≤ 0.004. Then min(T_R(2), T_R(3)) ≤ v*, with equality only for R = R*. Nothing is assumed about R ∖ R*.
+
+*Proof.* Let A = R* ∖ R, with μ(A) = 2a₁ ≤ 0.004, and let r = 1_{R*} ∗ 1_{R*}.
+- For almost every x ∈ R ∖ R*, almost every y with y, x − y ∈ R* has y ∈ A or x − y ∈ A, since otherwise y, x − y and x are all in R.
+- The set of such y has measure r(x) and is symmetric under y ↦ x − y. So r(x) ≤ 2μ(A) = 4a₁ for almost every x ∈ R ∖ R*.
+- On [0, 1/2] ∖ (α, 2α), r(x) = 2(α − x) on [0, α], r(x) = x − 2α on [2α, 3α], and r(x) ≥ 8α − 1 ≈ 0.0328 on [3α, 1/2] (checked against a numerical convolution in `src/kstab.py`).
+- Hence E ⊂ (α − 2a₁, 2α + 4a₁) up to a null set. Also c ≤ α + a₁, since otherwise (α, c) ⊂ A.
+- So 1/8 < α − 0.004 ≤ c ≤ α + 0.002 < 0.14 and d − 2c ≤ 8a₁ ≤ 0.016, and Theorem K1⁺ applies. ∎
+
+This is where completeness of R* enters: r vanishes only at the endpoints of the arcs, so whatever is added has to sit next to them.
+
+**Lemma K1-near (near-extremal pairs are near R*) [DEMOSTRADO].** Let ±(a, b) be sum-free with min_m T ≥ v* − η, where η ≤ 0.003. Then:
+- α − 0.62η ≤ a ≤ α + 2.4η;
+- 0 ≤ 2a − b ≤ 7.2η;
+- μ(R* ∖ ±(a, b)) ≤ 20η.
+
+*Proof.* The cases of Theorem K1 other than ±(a, b) ⊂ R_a with 1/8 ≤ a < 0.15 give min T ≤ max(1/18, 5/96) < v* − 0.003. So we are in that case.
+- On [1/8, α], τ₃ is convex, so it lies below its chord: v* − τ₃(a) ≥ 1.623(α − a). On [α, 0.15], τ₂ also lies below its chord: v* − τ₂(a) ≥ 0.418(a − α). This bounds a.
+- For b, T₃ = τ₃(a) − 2∫_b^{2a} g₃ ≥ v* − η, with τ₃(a) ≤ v* + 5.23η. So 2∫_b^{2a} (6t − 1) dt ≤ 6.23η.
+- Since 12a − 1 ≥ 0.5269, this forces 2a − b < 0.03, and then 2a − b ≤ 7.13η.
+- Finally μ(R* ∖ ±(a, b)) ≤ 2[(a − α)⁺ + (2α − b)⁺] ≤ 19.2η. ∎
+
+The grid in `src/kstab.py` covers 7380 sum-free pairs with 10⁻⁶ < v* − min T ≤ 0.003. On it the ratio μ(R* ∖ R₀)/(v* − min T) is at most 3.1, so the constant 20 is far from sharp.
+
+**Corollary K1-neighbourhood [DEMOSTRADO].** Let R be symmetric and sum-free, and let μ(R Δ R₀) ≤ 1.9·10⁻⁴ for some sum-free pair of arcs R₀. Then min_m T_R(m) ≤ v*.
+
+*Proof.* |T_R(m) − T_{R₀}(m)| ≤ μ(R Δ R₀) =: η₁ for every m.
+- If min T_{R₀} ≤ v* − η₁, we are done.
+- Otherwise Lemma K1-near gives μ(R* ∖ R₀) ≤ 20η₁. Then μ(R* ∖ R) ≤ 21η₁ ≤ 0.004, and Corollary K1-local applies. ∎
+
+**Computation K4 (discretized exhaustive check of Theorem K1⁺) [CERTIFICADO for the discretization].** `src/klocal.c` takes c and λ, and cuts Lo = (c, c + λ) and Hi = (2c, 2c + λ) into n cells.
+- For every union L of Lo cells it takes H to be every Hi cell not met by L + L (the best choice, since g_m ≥ 0) and the middle (c + λ, 2c) in full.
+- The resulting set is sum-free. The program computes T(2), T(3) and min_{m≤64} T exactly.
+- With λ = 0.02, n = 20 (all 2^20 sets L) and 15 values of c in (1/8, 0.14], the largest min(T₂, T₃) is v* − 4.6·10⁻⁷, at the cell version of R*. The same holds with all m ≤ 64.
+- Outside the hypotheses of the theorem (λ = 0.05 with c = 0.11, 0.12, 0.129; c = 0.15 with λ = 0.03), the maximum still stays below v* (`results/circle_k_stable.txt`).
+
+**What is still open.** Neighbourhoods of the other extremal sets S_q(R*), q ≥ 2, are not covered. Nor are sum-free sets far from every pair of arcs, such as the many-arc maximal sets of Computation K; for those we only have numerical evidence.
+For S_q(R*), the localization step would need the representation function of S_q(R*). It vanishes at more points, and the extra pieces can then sit in more places.
