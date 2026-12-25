@@ -8,6 +8,7 @@ probamos dos lemas parciales y certificamos C hasta p = 179. Lo que falta es una
 En la cuarta parte vimos que el Lema Q es todo lo que dan los momentos, y que en el límite de p grande los extremales son pares de intervalos ±(α, 2α), no el tercio medio. También extendimos C hasta p = 181.
 En la quinta parte fuimos por la Conjetura K del círculo: la demostramos para un par de arcos (y de ahí C en ℤ_p para las progresiones aritméticas), la certificamos para dos y tres pares, y vimos que su extremal no es único.
 En la sexta parte probamos una versión estable: R* es un máximo local estricto (alcanza con conservar casi todo R*, agregue lo que se agregue), y K vale en un entorno de todo par de arcos.
+En la séptima parte extendimos eso a todos los extremales S_q(R*): K vale en un entorno de toda la familia S_q(par de arcos), y ahora se deduce de un enunciado puramente estructural.
 **No hay ninguna cota nueva para el problema general.**
 
 ## La idea
@@ -357,8 +358,42 @@ Un punto agregado x necesita que cada par y, x − y de R* pierda uno de los dos
 **Control [CERTIFICADO para la discretización].** `klocal.c` parte las franjas baja y alta en 20 celdas y prueba todos los L, con H máximo. En 15 valores de c el máximo de min(T(2), T(3)) es v* − 4.6·10⁻⁷, en la versión de celdas de R*.
 Fuera de las hipótesis (λ = 0.05, c = 0.11 o 0.12) tampoco pasa v*: el teorema parece valer en un rango mucho mayor.
 
-**Qué falta.** Los entornos de los otros extremales S_q(R*), q ≥ 2, y los conjuntos lejos de todo par de arcos, como los maximales de muchos arcos del Cómputo K. Para esos solo hay evidencia numérica.
+**Qué falta.** Los entornos de los otros extremales S_q(R*), q ≥ 2 (hechos en la séptima parte), y los conjuntos lejos de todo par de arcos, como los maximales de muchos arcos del Cómputo K. Para esos solo hay evidencia numérica.
 Nada de esto cambia el estado del problema 128.
+
+## Séptima parte: los entornos de S_q(R*) (25 dic 2026)
+
+Por el Lema K0 (c), S₂(R*), S₃(R*), … también son extremales. La sexta parte no los cubría; ahora están todos, con una sola idea: **empujar R por x ↦ qx**.
+
+| Resultado | Estado |
+|---|---|
+| Lema P: la imagen h_q de un R sin sumas cumple T_R(qm) = T_{h_q}(m) y la propiedad P1; además r_{S_q(S)}(x) = r_S(qx) | [DEMOSTRADO] |
+| Teorema K1⁺ fraccionario: vale para funciones con valores en [0, 1] que cumplen P1, no solo para conjuntos | [DEMOSTRADO] |
+| Cada S_q(R*) es un máximo local estricto: si R conserva todo S_q(R*) salvo 0.004, min(T(2q), T(3q)) ≤ v* | [DEMOSTRADO] |
+| K vale a distancia ≤ 1.9·10⁻⁴ (en medida) de **toda** la familia 𝓕 = {S_q(R₀) : R₀ par de arcos sin sumas} | [DEMOSTRADO] |
+| La versión fraccionaria discretizada, con 3 y 5 niveles, no pasa v* | [CERTIFICADO] para la discretización |
+| Una búsqueda por recocido cerca de S_q(R*) (q = 1, 2, 3) no pasa v*; un solo carácter sí lo pasa | [NUMÉRICO] |
+
+**La idea.** Para R simétrico, su imagen por x ↦ qx es la función h_q(u) = (fracción de las q preimágenes de u que caen en R), con valores 0, 1/q, …, 1. Tiene tres propiedades:
+- T_R(qm) = ∫ h_q g_m, así que los caracteres que importan cerca de S_q(R*), T(2q) y T(3q), son T(2) y T(3) de h_q.
+- Cerca de S_q(R*), la imagen h_q está cerca de 1_{R*}.
+- R sin sumas da una desigualdad de traslación: si h_q(x) > 0, entonces h_q(t) + h_q(x + t) ≤ 1 (la llamamos P1).
+
+La prueba del Teorema K1⁺ solo usaba esa desigualdad para x cerca de c: "cada pedazo de arriba está pagado por un hueco de abajo". Por eso sigue valiendo, palabra por palabra, para funciones.
+La localización también pasa, porque la función de representación de S_q(R*) es la de R* compuesta con x ↦ qx. Lo agregado tiene que quedar pegado a los bordes de S_q(R*).
+
+**Una advertencia.** P1 sola no alcanza en todo el círculo: h ≡ 1/2 cumple P1 y tiene T = 1/4 en todos los caracteres. Es una herramienta local. Esa h no es la imagen de ningún conjunto sin sumas, porque tendría medida 1/2 > 1/3.
+
+**La consecuencia.** K vale en un entorno de toda la familia 𝓕, que contiene a todos los extremales conocidos. Por lo tanto **la Conjetura K se deduce de un enunciado de estructura**: todo R sin sumas con min T ≥ v* está a distancia 1.9·10⁻⁴ de 𝓕. Es coherente con el Cómputo K3, donde todos los casi-extremales convergían a R*, S₂(R*) o S₃(R*).
+
+**Controles.**
+- `ksq.py` [NUMÉRICO]: la identidad de las funciones de representación, P1 en 7·10⁶ pares sobre 36 conjuntos maximales al azar (sin violaciones), y T_R(qm) = ∫ h_q g_m.
+- `klocal.c` con niveles [CERTIFICADO para la discretización]: h con valores {0, ½, 1} en 15 celdas o {0, ¼, …, 1} en 10. El máximo es la versión de celdas de R*, a v* − 4.6·10⁻⁷.
+- `ksqsearch.c` [NUMÉRICO]: recocido sobre uniones de 6000 celdas, partiendo de S_q(R*), con presupuesto de pérdida 0.004, 0.02 y 0.06. Nunca pasa v*.
+- Control positivo: la misma búsqueda, maximizando un solo carácter, llega a 0.064–0.072 en los seis casos. La búsqueda sí se mueve; lo que el teorema controla es el mínimo de dos.
+- Límite honesto: aun con presupuesto 0.26 la búsqueda no se aleja de R* (no encuentra M, que tiene min(T(2), T(3)) = 1/6). No dice nada sobre conjuntos lejos de 𝓕.
+
+**Qué falta.** El enunciado de estructura: los conjuntos sin sumas lejos de 𝓕, como los maximales de muchos arcos del Cómputo K. Nada de esto cambia el estado del problema 128.
 
 ## Cómo repetirlo
 
@@ -430,5 +465,15 @@ python3 kstab.py
 ```
 ```bash
 gcc -O2 -o klocal klocal.c -lm && for c in 0.1251 0.127 0.1291 0.132 0.14; do ./klocal $c 0.02 20 64; done
+```
+Séptima parte, también desde `stageD/src` (los dos últimos comandos tardan unos 20 segundos cada uno):
+```bash
+python3 ksq.py
+```
+```bash
+gcc -O2 -o klocal klocal.c -lm && for c in 0.1251 0.1291 0.134; do ./klocal $c 0.02 15 64 3; ./klocal $c 0.02 10 64 5; done
+```
+```bash
+gcc -O2 -o ksqsearch ksqsearch.c -lm && for q in 1 2 3; do ./ksqsearch $q 3000 0.004 10 $q & ./ksqsearch $q 3000 0.02 10 3 1 & done; wait
 ```
 Las salidas guardadas están en `results/`.

@@ -439,5 +439,81 @@ The grid in `src/kstab.py` covers 7380 sum-free pairs with 10⁻⁶ < v* − min
 - With λ = 0.02, n = 20 (all 2^20 sets L) and 15 values of c in (1/8, 0.14], the largest min(T₂, T₃) is v* − 4.6·10⁻⁷, at the cell version of R*. The same holds with all m ≤ 64.
 - Outside the hypotheses of the theorem (λ = 0.05 with c = 0.11, 0.12, 0.129; c = 0.15 with λ = 0.03), the maximum still stays below v* (`results/circle_k_stable.txt`).
 
-**What is still open.** Neighbourhoods of the other extremal sets S_q(R*), q ≥ 2, are not covered. Nor are sum-free sets far from every pair of arcs, such as the many-arc maximal sets of Computation K; for those we only have numerical evidence.
+**What is still open.** Neighbourhoods of the other extremal sets S_q(R*), q ≥ 2, are not covered (they are in the seventh part). Nor are sum-free sets far from every pair of arcs, such as the many-arc maximal sets of Computation K; for those we only have numerical evidence.
 For S_q(R*), the localization step would need the representation function of S_q(R*). It vanishes at more points, and the extra pieces can then sit in more places.
+
+## Stability at every extremal set S_q(R*) (25 Dec 2026, seventh part)
+
+The sixth part left open the neighbourhoods of S_q(R*), q ≥ 2, which are extremal too by Lemma K0 (c). They are covered now, for every q, by one idea: push R forward along x ↦ qx.
+
+For a symmetric R and q ≥ 1, the push-forward is h_q(u) = (1/q)·#{k ∈ {0, …, q−1} : (u + k)/q ∈ R}. It is an even function 𝕋 → [0, 1]. For such a function h put T_h(m) = ∫_𝕋 h g_m, so that T_{1_R} = T_R.
+
+**Lemma P (push-forwards) [DEMOSTRADO].** Let R be symmetric and sum-free, and q ≥ 1.
+- (a) T_R(qm) = T_{h_q}(m) for every m ≥ 1.
+- (b) Property P1: for almost every x with h_q(x) > 0 and almost every t, h_q(t) + h_q(x + t) ≤ 1.
+- (c) For every symmetric S, r_{S_q(S)}(x) = r_S(qx), where r_S = 1_S ∗ 1_S.
+- (d) The push-forward of S_q(S) is 1_S.
+
+*Proof.* (a) The map y ↦ qy is q-to-1 and preserves measure, and g_{qm}(y) = g_m(qy). So ∫_R g_m(qy) dy = ∫ h_q g_m.
+
+(b) Take y ∈ R. For almost every s, the points s and y + s are not both in R.
+- The preimages of t are s_k = (t + k)/q, and the preimages of qy + t are exactly the points y + s_k.
+- Averaging 1_R(s_k) + 1_R(y + s_k) ≤ 1 over k gives h_q(t) + h_q(qy + t) ≤ 1. This holds for almost every y ∈ R, and h_q(x) > 0 means exactly that x = qy for some y ∈ R.
+
+(c) The same change of variables gives r_{S_q(S)}(x) = ∫ 1_S(qy) 1_S(qx − qy) dy = ∫ 1_S(z) 1_S(qx − z) dz.
+
+(d) is immediate. ∎
+
+For h = 1_E, P1 just says that E is sum-free. For functions with intermediate values it is weaker: h ≡ 1/2 satisfies P1 and has T_h(m) = 1/4 for every m. So P1 alone cannot give K on the whole circle; it is a local tool. (That h is not a push-forward, since ∫h = 1/2 exceeds the largest measure of a sum-free set, 1/3.)
+
+**Theorem K1⁺, fractional form [DEMOSTRADO].** Let h : 𝕋 → [0, 1] be even with property P1, and let c and d be the essential infimum and supremum of {h > 0} ∩ (0, 1/2). If 1/8 < c ≤ 0.14 and d ≤ 2c + 0.02, then min(T_h(2), T_h(3)) ≤ v*, with equality only for h = 1_{R*}.
+
+*Proof.* The proof of Theorem K1⁺ goes through with these changes; Lo, Hi, λ, m₂, M₃ and σ are as there.
+- Step 1 is not needed. The case d ≤ 2c is the case η = 0 below.
+- Step 2 becomes h(u) ≤ 1 − h(u − c) for almost every u ∈ Hi.
+  - P1 with t = u − x gives h(u) + h(u − x) ≤ 1 for almost every u, and for almost every x with h(x) > 0.
+  - Such x exist arbitrarily close to c, and h(· − x) → h(· − c) in L¹ as x → c.
+- Step 3. Put φ(t) = h(t + c) for t ∈ Lo, so that 0 ≤ φ ≤ 1 − h on Lo. Since g_m ≥ 0 and Lo ⊂ (c, 2c),
+  T_h(m) = 2∫_c^{2c} h g_m + 2∫_{Hi} h g_m ≤ τ_m(c) − 2∫_{Lo} (1 − h) g_m + 2∫_{Lo} φ(t) g_m(t + c) dt ≤ τ_m(c) + 2∫_{Lo} φ δ_m.
+- Step 4 is unchanged, with η = ∫_{Lo} φ. Equality forces c = α, φ = 0 and h = 1 almost everywhere on (α, 2α), that is h = 1_{R*}. ∎
+
+**Corollary K1-local at S_q(R*) [DEMOSTRADO].** Let q ≥ 1, and let R be symmetric and sum-free with μ(S_q(R*) ∖ R) ≤ 0.004. Then min(T_R(2q), T_R(3q)) ≤ v*, with equality only for R = S_q(R*).
+Nothing is assumed about R ∖ S_q(R*). For q = 1 this is Corollary K1-local.
+
+*Proof.* Put S = S_q(R*), ε = μ(S ∖ R) and h = h_q.
+- Localization, exactly as in Corollary K1-local: for almost every x ∈ R ∖ S, r_S(x) ≤ 2ε.
+- By Lemma P (c), r_{R*}(qx) ≤ 2ε. Since 2ε < 8α − 1, the formula for r_{R*} gives qx ∈ ±[α − ε, α] ∪ ±[2α, 2α + 2ε].
+- If h(u) > 0, some preimage of u lies in R. A preimage inside S maps into R*. So {h > 0} ⊂ ±(α − ε, 2α + 2ε) up to a null set.
+- If h = 0 on (α, c), then every preimage of ±(α, c) is missing from R. These preimages lie in S and have measure 2(c − α), so c ≤ α + ε/2.
+- Hence 1/8 < α − 0.004 ≤ c ≤ α + 0.002 < 0.14 and d − 2c ≤ 4ε ≤ 0.016.
+- By Lemma P (b), h has P1, so the fractional Theorem K1⁺ applies. Lemma P (a) turns T_h(2) and T_h(3) into T_R(2q) and T_R(3q).
+- Equality forces h = 1_{R*}. Then R contains every preimage of R*, so R ⊇ S, and nothing else, so R ⊆ S. ∎
+
+**Corollary K1-neighbourhood for the whole family [DEMOSTRADO].** Let R be symmetric and sum-free, and let μ(R Δ S_q(R₀)) ≤ 1.9·10⁻⁴ for some q ≥ 1 and some sum-free pair of arcs R₀. Then min_m T_R(m) ≤ v*.
+
+*Proof.* Put η₁ = μ(R Δ S_q(R₀)). By Lemma P (a) and (d), T_{S_q(R₀)}(qm) = T_{R₀}(m).
+- If T_{R₀}(m) ≤ v* − η₁ for some m, then T_R(qm) ≤ T_{S_q(R₀)}(qm) + η₁ ≤ v*.
+- Otherwise Lemma K1-near gives μ(R* ∖ R₀) ≤ 20η₁.
+  - Then μ(S_q(R*) ∖ S_q(R₀)) = μ(S_q(R* ∖ R₀)) ≤ 20η₁ and μ(S_q(R*) ∖ R) ≤ 21η₁ ≤ 0.004.
+  - The corollary above applies. ∎
+
+So K holds on a neighbourhood in measure of the whole family 𝓕 = {S_q(R₀) : q ≥ 1, R₀ a sum-free pair of arcs}, which contains every extremal set we know.
+In other words, **Conjecture K now follows from a purely structural statement:** every sum-free R with min_m T_R(m) ≥ v* lies within measure 1.9·10⁻⁴ of 𝓕.
+Computation K3 is consistent with this: every near-extremal set that the continuous refinement found converged to R*, S₂(R*) or S₃(R*).
+
+**Computation K5 (checks).** Outputs in `results/circle_k_sq.txt`.
+- [NUMÉRICO] `src/ksq.py` checks the pieces of Lemma P.
+  - Lemma P (c) for q = 2, 3 on a grid of 120000 points: exact up to rounding.
+  - P1 for the push-forwards (q = 2, 3, 4) of 36 random maximal sum-free cell sets: 7·10⁶ pairs, no violation.
+  - T_R(qm) = ∫ h_q g_m to 10⁻⁹.
+- [CERTIFICADO for the discretization] `src/klocal.c` with a fifth argument checks the fractional Theorem K1⁺.
+  - h takes values in {0, ½, 1} on 15 Lo cells or {0, ¼, …, 1} on 10, and Hi is as large as P1 allows.
+  - Over 7 values of c in (1/8, 0.14], the largest min(T₂, T₃) is v* − 4.6·10⁻⁷, at the cell version of R*.
+  - It also stays below v* outside the hypotheses (λ = 0.05 with c = 0.11 or 0.12).
+- [NUMÉRICO] `src/ksqsearch.c` runs simulated annealing over sum-free unions of 6000 cells.
+  - It starts at the cell version of S_q(R*) and maximizes min(T(2q), T(3q)) subject to μ(S_q(R*) ∖ C) ≤ budget.
+  - For q = 1, 2, 3 and budgets 0.004, 0.02 and 0.06, the best value stays below v*, by 5.6·10⁻⁵ to 1.7·10⁻⁴ (the cost of whole cells). At those sets min_{m≤64} T is the same number.
+- Positive control: the same search for one character alone, with budget 0.02, reaches 0.064–0.072 > v* in all six cases (q = 1, 2, 3; T(2q) or T(3q)). So the search does move; what the theorem controls is the minimum of two characters.
+- Limitation: even with budget 0.26, enough to remove R* entirely, the search stays near R*. It does not find M = (1/3, 2/3), whose min(T(2), T(3)) is 1/6. So these runs say nothing about sets far from 𝓕.
+
+**What is still open.** The structural statement above, that is, sum-free sets far from 𝓕, such as the many-arc maximal sets of Computation K. For those we still only have numerical evidence.

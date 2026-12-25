@@ -1,0 +1,55 @@
+# Stability at the extremal sets S_q(R*) (seventh part, 25 Dec 2026). v* = 5/6 - sqrt(15)/5 = 0.0587367. See ANGULAR.md, section 'Stability at every extremal set S_q(R*)'.
+
+## python3 ksq.py: representation functions of S_q(R*), property P1 of push-forwards, T_R(qm) = T_{h_q}(m)
+(a) q = 2: max |r_{S_q(R*)}(x) - r_{R*}(qx)| = 3.9e-16 on a grid of 120000 points
+(a) q = 3: max |r_{S_q(R*)}(x) - r_{R*}(qx)| = 8.6e-16 on a grid of 120000 points
+(b) 36 random maximal sum-free cell sets (N = 151, 211, 307), q = 2, 3, 4: 7019200 pairs (x, t) with h_q(x) > 0, violations of P1: 0
+    max |T_R(qm) - int h_q g_m| over m = 1, 2, 3 (quadrature on 200 points per cell): 1.1e-09
+
+## ./klocal c 0.02 n 64 LV: fractional form of Theorem K1+ (values 0, 1/(LV-1), ..., 1 on the Lo cells; Hi as large as P1 allows); the theorem says max min(T2,T3) <= v*
+c 0.12510 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, h on Lo = 0044444444/4), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12510 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, h on Lo = 000222222222222/2), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12700 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, h on Lo = 0444444444/4), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12700 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0582689 (minus v* -4.68e-04, h on Lo = 002222222222222/2), max min_{m<=64} T = 0.0582689 (minus v* -4.68e-04)
+c 0.12900 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, h on Lo = 4444444444/4), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12900 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0585633 (minus v* -1.73e-04, h on Lo = 222222222222222/2), max min_{m<=64} T = 0.0585633 (minus v* -1.73e-04)
+c 0.12910 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, h on Lo = 4444444444/4), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.12910 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, h on Lo = 222222222222222/2), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+c 0.13100 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0572200 (minus v* -1.52e-03, h on Lo = 4444444444/4), max min_{m<=64} T = 0.0572200 (minus v* -1.52e-03)
+c 0.13100 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0572200 (minus v* -1.52e-03, h on Lo = 222222222222222/2), max min_{m<=64} T = 0.0572200 (minus v* -1.52e-03)
+c 0.13400 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0551200 (minus v* -3.62e-03, h on Lo = 4444444444/4), max min_{m<=64} T = 0.0551200 (minus v* -3.62e-03)
+c 0.13400 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0551200 (minus v* -3.62e-03, h on Lo = 222222222222222/2), max min_{m<=64} T = 0.0551200 (minus v* -3.62e-03)
+c 0.14000 lambda 0.0200 n 10, 5 levels: max min(T2,T3) = 0.0520000 (minus v* -6.74e-03, h on Lo = 4444444444/4), max min_{m<=64} T = 0.0520000 (minus v* -6.74e-03)
+c 0.14000 lambda 0.0200 n 15, 3 levels: max min(T2,T3) = 0.0520000 (minus v* -6.74e-03, h on Lo = 222222222222222/2), max min_{m<=64} T = 0.0520000 (minus v* -6.74e-03)
+
+## the same outside the hypotheses (lambda = 0.05; c = 0.11, 0.12)
+c 0.11000 lambda 0.0500 n 14, 3 levels: max min(T2,T3) = 0.0577670 (minus v* -9.70e-04, h on Lo = 00000122222222/2), max min_{m<=64} T = 0.0577670 (minus v* -9.70e-04)
+c 0.12000 lambda 0.0500 n 14, 3 levels: max min(T2,T3) = 0.0574388 (minus v* -1.30e-03, h on Lo = 00022222222222/2), max min_{m<=64} T = 0.0574388 (minus v* -1.30e-03)
+c 0.12000 lambda 0.0500 n 9, 5 levels: max min(T2,T3) = 0.0572963 (minus v* -1.44e-03, h on Lo = 033334444/4), max min_{m<=64} T = 0.0572963 (minus v* -1.44e-03)
+c 0.12910 lambda 0.0500 n 14, 3 levels: max min(T2,T3) = 0.0587362 (minus v* -4.64e-07, h on Lo = 22222222222222/2), max min_{m<=64} T = 0.0587362 (minus v* -4.64e-07)
+
+## ./ksqsearch q 6000 budget 40 q: simulated annealing near S_q(R*), sum-free cell sets with mu(S_q(R*) minus C) <= budget, maximizing min(T(2q), T(3q))
+## (the local corollary covers budget 0.004; the larger budgets stay near S_q(R*) and say nothing about sets far from it)
+q 1 N 6000 budget 0.004: 797 restarts, 318800000 moves; best min(T(2),T(3)) = 0.0586806 (minus v* -5.61e-05), mu(S minus C) = 0.00013, 2 cells not inside S; min_{m<=64} T there = 0.0586806 (minus v* -5.61e-05)
+q 1 N 6000 budget 0.020: 208 restarts, 83200000 moves; best min(T(2),T(3)) = 0.0586806 (minus v* -5.61e-05), mu(S minus C) = 0.00013, 2 cells not inside S; min_{m<=64} T there = 0.0586806 (minus v* -5.61e-05)
+q 1 N 6000 budget 0.060: 97 restarts, 38800000 moves; best min(T(2),T(3)) = 0.0586778 (minus v* -5.89e-05), mu(S minus C) = 0.00047, 2 cells not inside S; min_{m<=64} T there = 0.0586778 (minus v* -5.89e-05)
+q 2 N 6000 budget 0.004: 1005 restarts, 402000000 moves; best min(T(4),T(6)) = 0.0586698 (minus v* -6.69e-05), mu(S minus C) = 0.00043, 4 cells not inside S; min_{m<=64} T there = 0.0586698 (minus v* -6.69e-05)
+q 2 N 6000 budget 0.020: 317 restarts, 126800000 moves; best min(T(4),T(6)) = 0.0586698 (minus v* -6.69e-05), mu(S minus C) = 0.00043, 4 cells not inside S; min_{m<=64} T there = 0.0586698 (minus v* -6.69e-05)
+q 2 N 6000 budget 0.060: 174 restarts, 69600000 moves; best min(T(4),T(6)) = 0.0586698 (minus v* -6.69e-05), mu(S minus C) = 0.00043, 4 cells not inside S; min_{m<=64} T there = 0.0586698 (minus v* -6.69e-05)
+q 3 N 6000 budget 0.004: 1084 restarts, 433600000 moves; best min(T(6),T(9)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 6 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+q 3 N 6000 budget 0.020: 398 restarts, 159200000 moves; best min(T(6),T(9)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 6 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+q 3 N 6000 budget 0.060: 223 restarts, 89200000 moves; best min(T(6),T(9)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 6 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+
+## positive controls: the same search for one character alone (obj 1: T(2q), obj 2: T(3q)), budget 0.02, N = 3000, 20 s
+q 1 N 3000 budget 0.020: 189 restarts, 75600000 moves; best T(2) alone = 0.0697796 (minus v* +1.10e-02), mu(S minus C) = 0.01973, 50 cells not inside S; min_{m<=64} T there = 0.0508360 (minus v* -7.90e-03)
+q 1 N 3000 budget 0.020: 331 restarts, 132400000 moves; best T(3) alone = 0.0714967 (minus v* +1.28e-02), mu(S minus C) = 0.01313, 80 cells not inside S; min_{m<=64} T there = 0.0541089 (minus v* -4.63e-03)
+q 2 N 3000 budget 0.020: 267 restarts, 106800000 moves; best T(4) alone = 0.0691209 (minus v* +1.04e-02), mu(S minus C) = 0.01973, 48 cells not inside S; min_{m<=64} T there = 0.0508253 (minus v* -7.91e-03)
+q 2 N 3000 budget 0.020: 275 restarts, 110000000 moves; best T(6) alone = 0.0656080 (minus v* +6.87e-03), mu(S minus C) = 0.00780, 46 cells not inside S; min_{m<=64} T there = 0.0557387 (minus v* -3.00e-03)
+q 3 N 3000 budget 0.020: 294 restarts, 117600000 moves; best T(6) alone = 0.0668107 (minus v* +8.07e-03), mu(S minus C) = 0.01906, 44 cells not inside S; min_{m<=64} T there = 0.0509547 (minus v* -7.78e-03)
+q 3 N 3000 budget 0.020: 328 restarts, 131200000 moves; best T(9) alone = 0.0640533 (minus v* +5.32e-03), mu(S minus C) = 0.00580, 36 cells not inside S; min_{m<=64} T there = 0.0564800 (minus v* -2.26e-03)
+
+## limitation: with budgets large enough to remove R* entirely, the search still stays near R* (it does not find M = (1/3, 2/3), whose min(T(2),T(3)) = 1/6)
+q 1 N 3000 budget 0.100: 191 restarts, 76400000 moves; best min(T(2),T(3)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 2 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+q 1 N 3000 budget 0.150: 198 restarts, 79200000 moves; best min(T(2),T(3)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 2 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+q 1 N 3000 budget 0.200: 209 restarts, 83600000 moves; best min(T(2),T(3)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 2 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
+q 1 N 3000 budget 0.260: 196 restarts, 78400000 moves; best min(T(2),T(3)) = 0.0585633 (minus v* -1.73e-04), mu(S minus C) = 0.00040, 2 cells not inside S; min_{m<=64} T there = 0.0585633 (minus v* -1.73e-04)
