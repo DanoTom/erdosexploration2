@@ -53,6 +53,38 @@ Pregunta de cada corrida: ¿el método puede excluir b0? "Factible" = hay una ps
 
 Faltaría probar N=9 (1897 modelos contra 410). No lo corrí: cada paso del optimizador sería mucho más caro y la mejora esperable es chica.
 
+## Mitades más finas: clases partidas por grado (24 y 25 dic 2026) [NUMÉRICO]
+**Idea.** Si d_D(v) es el peso de los vecinos de v en la clase D, y todo grado es ≤ 0.4, cada vértice v de la clase C se reparte en una parte "cercana a D" con peso
+d_D(v)/0.4 y otra "lejana". Una mitad constante en esas partes es legítima, y su costo solo usa caminos de hasta 4 vértices sin contar las raíces.
+Sirve con 1, 2, 3 y 4 raíces. Si m_D < 0.4 se divide por m_D, que es más fuerte.
+
+**Control.** En C5, Petersen y otros cuatro grafos los momentos coinciden (≤ 10⁻¹⁵), se cumplen todas las desigualdades y ninguna mitad fina baja de β.
+Con una normalización ilegal aparecen mitades falsas, y el control las detecta (`check_fine.py`).
+
+| Prueba | Resultado |
+|---|---|
+| N=6 **sin refinar** (los seis tipos) | 0.0245 factible (error 2·10⁻⁹); 0.0247 excluido (f = 4·10⁻⁴). En 0.0246 también da excluido, pero con un margen frágil (2·10⁻⁵) |
+| N=6 **refinado** | 0.0243 factible (7·10⁻⁶); **0.0245 excluido**, f = 5.0·10⁻⁴, y 4.5·10⁻⁴ después de atacarlo con cuatro semillas (`recheck_fine.py`) |
+| Pseudo-solución de N=7 en 0.0240, tipo por tipo | ningún refinamiento probado la rompe: las violaciones caen a 0 o seguían cayendo al cortar |
+| Pseudo-solución de N=8 en 0.0228, tipo por tipo | **dos la rompen**: no-arista (se estabiliza en 4.6·10⁻³) y arista (3.4·10⁻⁴) |
+| N=8 conjunto, 0.0228, los seis tipos refinados y grado ≥ 4·b0 (Lema K) | sin decidir: error 2·10⁻⁵ al cortar |
+| N=8 conjunto, **0.02295**, ídem | sin decidir: error 7·10⁻⁵ y bajando al cortar; cota dual −4.8·10⁻⁴ |
+| N=8 conjunto, 0.0235, solo tres tipos refinados, y Lema K | sin decidir: 1.1·10⁻⁴ al cortar (sin refinar, `8f`: 1.4·10⁻⁴) |
+
+**Lectura.** Las mitades finas ayudan de verdad: en N=6 el umbral baja de entre 0.0245 y 0.0247 a entre 0.0243 y 0.0245, o sea **a lo sumo 0.0004**. En N=8 no alcanzan para excluir 0.0228 ni 0.02295,
+así que **no hay evidencia de una constante menor que 0.023**. Tampoco está probado que el método no pueda: esas corridas no llegaron a la tolerancia de 10⁻⁵.
+En 0.02295 el margen, si lo hubiera, sería de menos de 10⁻⁴, demasiado chico para un certificado exacto.
+
+**Programas.** `pmom.cpp` (cuenta caminos rotulados), `fine.py` (tipos refinados), `finecore.py` (núcleo compilado: símplex dual que se reanuda al agregar cortes),
+`check_fine.py` y `corecheck.py` (controles), `oracle_fine.py` (cuánto viola cada tipo a una pseudo-solución), `fine_run.py` (problema conjunto; `CENTER` retoma una corrida y `FMIN` exige un margen antes de declarar exclusión),
+`recheck_fine.py` (ataca una exclusión con más búsqueda).
+```bash
+g++ -O3 -march=native -std=c++17 -o pmom pmom.cpp && mkdir -p a5 && ./genu 5 a5 1 2 3 && python check_fine.py 5 a5
+```
+```bash
+MIND=1 SEED=500 WARM=2500 PER=100 python fine_run.py all 0.0228 7000 salida.pkl
+```
+
 ## Cómo repetirlo
 ```bash
 cd stageC/src && g++ -O3 -march=native -std=c++17 -o genu genu.cpp && mkdir -p a7 b8 && ./genu 7 a7 1 2 3 4 5 && ./genu 8 b8 1 2 3 4
@@ -66,4 +98,9 @@ CAP=25000 PER=240 OPENBLAS_NUM_THREADS=1 python classes.py 7b 0.0250 900 salida.
 - "0.0240 infactible con N=7" y "0.0255 infactible con N=5 coloreado": la búsqueda de precios no encontraba el mínimo.
 - "f = 0.37 en 0.0232": los momentos gruesos de los tipos con simetría no sumaban las imágenes. Corregido y verificado a 1e-16.
 - `gridcheck.py` "no encontró nada más bajo", pero tampoco reproducía los mínimos ya conocidos (P3: −0.007 contra −0.055). Un control así no confirma nada. `randcheck.py` avisa en qué tipos reproduce el mínimo.
+- `finecore.py` tomaba la densidad (c,d) en lugar de la masa de d. Lo encontró la comparación con la versión sin compilar, antes de usarlo.
+- La primera exclusión refinada de N=6 en 0.0245 daba f = 1.5·10⁻⁴; al buscar más cayó a 1.1·10⁻⁵. Se retomó con esos puntos hasta tener un margen que resiste el mismo ataque.
+- 0.02295 con N=8 pareció frenarse en 2.5·10⁻⁴, como si el umbral estuviera ahí. Al buscar puntos también con el dual del problema sin término proximal, volvió a bajar.
+- Al retomar una corrida, el programa cambiaba las aristas de los puntos guardados y perdía el avance. Corregido.
+- El valor primal que imprimen los programas en la cola es una cota holgada (hasta el doble): un freno ahí no es un piso. Se mide con más precisión antes de creerlo.
 - El objetivo "estancado" era falta de columnas, por podar el conjunto de puntos.

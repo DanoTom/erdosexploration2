@@ -1,0 +1,20 @@
+K1+K2    [(0, 1), (0, 2)]                   labels 6 dim  21 monos  439 violation 1.64e-03 (two thirds of the way 1.41e-02, bound -6.0e+00) pts 864
+K1+K2    []                                 labels 4 dim  11 monos  308 violation 2.37e-05 (two thirds of the way 1.14e-03, bound -4.9e-01) pts 1292
+K1+K2    [(0, 3), (1, 2)]                   labels 6 dim  19 monos  418 violation 5.01e-04 (two thirds of the way 5.90e-03, bound -5.5e+00) pts 1087
+K1+K2    [(2, 1), (2, 2)]                   labels 6 dim  21 monos  439 violation 1.12e-03 (two thirds of the way 8.61e-03, bound -4.0e+00) pts 842
+4K1      []                                 labels 5 dim  14 monos  250 violation 2.27e-05 (two thirds of the way 9.06e-04, bound -3.0e-02) pts 881
+4K1      [(0, 1), (0, 2)]                   labels 7 dim  26 monos  298 violation 1.59e-03 (two thirds of the way 5.96e-03, bound -1.1e+00) pts 544
+4K1      [(1, 1), (1, 2)]                   labels 7 dim  24 monos  288 violation 2.16e-03 (two thirds of the way 7.47e-03, bound -4.7e-01) pts 493
+K13      []                                 labels 5 dim  15 monos  275 violation 4.66e-05 (two thirds of the way 8.40e-04, bound -1.6e+00) pts 1016
+K13      [(0, 1), (0, 3)]                   labels 7 dim  27 monos  323 violation 1.84e-03 (two thirds of the way 6.72e-03, bound -5.5e+00) pts 569
+nonedge  [(0, 1), (0, 2), (0, 3)]           labels 7 dim  24 monos  541 violation 6.94e-03 (two thirds of the way 1.90e-02, bound -4.0e-01) pts 644
+nonedge  [(3, 0), (1, 0), (2, 0)]           labels 7 dim  15 monos  390 violation 1.74e-04 (two thirds of the way 1.09e-03, bound -1.9e-02) pts 1000
+nonedge  [(0, 0), (0, 3)]                   labels 6 dim  19 monos  473 violation 1.52e-03 (two thirds of the way 8.62e-03, bound -2.6e-01) pts 709
+edge     [(0, 0), (1, 0), (2, 0)]           labels 6 dim  18 monos  215 violation 1.40e-05 (two thirds of the way 6.46e-05, bound -1.9e-02) pts 1932
+P3       [(1, 1), (0, 1)]                   labels 6 dim  21 monos  439 violation 1.36e-03 (two thirds of the way 7.35e-03, bound -3.5e+00) pts 1014
+P3       [(0, 4), (0, 3)]                   labels 6 dim  21 monos  439 violation 2.23e-03 (two thirds of the way 9.54e-03, bound -2.5e+00) pts 727
+P3       [(1, 4), (1, 0)]                   labels 6 dim  19 monos  405 violation 1.91e-03 (two thirds of the way 1.04e-02, bound -2.7e+00) pts 1089
+3K1      [(1, 1), (1, 2)]                   labels 6 dim  18 monos  352 violation 3.65e-04 (two thirds of the way 2.75e-03, bound -2.2e-01) pts 1088
+3K1      [(0, 3), (0, 2)]                   labels 6 dim  20 monos  384 violation 4.38e-04 (two thirds of the way 2.66e-03, bound -1.4e-01) pts 998
+3K1      [(2, 1), (1, 2)]                   labels 6 dim  17 monos  348 violation 1.76e-04 (two thirds of the way 1.91e-03, bound -2.4e-01) pts 1075
+2K2      [(1, 1), (1, 2)]                   labels 5 dim  17 monos   90 violation 7.33e-06 (two thirds of the way 7.79e-06, bound -5.0e-05) pts 1652

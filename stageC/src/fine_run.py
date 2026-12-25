@@ -24,12 +24,27 @@ def carry(t,o,X):
     return Z
 def price(t,p,b0,rng,rlo,rhi,mu,pv,per,its,fresh):
     w=p[t.ids];L=len(t.pts);S=np.unique(np.r_[np.argsort(-mu)[:per],np.argsort(pv)[:per],rng.integers(L,size=per//2)]);Y,V=t.improve(t.pts[S],w,b0,rng,rlo,rhi,its);Y2,V2=t.fresh(b0,rng,fresh,rlo,rhi,w,its);return np.vstack([Y,Y2]),np.r_[V,V2]
-def decide(D,types,b0,rng,budget,rhi=.4,per=40,save=None,t0=1e-3,cap=25000,log=sys.stdout):
-    T0=time.time();best=(None,-1e9,None);ub=None;tt=t0;lc=fc_=None;gt=1e-5;rlo=max(8*b0,float(os.environ.get('RLO','0')));rhi=min(rhi,float(os.environ.get('RHI','1')))
+CV={}
+def decide(D,types,b0,rng,budget,rhi=.4,per=40,save=None,t0=1e-3,cap=25000,log=sys.stdout,center=None):
+    T0=time.time();best=(None,-1e9,None);ub=None;tt=t0;lc=center;fc_=None;gt=1e-5;rlo=max(8*b0,float(os.environ.get('RLO','0')));rhi=min(rhi,float(os.environ.get('RHI','1')))
     for t in types:
         X=t.fresh(b0,rng,int(os.environ.get('SEED','1500')),rlo,rhi)[0];t.pts=np.vstack([t.pts,X]);t.Ph=None
         if not len(t.pts): print('   ',t.name,'no point of K found',file=log,flush=True);return False,None,best
     print('   seeds',[len(t.pts) for t in types],f'{time.time()-T0:.0f}s',file=log,flush=True)
+    def unpack(lam):
+        P=[];o=0
+        for t in types: sc=np.maximum(np.abs(t.D).max(axis=1).toarray().ravel(),1e-9);P.append(lam[o:o+t.nm]/sc);o+=t.nm
+        return P
+    def evaluate(lam,eff=3):
+        """f at a dual point given by its row multipliers: the free multiplier of sum y = 1 is recovered from an exact small problem"""
+        P=unpack(lam);W=[]
+        for t,p in zip(types,P):
+            t.Ph=t.phi(t.pts);pv=t.Ph@p;Y,V=price(t,p,b0,rng,rlo,rhi,-pv,pv,per*eff,10,per*eff);W.append(min(0.,V.min(),pv.min()));t.pts=np.vstack([t.pts,Y[V<-1e-10]])
+        return classmasses(types,W,rlo,rhi),W
+    if lc is not None:
+        c0,W=evaluate(lc);print(f'   centre: pricing part {c0:.3e} W {np.round(W,5)}',file=log,flush=True);fc_=center_value+c0 if (center_value:=CV.get('v')) is not None else None
+        if fc_ is None: lc=None
+        else: print(f'   centre: f {fc_:.3e}',file=log,flush=True)
     for it in range(2000):
         a=time.time();R,P=masterq(D,types,rel=.02) if lc is None else masterq(D,types,prox=(tt,lc),gaptol=gt);dv=R['dobj'];lam=R['lam'][:-1];t1=time.time();W=[];new=0;o=0
         for t,p in zip(types,P):
@@ -37,10 +52,10 @@ def decide(D,types,b0,rng,budget,rhi=.4,per=40,save=None,t0=1e-3,cap=25000,log=s
             if L>cap: keep=np.zeros(L,bool);keep[np.argsort(pv)[:cap*2//3]]=True;keep[np.argsort(-mu)[:cap//2]]=True;t.pts,t.Ph=t.pts[keep],t.Ph[keep]
             t.pts=np.vstack([t.pts,Y[g]])
         f=dv+classmasses(types,W,rlo,rhi);kind='-'
-        if lc is None: lc,fc_=lam,f;kind='S'
+        if lc is None: lc,fc_=lam,f;kind='S';CV['cd']=dv
         else:
             pred=dv-fc_
-            if f>=fc_+.1*pred: kind='S';tt=tt/2 if f>=fc_+.5*pred else tt;lc,fc_=lam,f
+            if f>=fc_+.1*pred: kind='S';tt=tt/2 if f>=fc_+.5*pred else tt;lc,fc_=lam,f;CV['cd']=dv
             else:
                 tt=min(tt*1.25,1e3) if f<fc_-5*pred else tt
                 if ub is not None and pred<.15*(ub-fc_) and it%2: tt/=2
@@ -52,11 +67,14 @@ def decide(D,types,b0,rng,budget,rhi=.4,per=40,save=None,t0=1e-3,cap=25000,log=s
             if kind=='S': fc_=f2
         if f>best[1]: best=(P,f,W)
         print(f'   b0 {b0:.5f} it {it} model {dv:.3e} f {f:.2e} best {best[1]:.2e} {kind} t {tt:.1e} W {np.round(W,4)} {R["status"]}/{R["it"]} pts {[len(t.pts) for t in types]} new {new} master {t1-a:.1f}s price {time.time()-t1:.1f}s T {time.time()-T0:.0f}',file=log,flush=True)
-        if save and it%5==4: pickle.dump(dict(b0=b0,pts=[t.pts for t in types],y=R['y'],best=best),open(save,'wb'))
-        if best[1]>0: return False,R,best
+        if save and it%5==4: pickle.dump(dict(b0=b0,pts=[t.pts for t in types],y=R['y'],best=best,center=(lc,fc_),cdual=CV.get('cd'),t=tt),open(save,'wb'))
+        if best[1]>float(os.environ.get('FMIN','0')): return False,R,best     # FMIN: margin asked for before calling it an exclusion
         if it%5==4:
             R1,_=masterq(D,types,rel=.02);ub=R1['obj'];print(f'      primal value {ub:.3e}',file=log,flush=True)
             if ub<1e-5: return True,R1,best
+            P1=unpack(R1['lam'][:-1]);o=0;W1=[]
+            for t,p in zip(types,P1): L=len(t.pts);mu=R1['u'][o:o+L];o+=L;pv=t.phi(t.pts)@p;Y,V=price(t,p,b0,rng,rlo,rhi,mu,pv,per,8,3*per);W1.append(min(0.,V.min()));t.pts=np.vstack([t.pts,Y[V<-1e-10]])
+            print(f'      at the plain dual: f {R1["dobj"]+classmasses(types,W1,rlo,rhi):.2e} W {np.round(W1,4)}',file=log,flush=True)
         if time.time()-T0>budget: break
     return None,R,best
 if __name__=='__main__':
@@ -64,10 +82,15 @@ if __name__=='__main__':
     print('models',D['m'],'min degree' if MIND else '',[(t.name,t.refs,'labels',t.nf,'dim',t.dim,'monos',t.nm) for t in T],flush=True)
     if len(sys.argv)>6 and sys.argv[6] in FS:                  # pool made by this program: spec name of that run
         q=pickle.load(open(sys.argv[5],'rb'));_,O=buildf(sys.argv[6],N,d,only.split(',') if only else None);wm=int(os.environ.get('WARM','3000'))
-        for t,o,X in zip(T,O,q['pts']): X=X[rng.permutation(len(X))[:wm]];t.pts=t.improve(carry(t,o,X),np.zeros(len(t.fac)),b0,rng,8*b0,.4,0)[0]
+        for t,o,X in zip(T,O,q['pts']):
+            X=X[rng.permutation(len(X))[:wm]]
+            if o.vars==t.vars and q['b0']>=b0: t.pts=X          # same type, K only grows: keep the points exactly
+            else: t.pts=t.improve(carry(t,o,X),np.zeros(len(t.fac)),b0,rng,8*b0,.4,0)[0]     # only the masses are kept
     elif len(sys.argv)>6:
         q=pickle.load(open(sys.argv[5],'rb'));rlo=8*b0
         for (_,nm,*_),(X,b) in zip([e for part in SPECS[sys.argv[6]] for e in part[2]],q['pts']):
             for t in T:
                 if t.name=={'3K1':'I3','2K2/3':'M2'}.get(nm,nm): X=X[rng.permutation(len(X))[:int(os.environ.get('WARM','3000'))]];t.pts=t.improve(t.extend(X,t.base),np.zeros(len(t.fac)),b0,rng,rlo,.4,0)[0]
-    r,R,best=decide(D,T,b0,rng,bud,save=out,per=int(os.environ.get('PER','100')),cap=int(os.environ.get('CAP','25000')));pickle.dump(dict(b0=b0,res=r,spec=sp_,mind=MIND,pts=[t.pts for t in T],y=R['y'] if R else None,best=best),open(out+'.end','wb'));print(f'FINE {sp_} N={N} b0={b0:.5f} feasible={r} f={best[1]:.3e}',flush=True)
+    ce=None
+    if os.environ.get('CENTER'): q=pickle.load(open(os.environ['CENTER'],'rb'));ce=q['center'][0];CV['v']=q['cdual']
+    r,R,best=decide(D,T,b0,rng,bud,save=out,center=ce,t0=float(os.environ.get('T0','1e-3')),per=int(os.environ.get('PER','100')),cap=int(os.environ.get('CAP','25000')));pickle.dump(dict(b0=b0,res=r,spec=sp_,mind=MIND,pts=[t.pts for t in T],y=R['y'] if R else None,best=best,center=None,cdual=CV.get('cd')),open(out+'.end','wb'));print(f'FINE {sp_} N={N} b0={b0:.5f} feasible={r} f={best[1]:.3e}',flush=True)

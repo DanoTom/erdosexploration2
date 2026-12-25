@@ -1,0 +1,73 @@
+     trace nonedge [(0, 1), (0, 2)] 2s 1.54e+00 pts 1648
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 3s 2.78e-01 pts 1523
+     trace nonedge [(0, 1), (0, 2)] 4s 3.79e-01 pts 488
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 4s 2.77e-01 pts 1771
+     trace P3 [(0, 2), (0, 1)] 5s 4.24e-01 pts 1832
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 5s 1.35e-01 pts 90
+     trace nonedge [(0, 1), (0, 2)] 6s 1.77e-01 pts 429
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 7s 7.01e-02 pts 138
+     trace nonedge [(0, 1), (0, 2)] 8s 9.71e-02 pts 486
+     trace P3 [(0, 2), (0, 1)] 9s 7.93e-02 pts 439
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 10s 2.19e-02 pts 211
+     trace nonedge [(0, 1), (0, 2)] 11s 7.36e-02 pts 305
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 13s 6.52e-02 pts 407
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 13s 1.19e-02 pts 343
+     trace nonedge [(0, 1), (0, 2)] 15s 5.22e-02 pts 420
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 17s 5.29e-03 pts 320
+     trace P3 [(0, 2), (0, 1)] 18s 4.27e-02 pts 545
+     trace nonedge [(0, 1), (0, 2)] 19s 3.23e-02 pts 538
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 22s 3.15e-03 pts 468
+     trace nonedge [(0, 1), (0, 2)] 24s 2.64e-02 pts 567
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 25s 2.18e-02 pts 495
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 27s 2.22e-03 pts 466
+     trace P3 [(0, 2), (0, 1)] 28s 2.28e-02 pts 645
+     trace nonedge [(0, 1), (0, 2)] 30s 1.63e-02 pts 644
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 32s 1.38e-03 pts 500
+     trace nonedge [(0, 1), (0, 2)] 35s 1.06e-02 pts 594
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 35s 9.36e-03 pts 551
+     trace P3 [(0, 2), (0, 1)] 36s 1.33e-02 pts 672
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 38s 1.06e-03 pts 581
+     trace nonedge [(0, 1), (0, 2)] 40s 7.82e-03 pts 573
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 44s 7.70e-04 pts 739
+     trace nonedge [(0, 1), (0, 2)] 46s 6.10e-03 pts 702
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 47s 6.86e-03 pts 517
+     trace P3 [(0, 2), (0, 1)] 49s 9.00e-03 pts 776
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 51s 5.80e-04 pts 803
+     trace nonedge [(0, 1), (0, 2)] 53s 4.96e-03 pts 742
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 59s 5.58e-03 pts 629
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 60s 4.78e-04 pts 1092
+     trace nonedge [(0, 1), (0, 2)] 61s 4.20e-03 pts 865
+     trace P3 [(0, 2), (0, 1)] 61s 5.75e-03 pts 870
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 70s 4.17e-04 pts 1068
+     trace nonedge [(0, 1), (0, 2)] 70s 3.59e-03 pts 878
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 72s 5.12e-03 pts 638
+     trace P3 [(0, 2), (0, 1)] 77s 4.03e-03 pts 1004
+     trace nonedge [(0, 1), (0, 2)] 80s 2.94e-03 pts 1033
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 81s 3.87e-04 pts 1280
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 87s 4.84e-03 pts 803
+     trace nonedge [(0, 1), (0, 2)] 92s 2.52e-03 pts 1158
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 94s 3.69e-04 pts 1461
+     trace P3 [(0, 2), (0, 1)] 99s 2.49e-03 pts 1233
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 104s 4.69e-03 pts 1070
+     trace nonedge [(0, 1), (0, 2)] 105s 2.15e-03 pts 1215
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 108s 3.58e-04 pts 1441
+     trace nonedge [(0, 1), (0, 2)] 121s 1.94e-03 pts 1376
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 121s 3.51e-04 pts 1448
+     trace P3 [(0, 2), (0, 1)] 123s 1.71e-03 pts 1095
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 127s 4.62e-03 pts 1197
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 134s 3.45e-04 pts 1530
+     trace nonedge [(0, 1), (0, 2)] 139s 1.75e-03 pts 1472
+     trace P3 [(0, 2), (0, 1)] 148s 1.26e-03 pts 1323
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 149s 3.39e-04 pts 1612
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 162s 4.57e-03 pts 1317
+     trace nonedge [(0, 1), (0, 2)] 175s 1.59e-03 pts 1618
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 177s 3.37e-04 pts 1624
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 200s 3.35e-04 pts 1678
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 204s 4.54e-03 pts 1385
+     trace nonedge [(0, 1), (0, 2)] 204s 1.51e-03 pts 1591
+     trace P3 [(0, 2), (0, 1)] 211s 7.82e-04 pts 1551
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 215s 3.34e-04 pts 1715
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 229s 3.30e-04 pts 1767
+     trace nonedge [(0, 3), (1, 2), (2, 1)] 233s 4.52e-03 pts 1480
+     trace nonedge [(0, 1), (0, 2)] 235s 1.45e-03 pts 1679
+     trace edge [(0, 1), (0, 2), (1, 2), (2, 1)] 247s 3.28e-04 pts 1813

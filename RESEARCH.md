@@ -2,7 +2,7 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
-- **Etapa C (2026-12-24): se atacó la constante general y no se mejoró.** Meta: menos que 0.023 (mejor constante registrada; vuelta a buscar el 24 dic, sin cambios). **[NUMÉRICO]** El método de banderas con "átomos" no puede excluir 0.0229 con grafos de hasta 8 vértices, así que no llega a 0.023. **No hay ninguna cota nueva.** Queda un lema elemental **[DEMOSTRADO]**, sin revisión externa ni búsqueda de novedad: condición de primer orden en pesos óptimos (`stageC/KKT.md`). Detalle en §10.
+- **Etapa C (2026-12-24): se atacó la constante general y no se mejoró.** Meta: menos que 0.023 (mejor constante registrada; vuelta a buscar el 24 dic, sin cambios). **[NUMÉRICO]** El método de banderas con "átomos" no puede excluir 0.0229 con grafos de hasta 8 vértices, así que no llega a 0.023. Refinar las mitades por grado ayuda en N=6 y no alcanza en N=8. **No hay ninguna cota nueva.** Queda un lema elemental **[DEMOSTRADO]**, sin revisión externa ni búsqueda de novedad: condición de primer orden en pesos óptimos (`stageC/KKT.md`). Detalle en §10.
 - **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. **La auditoría, ronda 2, lo aprobó para revisión humana** (commit `401dabf`) sin encontrar errores; pidió corregir tres créditos y ya están corregidos (`RESPUESTA_AUDITORIA.md`). Ningún matemático lo revisó. Es un parcial del #128: el problema sigue abierto.
 - **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
 - **Historia:** la auditoría, ronda 1, rechazó la entrega anterior por novedad y tenía razón (`RESPUESTA_AUDITORIA.md`). Del Teorema 1 ya se conocían Clebsch (Reznikov, 17 dic 2026) y Vega de índice 2 (Left to Solve, 12 dic 2026); sin antecedente encontrado quedan 26 de los 41 núcleos (`python3 stageB/prior_coverage.py`). Después el usuario eligió atacar Vega para todo índice.
@@ -71,6 +71,7 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 - *(2026-12-22, piloto)* **La búsqueda local al azar no sirve para estimar el máximo de β.** En C5 llegó a 0.019875 (el máximo es 1/50), y en Υ₂ dio 0.0168, cuando sabemos que el máximo es ≥ 1/50 porque Υ₂ contiene un C5 inducido. Por qué falla: el máximo está en una cara del símplex (peso 0 en 8 de los 13 vértices), y una búsqueda que arranca adentro no llega. Qué cambiar: sembrar en las caras, a partir de subestructuras.
 - *(Etapa C)* **Álgebras de banderas con átomos hasta N=8.** [NUMÉRICO] No excluye 0.0229, ni con diez tipos de raíz. Separar por densidad o pedir regularidad tampoco alcanza. Tabla en `stageC/README.md`.
 - *(Etapa C)* **Colorear una mitad óptima, y sumarle la condición KKT.** [NUMÉRICO] Con N=5 la condición casi no aporta: 0.0230 sigue factible.
+- *(Etapa C)* **Mitades más finas (clases partidas por grado).** [NUMÉRICO] Bajan el umbral en N=6 (excluyen 0.0245), pero en N=8 no excluyen ni 0.0228 ni 0.02295.
 - *(Etapa C)* **Creer un "infactible" sin buscar bien el mínimo de P_σ.** Dio dos anuncios falsos (0.0240 con N=7 y 0.0255 coloreado), retirados. También engañan podar los puntos guardados y usar como control una búsqueda más débil que la original.
 
 ## 5. Datos y reproducibilidad
@@ -209,4 +210,6 @@ Comparó además las fórmulas del programa con las suyas (4.500 mitades de bloq
 
 **Lema K [DEMOSTRADO].** `stageC/KKT.md`. En un maximizador (aun local) de β(F,·), una mezcla de mitades óptimas cumple una igualdad en todos los vértices. En particular todo grado pesado es ≥ 4β.
 
-**Si alguien sigue.** N=9 tiene 1897 modelos contra 410, y no lo corrimos. Me parece más prometedor meter información que el método hoy no ve, como mitades que no son constantes en las clases. [CONJETURA] Eso rendiría más que subir N.
+**Mitades más finas [NUMÉRICO] (24 y 25 dic 2026).** Se parte cada clase según el grado hacia otra clase, lo que solo pide caminos de hasta 4 vértices. **Ayuda, pero no alcanza.** En N=6 excluye 0.0245, que sin refinar es factible, pero el umbral baja a lo sumo 0.0004. En N=8 rompe la pseudo-solución que sobrevivía en 0.0228, pero el problema conjunto no queda excluido: en 0.0228 hay un error de 2·10⁻⁵ y en 0.02295 de 7·10⁻⁵, los dos sin llegar a la tolerancia de 10⁻⁵. No hay evidencia de una constante menor que 0.023. Tabla en `stageC/README.md`.
+
+**Si alguien sigue.** Quedan dos caminos caros: N=9 (1897 modelos contra 410) con mitades finas, o un refinamiento que use más que el grado. En N=6 el refinamiento por grado movió poco el umbral, así que no esperaría un margen cómodo para certificar.
