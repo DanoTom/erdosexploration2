@@ -516,11 +516,11 @@ Computation K3 is consistent with this: every near-extremal set that the continu
 - Positive control: the same search for one character alone, with budget 0.02, reaches 0.064–0.072 > v* in all six cases (q = 1, 2, 3; T(2q) or T(3q)). So the search does move; what the theorem controls is the minimum of two characters.
 - Limitation: even with budget 0.26, enough to remove R* entirely, the search stays near R*. It does not find M = (1/3, 2/3), whose min(T(2), T(3)) is 1/6. So these runs say nothing about sets far from 𝓕.
 
-**What is still open.** The structural statement above, that is, sum-free sets far from 𝓕, such as the many-arc maximal sets of Computation K. For those we still only have numerical evidence. (The eighth part proves it for sets with at most three arcs.)
+**What is still open.** The structural statement above, that is, sum-free sets far from 𝓕, such as the many-arc maximal sets of Computation K. For those we still only have numerical evidence. (The eighth part proves it for sets with at most four arcs.)
 
-## Finite unions of arcs: Conjecture K exactly for few arcs (25 Dec 2026, eighth part)
+## Finite unions of arcs: Conjecture K exactly for at most four arcs (25 Dec 2026, eighth part)
 
-The seventh part reduced Conjecture K to a structural statement: every sum-free R with min_m T_R(m) ≥ v* lies within measure 1.9·10⁻⁴ of 𝓕 = {S_q(R₀)}. This part proves that statement for every set whose part in (0, 1/2) has at most three components and, outside one thin strip, four, in its strongest form. It also shows that finite unions of arcs are enough for the whole conjecture.
+The seventh part reduced Conjecture K to a structural statement: every sum-free R with min_m T_R(m) ≥ v* lies within measure 1.9·10⁻⁴ of 𝓕 = {S_q(R₀)}. This part proves that statement for every set whose part in (0, 1/2) has at most four components, in its strongest form. It also shows that finite unions of arcs are enough for the whole conjecture.
 
 **Lemma A (approximation by finite unions of arcs) [DEMOSTRADO].** For every symmetric sum-free measurable R ⊂ 𝕋 and every δ′ > 0 there is a symmetric sum-free finite union of open arcs R′ with μ(R Δ R′) < δ′.
 
@@ -547,16 +547,17 @@ Effect, for an exact run (ε = −10⁻¹⁰, so (ii) needs U < v*; WMIN = 10⁻
 | 2 | 722,996 boxes | 146,050 | 46,394 |
 | 3 | not finished in 9 minutes (4 cores) | one slice not finished in 2 minutes | 19.0 million boxes, 11 seconds |
 
-**Computation K6 (Conjecture K exactly for at most three arcs) [CERTIFICADO; floating point, margins 10⁻¹⁰ and 10⁻¹²].** With ε = −10⁻¹⁰, Q = k, the tightening and canonical boxes, the runs for k = 1, 2, 3 leave no box unresolved (`results/circle_k_exact.txt`).
+**Computation K6 (Conjecture K exactly for at most four arcs) [CERTIFICADO; floating point, margins 10⁻¹⁰ and 10⁻¹²].** With ε = −10⁻¹⁰, Q = k, the tightening and canonical boxes, the runs for k = 1, 2, 3, 4 leave no box unresolved (`results/circle_k_exact.txt`).
 Every box is closed in one of three ways: no sum-free set in it; U < v*; or rule (iii), where min(T(2q), T(3q)) ≤ v* with equality only at S_q(R*). Hence:
 
-> Every symmetric sum-free R ⊂ 𝕋 whose part in (0, 1/2) is a union of at most three intervals has min_m T_R(m) ≤ v*, with equality only for R*, S₂(R*) and S₃(R*).
+> Every symmetric sum-free R ⊂ 𝕋 whose part in (0, 1/2) is a union of at most four intervals has min_m T_R(m) ≤ v*, with equality only for R*, S₂(R*), S₃(R*) and S₄(R*).
 
-This is the structural statement for this class in its strongest form: the only such sets with min T ≥ v* are the members of 𝓕 that have at most three arcs. It upgrades Computation K2, which gave v* + 10⁻⁵ for two arcs and v* + 2·10⁻³ for three.
+This is the structural statement for this class in its strongest form: the only such sets with min T ≥ v* are the members of 𝓕 that have at most four arcs (each S_q(R*) has q arcs in (0, 1/2) and reaches v*, at m = 2q and 3q). It upgrades Computation K2, which gave v* + 10⁻⁵ for two arcs and v* + 2·10⁻³ for three.
 - Controls. A different slicing (96 slices instead of 48) gives the same conclusion for k = 3.
 - Negative control without the local rule: with ε = −2·10⁻³ (a false claim), Q = 0 and WMIN = 2·10⁻³, 8848 boxes stay open for k = 2. The worst one contains R* with a short piece next to it. So the tightening and the canonical boxes do not close boxes they should keep.
 - Negative control with the local rule: with ε = −2·10⁻³, Q = 2 and WMIN = 10⁻⁴, 101 million boxes stay open for k = 2. The worst, at U = v* − 3.9·10⁻⁴, holds R* with a gap near 1/4, and its inner set loses exactly 0.0040 of R*, the edge of the local radius. So rule (iii) does not close anything beyond its radius.
-- k = 4 [CERTIFICADO outside one strip]: canonical boxes with four arcs and Q = 4, with slices split again where a run hit its time limit. Every box with a₁ outside [0.12891, 0.12917] is closed, none open (about 9·10⁹ boxes).
-  That strip holds every four-arc representation of R* (a₁ = α and three free junctions, a 3-dimensional family). Its run, split along b₁, had not finished when this was written.
+- k = 4: 96 slices of a₁; two of them hit the 1500-second limit and were split into 20 slices each.
+  One of those, a₁ ∈ [0.12891, 0.12917], hit it again: it holds every four-arc representation of R* (a₁ = α and three free junctions, a 3-dimensional family). It was split into 96 slices of b₁ (new optional arguments of `kpair.c`).
+  The 229 runs together cover every canonical box and close all of them, about 10¹⁰ boxes in all, none open. For k = 4 the only cross-check is this re-splitting of the hard slices; no second slicing of the whole run was made.
 
-**What is still open.** Conjecture K for unions of more arcs (for four arcs, the strip above), and so, by Lemma A, the conjecture itself. The cost grows fast with k: about 19 million boxes for k = 3 and more than 9·10⁹ for k = 4 for k = 4. A proof for all k needs an idea that does not count arcs.
+**What is still open.** Conjecture K for unions of five or more arcs, and so, by Lemma A, the conjecture itself. The cost grows fast with k: about 19 million boxes for k = 3 and 10¹⁰ for k = 4, a factor of about 500. A proof for all k needs an idea that does not count arcs.
