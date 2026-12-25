@@ -1,0 +1,13 @@
+# first runs, before imposing the forced relations exactly (kept for the record)
+A4 orbits 14 psd 36 loc 12
+A4 d=0.2000: rho=-lmin/d >= 0.3115 (trivial d/(1-d)=0.2500; needed by the 1-harmonic bound 0.3090; gives T <= 0.0798)  1s
+A4 d=0.2400: rho=-lmin/d >= 0.4111 (trivial d/(1-d)=0.3158; needed by the 1-harmonic bound 0.5000; gives T <= 0.0876)  1s
+A4 d=0.2800: rho=-lmin/d >= 0.5137 (trivial d/(1-d)=0.3889; needed by the 1-harmonic bound 0.6235; gives T <= 0.0919)  1s
+A4 d=0.3200: rho=-lmin/d >= 0.6167 (trivial d/(1-d)=0.4706; needed by the 1-harmonic bound 0.7071; gives T <= 0.0922)  1s
+D4 orbits 21 psd 37 loc 9
+D4 d=0.2000: rho=-lmin/d >= 0.2969 (trivial d/(1-d)=0.2500; needed by the 1-harmonic bound 0.3090; gives T <= 0.0808)  1s
+D4 d=0.2400: rho=-lmin/d >= 0.3896 (trivial d/(1-d)=0.3158; needed by the 1-harmonic bound 0.5000; gives T <= 0.0894)  1s
+D4 d=0.2800: rho=-lmin/d >= 0.4883 (trivial d/(1-d)=0.3889; needed by the 1-harmonic bound 0.6235; gives T <= 0.0945)  1s
+D4 d=0.3200: rho=-lmin/d >= 0.5972 (trivial d/(1-d)=0.4706; needed by the 1-harmonic bound 0.7071; gives T <= 0.0948)  1s
+D4 d=0.3600: rho=-lmin/d >= 0.7100 (trivial d/(1-d)=0.5625; needed by the 1-harmonic bound 0.7660; gives T <= 0.0895)  1s
+D4 d=0.4000: rho=-lmin/d >= 0.8086 (trivial d/(1-d)=0.6667; needed by the 1-harmonic bound 0.8090; gives T <= 0.0800)  1s

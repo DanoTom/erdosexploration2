@@ -1,0 +1,17 @@
+# D4, A5, D5 laws: dual value of "min delta" at (d, rho); positive = that rho is excluded
+D4 orbits 21 blocks P 34 L 9 max 16 0s
+   control C13 cubes: eq res 7e-17 min eig -8e-16 rank eq 12/21 | solver at true rho 0.6628: delta -3.2e-02 dual -3.2e-02 AlmostSolved 0s
+   control C5: eq res 2e-16 min eig -2e-15 rank eq 12/21 | solver at true rho 0.8090: delta -5.7e-05 dual -5.7e-05 AlmostSolved 0s
+D4 d=0.240 eq rank 12 | 0.30:1.7e-02(Almost,1e-07)  0.35:4.1e-03(Almost,2e-07)  0.38:8.7e-04(Almost,3e-07)  0.40:-9.2e-04(Almost,2e-07)  0.50:-1.0e-02(Almost,2e-07)  0.58:-1.7e-02(Almost,2e-07)  0.60:-1.9e-02(Almost,2e-07)  0.62:-2.0e-02(Almost,1e-07)  0.70:-2.7e-02(Almost,2e-08)  0.90:-4.5e-02(Almost,3e-07) (1s)
+D4 d=0.320 eq rank 12 | 0.30:2.1e-01(Almost,2e-08)  0.35:1.6e-01(Almost,4e-08)  0.38:1.4e-01(Almost,1e-08)  0.40:1.2e-01(Almost,7e-08)  0.50:4.7e-02(Almost,4e-08)  0.58:6.8e-03(Almost,3e-07)  0.60:-9.4e-04(Almost,2e-07)  0.62:-8.2e-03(Almost,9e-08)  0.70:-3.9e-02(Almost,2e-08)  0.90:-1.0e-01(Almost,3e-07) (1s)
+A5 orbits 38 blocks P 97 L 36 max 25 1s
+   control C13 cubes: eq res 3e-16 min eig -4e-15 rank eq 29/38 | solver at true rho 0.6628: delta -1.2e-02 dual -1.2e-02 AlmostSolved 0s
+   control Clebsch: eq res 2e-16 min eig -3e-15 rank eq 29/38 | solver at true rho 0.6000: delta -1.5e-05 dual -1.5e-05 AlmostSolved 0s
+   control C5: eq res 4e-16 min eig -5e-15 rank eq 29/38 | solver at true rho 0.8090: delta -1.4e-06 dual -1.4e-06 AlmostSolved 0s
+A5 d=0.200 eq rank 29 | 0.30:1.4e-03(Almost,2e-08)  0.40:-6.1e-04(Almost,3e-07)  0.45:-1.2e-03(Almost,4e-07)  0.50:-2.0e-03(Almost,7e-08)  0.55:-3.0e-03(Almost,6e-07)  0.60:-4.0e-03(Almost,3e-07)  0.65:-5.0e-03(Almost,5e-07)  0.70:-6.1e-03(Almost,3e-07)  0.80:-8.6e-03(Almost,9e-08) (3s)
+A5 d=0.240 eq rank 29 | 0.30:4.8e-02(Almost,3e-07)  0.40:3.0e-03(Almost,2e-07)  0.45:-8.5e-04(Almost,6e-07)  0.50:-2.4e-03(Almost,2e-07)  0.55:-4.5e-03(Almost,6e-07)  0.60:-7.2e-03(Almost,2e-06)  0.65:-1.0e-02(Almost,5e-07)  0.70:-1.4e-02(Almost,3e-07)  0.80:-2.0e-02(Almost,9e-07) (4s)
+A5 d=0.280 eq rank 29 | 0.30:1.7e-01(Almost,2e-07)  0.40:7.4e-02(Almost,8e-07)  0.45:3.7e-02(Almost,6e-07)  0.50:7.8e-03(Almost,2e-07)  0.55:-2.6e-03(Almost,5e-07)  0.60:-7.3e-03(Almost,3e-07)  0.65:-1.3e-02(Almost,2e-07)  0.70:-2.1e-02(Almost,2e-07)  0.80:-3.8e-02(Almost,3e-07) (6s)
+A5 d=0.320 eq rank 29 | 0.30:4.1e-01(Almost,8e-08)  0.40:2.6e-01(Almost,1e-07)  0.45:1.9e-01(Almost,7e-07)  0.50:1.3e-01(Almost,4e-07)  0.55:7.0e-02(Almost,2e-07)  0.60:2.3e-02(Almost,2e-07)  0.65:-5.8e-03(Almost,7e-08)  0.70:-1.7e-02(Almost,2e-07)  0.80:-4.3e-02(Almost,2e-07) (7s)
+D5 orbits 147 blocks P 183 L 73 max 64 6s
+   control C13 cubes: eq res 1e-16 min eig -4e-15 rank eq 75/147 | solver at true rho 0.6628: delta 1.5e-06 dual 1.5e-06 AlmostSolved 9s
+D5 d=0.320 eq rank 75 | 0.60:4.3e-02(Almost,1e-06)  0.65:4.4e-08(Almost,3e-07)  0.70:1.2e-07(Almost,1e-07)  0.80:4.7e-07(Almost,2e-06) (61s)

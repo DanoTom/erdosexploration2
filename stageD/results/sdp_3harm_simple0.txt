@@ -1,0 +1,6 @@
+simple0 d=0.200: survives up to T in [0.0895,0.0903]  (10s)
+simple0 d=0.240: survives up to T in [0.1013,0.1020]  (21s)
+simple0 d=0.280: survives up to T in [0.1091,0.1098]  (28s)
+simple0 d=0.320: survives up to T in [0.1130,0.1137]  (37s)
+simple0 d=0.360: survives up to T in [0.1052,0.1059]  (46s)
+simple0 d=0.400: survives up to T in [0.0919,0.0927]  (54s)

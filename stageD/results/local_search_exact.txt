@@ -1,0 +1,56 @@
+group 55 n=55 dmax 0.500 best 0.08000 d=0.4000 | check: sumfree True T 0.08000 
+group 45 n=45 dmax 0.500 best 0.08000 d=0.4000 | check: sumfree True T 0.08000 
+group 4 4 5 n=80 dmax 0.500 best 0.08000 d=0.4000 | check: sumfree True T 0.08000 
+group 3 3 5 n=45 dmax 0.500 best 0.08000 d=0.4000 | check: sumfree True T 0.08000 
+group 2 2 13 n=52 dmax 0.500 best 0.07101 d=0.3077 | check: sumfree True T 0.07101 
+group 101 n=101 dmax 0.500 best 0.07019 d=0.1980 | check: sumfree True T 0.07019 
+group 51 n=51 dmax 0.500 best 0.06920 d=0.2353 | check: sumfree True T 0.06920 
+group 3 3 7 n=63 dmax 0.500 best 0.06803 d=0.2857 | check: sumfree True T 0.06803 
+group 2 2 2 2 7 n=112 dmax 0.500 best 0.06633 d=0.2321 | check: sumfree True T 0.06633 
+group 2 2 2 11 n=88 dmax 0.500 best 0.06612 d=0.3636 | check: sumfree True T 0.06612 
+group 121 n=121 dmax 0.500 best 0.06612 d=0.3636 | check: sumfree True T 0.06612 
+group 11 11 n=121 dmax 0.500 best 0.06612 d=0.3636 | check: sumfree True T 0.06612 
+group 83 n=83 dmax 0.500 best 0.06590 d=0.2169 | check: sumfree True T 0.06590 
+group 3 27 n=81 dmax 0.500 best 0.06584 d=0.2469 | check: sumfree True T 0.06584 
+group 2 2 17 n=68 dmax 0.500 best 0.06574 d=0.2353 | check: sumfree True T 0.06574 
+group 71 n=71 dmax 0.500 best 0.06546 d=0.1972 | check: sumfree True T 0.06546 
+group 73 n=73 dmax 0.500 best 0.06530 d=0.2192 | check: sumfree True T 0.06530 
+group 61 n=61 dmax 0.500 best 0.06504 d=0.2295 | check: sumfree True T 0.06504 
+group 59 n=59 dmax 0.500 best 0.06492 d=0.2373 | check: sumfree True T 0.06492 
+group 62 n=62 dmax 0.500 best 0.06452 d=0.2419 | check: sumfree True T 0.06452 
+group 53 n=53 dmax 0.500 best 0.06408 d=0.2264 | check: sumfree True T 0.06408 
+group 103 n=103 dmax 0.500 best 0.06353 d=0.2136 | check: sumfree True T 0.06353 
+group 57 n=57 dmax 0.500 best 0.06340 d=0.2456 | check: sumfree True T 0.06340 
+group 113 n=113 dmax 0.500 best 0.06328 d=0.2124 | check: sumfree True T 0.06328 
+group 89 n=89 dmax 0.500 best 0.06312 d=0.2247 | check: sumfree True T 0.06312 
+group 8 8 n=64 dmax 0.500 best 0.06250 d=0.3750 | check: sumfree True T 0.06250 
+group 4 4 4 n=64 dmax 0.500 best 0.06250 d=0.3125 | check: sumfree True T 0.06250 
+group 2 2 2 2 2 2 n=64 dmax 0.500 best 0.06250 d=0.3125 | check: sumfree True T 0.06250 
+group 109 n=109 dmax 0.500 best 0.06245 d=0.2018 | check: sumfree True T 0.06245 
+group 46 n=46 dmax 0.500 best 0.06238 d=0.2609 | check: sumfree True T 0.06238 
+group 97 n=97 dmax 0.500 best 0.06207 d=0.2062 | check: sumfree True T 0.06207 
+group 67 n=67 dmax 0.500 best 0.06193 d=0.2090 | check: sumfree True T 0.06193 
+group 131 n=131 dmax 0.500 best 0.06177 d=0.2137 | check: sumfree True T 0.06177 
+group 47 n=47 dmax 0.500 best 0.06157 d=0.2553 | check: sumfree True T 0.06157 
+group 79 n=79 dmax 0.500 best 0.06153 d=0.2025 | check: sumfree True T 0.06153 
+group 127 n=127 dmax 0.500 best 0.06138 d=0.2047 | check: sumfree True T 0.06138 
+group 107 n=107 dmax 0.500 best 0.06132 d=0.2056 | check: sumfree True T 0.06132 
+group 137 n=137 dmax 0.500 best 0.06085 d=0.1898 | check: sumfree True T 0.06085 
+group 139 n=139 dmax 0.500 best 0.06066 d=0.2014 | check: sumfree True T 0.06066 
+group 9 9 n=81 dmax 0.500 best 0.06036 d=0.2469 | check: sumfree True T 0.06036 
+group 49 n=49 dmax 0.500 best 0.05998 d=0.2449 | check: sumfree True T 0.05998 
+group 7 7 n=49 dmax 0.500 best 0.05831 d=0.2449 | check: sumfree True T 0.05831 
+group 3 3 3 4 n=108 dmax 0.500 best 0.05556 d=0.3333 | check: sumfree True T 0.05556 
+group 199 n=199 dmax 0.500 best 0.05970 d=0.2613 | check: sumfree True T None 
+group 197 n=197 dmax 0.500 best 0.06009 d=0.2030 | check: sumfree True T None 
+group 193 n=193 dmax 0.500 best 0.06024 d=0.2073 | check: sumfree True T None 
+group 191 n=191 dmax 0.500 best 0.05959 d=0.2618 | check: sumfree True T None 
+group 181 n=181 dmax 0.500 best 0.06025 d=0.2099 | check: sumfree True T None 
+group 179 n=179 dmax 0.500 best 0.05967 d=0.2011 | check: sumfree True T None 
+group 173 n=173 dmax 0.500 best 0.06021 d=0.2197 | check: sumfree True T None 
+group 167 n=167 dmax 0.500 best 0.06045 d=0.2036 | check: sumfree True T None 
+group 163 n=163 dmax 0.500 best 0.06045 d=0.2086 | check: sumfree True T None 
+group 157 n=157 dmax 0.500 best 0.06272 d=0.2166 | check: sumfree True T None 
+group 151 n=151 dmax 0.500 best 0.06140 d=0.2119 | check: sumfree True T None 
+group 149 n=149 dmax 0.500 best 0.06108 d=0.2148 | check: sumfree True T None 
+group 13 13 n=169 dmax 0.500 best 0.07101 d=0.3077 | check: sumfree True T None 

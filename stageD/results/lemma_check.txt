@@ -1,0 +1,6 @@
+C5         n= 5: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.08000: bound n^2 T/4 = 0.500 edges; brute-force best half: 0 edges; n^2/50 = 0.50
+C13 cubes  n=13: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.07101: bound n^2 T/4 = 3.000 edges; brute-force best half: 2 edges; n^2/50 = 3.38
+Clebsch    n=16: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.06250: bound n^2 T/4 = 4.000 edges; brute-force best half: 4 edges; n^2/50 = 5.12
+Z19        n=19: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.06094: bound n^2 T/4 = 5.500 edges; brute-force best half: 4 edges; n^2/50 = 7.22
+Z21        n=21: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.06803: bound n^2 T/4 = 7.500 edges; brute-force best half: 6 edges; n^2/50 = 8.82
+Z4^2       n=16: window halves exact, mass 1/2, cost <= T/4 for every character | min T 0.06250: bound n^2 T/4 = 4.000 edges; brute-force best half: 4 edges; n^2/50 = 5.12

@@ -2,6 +2,7 @@
 
 ## ESTADO (actualizar siempre arriba de todo)
 
+- **Etapa D (2026-12-25): una idea estructural nueva para grafos de Cayley abelianos.** **[DEMOSTRADO]**, elemental y sin revisión externa: en Cay(Γ, D), una mitad angular dada por un carácter χ cuesta a lo sumo T(χ)/4 (`stageD/ANGULAR.md`). **[CONJETURA]** Conjetura C: siempre hay un χ con T(χ) ≤ 2/25. Implicaría #128 para todo grafo de Cayley sin triángulos sobre un grupo abeliano. **[NUMÉRICO, exacto]** Vale en los 72 grupos abelianos de orden ≤ 44, con igualdad solo en el pentágono inflado; el siguiente valor es 0.07495. No la pudimos probar. Detalle en §11.
 - **Etapa C (2026-12-24): se atacó la constante general y no se mejoró.** Meta: menos que 0.023 (mejor constante registrada; vuelta a buscar el 24 dic, sin cambios). **[NUMÉRICO]** El método de banderas con "átomos" no puede excluir 0.0229 con grafos de hasta 8 vértices, así que no llega a 0.023. Refinar las mitades por grado ayuda en N=6 y no alcanza en N=8. **No hay ninguna cota nueva.** Queda un lema elemental **[DEMOSTRADO]**, sin revisión externa ni búsqueda de novedad: condición de primer orden en pesos óptimos (`stageC/KKT.md`). Detalle en §10.
 - **Dónde estamos (2026-12-23):** probado el **Teorema A**: todo grafo homomorfo a un grafo de Vega, de cualquier índice y sin condición de grado, tiene una mitad rala. Responde que sí a la pregunta de BMM §6. **La auditoría, ronda 2, lo aprobó para revisión humana** (commit `401dabf`) sin encontrar errores; pidió corregir tres créditos y ya están corregidos (`RESPUESTA_AUDITORIA.md`). Ningún matemático lo revisó. Es un parcial del #128: el problema sigue abierto.
 - **Demostración:** `DRAFT_PROOF.md`. Teorema A en §10, con un certificado de 9012 hojas en `stageB/vega/certificate/`. Teorema 1 (≤ 13 vértices y Clebsch) en §§5 a 9, con 42 certificados y 161.923 hojas en `stageB/certificates/`. `bash verify.sh` verifica todo, en unos 2 minutos en 4 núcleos.
@@ -72,6 +73,9 @@ Tušar cubrió n ≤ 26 con poda. Extenderlo da solo una tabla finita, no un teo
 - *(Etapa C)* **Álgebras de banderas con átomos hasta N=8.** [NUMÉRICO] No excluye 0.0229, ni con diez tipos de raíz. Separar por densidad o pedir regularidad tampoco alcanza. Tabla en `stageC/README.md`.
 - *(Etapa C)* **Colorear una mitad óptima, y sumarle la condición KKT.** [NUMÉRICO] Con N=5 la condición casi no aporta: 0.0230 sigue factible.
 - *(Etapa C)* **Mitades más finas (clases partidas por grado).** [NUMÉRICO] Bajan el umbral en N=6 (excluyen 0.0245), pero en N=8 no excluyen ni 0.0228 ni 0.02295.
+- *(Etapa D)* **Probar la Conjetura C solo con el autovalor mínimo.** No puede funcionar: en los cubos de ℤ₁₃ la cota que da el autovalor es 0.083, y T = 0.071. Hacen falta al menos tres armónicos.
+- *(Etapa D)* **Leyes de D sobre redes de raíces (A4, D4, A5, D5) y tres armónicos con una variable auxiliar.** [NUMÉRICO] Fuerzan poco: sobreviven pseudo-leyes con T entre 0.089 y 0.113. Tabla en `stageD/README.md`.
+- *(Etapa D)* **Búsqueda local en punto flotante.** Sobreestimaba T (0.105 contra 0.057 exacto). Se rehízo con enteros y un control independiente con fracciones.
 - *(Etapa C)* **Creer un "infactible" sin buscar bien el mínimo de P_σ.** Dio dos anuncios falsos (0.0240 con N=7 y 0.0255 coloreado), retirados. También engañan podar los puntos guardados y usar como control una búsqueda más débil que la original.
 
 ## 5. Datos y reproducibilidad
@@ -213,3 +217,18 @@ Comparó además las fórmulas del programa con las suyas (4.500 mitades de bloq
 **Mitades más finas [NUMÉRICO] (24 y 25 dic 2026).** Se parte cada clase según el grado hacia otra clase, lo que solo pide caminos de hasta 4 vértices. **Ayuda, pero no alcanza.** En N=6 excluye 0.0245, que sin refinar es factible, pero el umbral baja a lo sumo 0.0004. En N=8 rompe la pseudo-solución que sobrevivía en 0.0228, pero el problema conjunto no queda excluido: en 0.0228 hay un error de 2·10⁻⁵ y en 0.02295 de 7·10⁻⁵, los dos sin llegar a la tolerancia de 10⁻⁵. No hay evidencia de una constante menor que 0.023. Tabla en `stageC/README.md`.
 
 **Si alguien sigue.** Quedan dos caminos caros: N=9 (1897 modelos contra 410) con mitades finas, o un refinamiento que use más que el grado. En N=6 el refinamiento por grado movió poco el umbral, así que no esperaría un margen cómodo para certificar.
+
+## 11. Etapa D: cortes angulares en grafos de Cayley abelianos
+
+**Idea.** En G = Cay(Γ, D), cada carácter χ manda los vértices a un círculo, y un semicírculo da una mitad. El costo depende de las fases χ(s), s ∈ D,
+a través de la función no lineal 1 − 2‖·‖, no de un autovalor. **Lema W [DEMOSTRADO]:** G tiene ⌊n/2⌋ vértices con a lo sumo n²T(χ)/4 aristas, con
+T(χ) = (1/n) Σ_{s∈D} (1 − 2‖χ(s)‖). Prueba completa en `stageD/ANGULAR.md`.
+
+**Conjetura C [CONJETURA].** Todo D simétrico y sin sumas tiene un χ con T(χ) ≤ 2/25. Solo falta la franja 4/25 < d ≤ 1/3: abajo alcanza una mitad al azar
+[DEMOSTRADO] y arriba el grafo es regular de grado > n/3, cubierto por arXiv:2612.17292 [CONDICIONAL].
+
+**Evidencia [NUMÉRICO, exacto].** Todos los grupos abelianos de orden ≤ 44: el máximo de min_χ T es 2/25, alcanzado solo en grupos de orden múltiplo de 5 (en ℤ₅, ℤ₁₀, ℤ₁₅, ℤ₅² y ℤ₂×ℤ₁₀ comprobamos que solo por preimágenes del pentágono).
+El segundo valor es 126/1681 ≈ 0.07495, en ℤ₄₁. Nada lo supera en búsquedas locales hasta orden 199 ni en clases ciclotómicas con q < 800.
+
+**Qué no alcanzó.** Ver el Cementerio (§4) y `stageD/README.md`.
+

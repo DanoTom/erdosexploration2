@@ -69,6 +69,8 @@ See `PROBLEM.md` for the exact statements, the state of the art, the collision s
 | `stageB/forged/` | A false certificate that must be rejected |
 | `stageB/certificates/`, `stageB/CERTIFICATE_FORMAT.md` | One exact certificate per core, and the file format |
 | `stageB/src/`, `stageB/count_mtf.py`, `stageB/results/` | Untrusted search programs, an extra cross-check of the core lists, logs |
+| `stageC/` | Stage C (Spanish): flag-algebra attack on the general constant; numerical only, no new bound |
+| `stageD/` | Stage D: window halves in abelian Cayley graphs (`ANGULAR.md`, proved) and the open Conjecture C, with exact evidence (Spanish README) |
 | `pilot/` | Pilot reproducing known results: exhaustive check n ≤ 13 and exact weighted values |
 
 ## Reproduce Stage A
